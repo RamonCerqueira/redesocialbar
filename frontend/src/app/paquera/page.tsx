@@ -28,7 +28,7 @@ export default function RecadosGuardanapoPage() {
   const loadNotes = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<FlirtNote[]>('/flirt/notes/pirambeira');
+      const data = await apiRequest<FlirtNote[]>('/flirt/notes/pretobar');
       if (data && data.length > 0) {
         setNotes(data);
       } else {
@@ -62,7 +62,7 @@ export default function RecadosGuardanapoPage() {
           <div className="flex items-center gap-2">
             <span className="text-2xl">✍️</span>
             <h1 className="font-display font-medium text-[24px] sm:text-[26px] text-white tracking-tight leading-tight">
-              Paquera do Piramba
+              Paquera do Preto Bar
             </h1>
           </div>
           <p className="text-xs text-[#A9A5A0] mt-1 font-medium leading-relaxed">
@@ -130,7 +130,7 @@ export default function RecadosGuardanapoPage() {
       ) : (
         <div className="space-y-3.5">
           {notes.map((note) => (
-            <FlirtNoteCard key={note.id} note={note} restaurantSlug="pirambeira" />
+            <FlirtNoteCard key={note.id} note={note} restaurantSlug="pretobar" />
           ))}
         </div>
       )}
@@ -140,7 +140,7 @@ export default function RecadosGuardanapoPage() {
         isOpen={showRecadinhoModal}
         onClose={() => setShowRecadinhoModal(false)}
         onSuccess={handleNoteCreated}
-        restaurantSlug="pirambeira"
+        restaurantSlug="pretobar"
       />
     </div>
   );

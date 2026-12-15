@@ -11,19 +11,19 @@ let directory='';const previous=process.env.MEDIA_ROOT;
 afterEach(async()=>{if(directory)await rm(directory,{recursive:true,force:true});directory='';if(previous===undefined)delete process.env.MEDIA_ROOT;else process.env.MEDIA_ROOT=previous;});
 describe('Perfil e arquivos persistentes',()=>{
  it('grava o arquivo em disco e recupera após recriar o controlador',async()=>{
-  directory=await mkdtemp(join(tmpdir(),'piramba-media-'));process.env.MEDIA_ROOT=directory;
+  directory=await mkdtemp(join(tmpdir(),'pretobar-media-'));process.env.MEDIA_ROOT=directory;
   let record:any;const db={mediaAsset:{create:vi.fn(async({data}:any)=>{record=data;return {id:data.id};}),findUnique:vi.fn(async()=>record)}} as unknown as PrismaService;
   const uploaded=await new MediaController(db).upload('owner',{dataUrl:png});
   expect(record.ownerId).toBe('owner');expect(record.data.length).toBe(0);expect((await readFile(join(directory,uploaded.id))).length).toBeGreaterThan(8);
   const send=vi.fn();await new MediaController(db).read(uploaded.id,{setHeader:vi.fn(),send} as unknown as Response);expect(send.mock.calls[0][0]).toEqual(await readFile(join(directory,uploaded.id)));
  });
  it('remove arquivo órfão quando falha a gravação de metadados',async()=>{
-  directory=await mkdtemp(join(tmpdir(),'piramba-media-'));process.env.MEDIA_ROOT=directory;
+  directory=await mkdtemp(join(tmpdir(),'pretobar-media-'));process.env.MEDIA_ROOT=directory;
   const db={mediaAsset:{create:vi.fn().mockRejectedValue(new Error('offline'))}} as unknown as PrismaService;
   await expect(new MediaController(db).upload('owner',{dataUrl:png})).rejects.toThrow('offline');expect(await readdir(directory)).toEqual([]);
  });
  it('mantém leitura de uploads antigos e rejeita travessia de diretórios',async()=>{
-  directory=await mkdtemp(join(tmpdir(),'piramba-media-'));process.env.MEDIA_ROOT=directory;
+  directory=await mkdtemp(join(tmpdir(),'pretobar-media-'));process.env.MEDIA_ROOT=directory;
   const db={mediaAsset:{findUnique:vi.fn().mockResolvedValue({mimeType:'image/png',data:Buffer.from('legacy')})}} as unknown as PrismaService;
   const send=vi.fn();const controller=new MediaController(db);await controller.read('old-id',{setHeader:vi.fn(),send} as unknown as Response);expect(send.mock.calls[0][0].toString()).toBe('legacy');await expect(controller.read('../secret',{} as Response)).rejects.toThrow('não encontrada');
  });

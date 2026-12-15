@@ -9,7 +9,7 @@ import { PromotionsService } from '../src/promotions/promotions.service';
 import { ModerationService } from '../src/moderation/moderation.service';
 import { JwtService } from '@nestjs/jwt';
 
-describe.skipIf(!process.env.TEST_DATABASE_URL)('Tô no Piramba - Suíte Completa de Testes de Integração Backend', () => {
+describe.skipIf(!process.env.TEST_DATABASE_URL)('Tô no Preto Bar - Suíte Completa de Testes de Integração Backend', () => {
   let prisma: PrismaClient;
   let authService: AuthService;
   let checkInsService: CheckInsService;
@@ -51,16 +51,16 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)('Tô no Piramba - Suíte Complet
       const timestamp = Date.now();
       const res = await authService.register({
         name: 'Usuário Teste 1',
-        email: `teste1_${timestamp}@tonopiramba.com.br`,
+        email: `teste1_${timestamp}@tonopretobar.com.br`,
         username: `teste1_${timestamp}`,
         password: 'Password@123',
         city: 'Salvador, BA',
-        bio: 'Adoro o Pirambeira!',
+        bio: 'Adoro o Preto Bar!',
       });
 
       expect(res).toBeDefined();
       expect(res.token).toBeDefined();
-      expect(res.user.email).toBe(`teste1_${timestamp}@tonopiramba.com.br`);
+      expect(res.user.email).toBe(`teste1_${timestamp}@tonopretobar.com.br`);
       testUser1Id = res.user.id;
     });
 
@@ -89,7 +89,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)('Tô no Piramba - Suíte Complet
       const timestamp = Date.now();
       const res = await authService.register({
         name: 'Usuário Teste 2',
-        email: `teste2_${timestamp}@tonopiramba.com.br`,
+        email: `teste2_${timestamp}@tonopretobar.com.br`,
         username: `teste2_${timestamp}`,
         password: 'Password@123',
         city: 'Salvador, BA',
@@ -102,7 +102,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)('Tô no Piramba - Suíte Complet
   });
 
   describe('2. Check-in e Presença Física ("Quem está aqui agora?")', () => {
-    it('deve realizar check-in no Restaurante Pirambeira', async () => {
+    it('deve realizar check-in no Preto Bar', async () => {
       const checkIn = await checkInsService.checkIn(testUser1Id, {
         restaurantSlug,
         approxLatitude: -13.0031,
@@ -219,7 +219,7 @@ describe.skipIf(!process.env.TEST_DATABASE_URL)('Tô no Piramba - Suíte Complet
 
       const res = await promotionsService.claimCoupon(promoId, testUser1Id);
       expect(res.coupon).toBeDefined();
-      expect(res.coupon.code).toContain('PIRAMBA-');
+      expect(res.coupon.code).toContain('PRETOBAR-');
       claimedCode = res.coupon.code;
     });
 

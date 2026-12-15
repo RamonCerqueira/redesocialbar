@@ -25,7 +25,7 @@ export function RecadinhoModal({
   isOpen,
   onClose,
   onSuccess,
-  restaurantSlug = 'pirambeira',
+  restaurantSlug = 'pretobar',
 }: RecadinhoModalProps) {
   const { user } = useAuth();
   const [content, setContent] = useState('');
@@ -58,7 +58,7 @@ export function RecadinhoModal({
     setIsSubmitting(true);
     setErrorMsg('');
 
-    const finalContext = tableNumber.trim() || 'No Piramba';
+    const finalContext = tableNumber.trim() || 'No Preto Bar';
 
     try {
       const res = await apiRequest<any>('/posts', {
@@ -86,8 +86,8 @@ export function RecadinhoModal({
         commentsCount: 0,
         author: {
           id: isAnonymous ? 'anon' : user.id || 'me',
-          name: isAnonymous ? 'Pirambeiro Secreto' : user.profile?.name || 'Pirambeiro',
-          username: isAnonymous ? 'anonimo' : user.profile?.username || 'pirambeiro',
+          name: isAnonymous ? 'Admirador Secreto' : user.profile?.name || 'Visitante',
+          username: isAnonymous ? 'anonimo' : user.profile?.username || 'pretobar',
           avatarUrl: isAnonymous
             ? undefined
             : user.profile?.avatarUrl ||
@@ -296,7 +296,7 @@ export function RecadinhoModal({
                 <div className="text-[10px] text-[#8E867E] pt-1">
                   <span>De: </span>
                   <span className="font-bold text-white">
-                    {isAnonymous ? 'Pirambeiro Secreto 🤫' : user?.profile?.name || 'Você'}
+                    {isAnonymous ? 'Admirador Secreto 🤫' : user?.profile?.name || 'Você'}
                   </span>
                 </div>
               </div>

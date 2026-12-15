@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Restores only into a disposable PostgreSQL container without published ports.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
-const root='/opt/pirambeira',dir=root+'/backups';const meta=JSON.parse(fs.readFileSync(dir+'/latest.json','utf8'));
+const root='/opt/pretobar',dir=root+'/backups';const meta=JSON.parse(fs.readFileSync(dir+'/latest.json','utf8'));
 if(!/^\d{8}T\d{6}Z\.tar\.enc$/.test(meta.file))throw new Error('Invalid archive name');
 const archive=dir+'/'+meta.file;const digest=crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex');if(digest!==meta.sha256)throw new Error('Archive checksum mismatch');
-const temp=fs.mkdtempSync(dir+'/.restore-'),name='pirambeira-restore-'+crypto.randomBytes(5).toString('hex');
+const temp=fs.mkdtempSync(dir+'/.restore-'),name='pretobar-restore-'+crypto.randomBytes(5).toString('hex');
 function run(cmd,args){const r=spawnSync(cmd,args,{encoding:'utf8'});if(r.status!==0)throw new Error(cmd+' failed: '+(r.stderr||'').slice(0,500));return r.stdout||'';}
 try{
  run('openssl',['enc','-d','-aes-256-cbc','-pbkdf2','-iter','200000','-in',archive,'-out',temp+'/bundle.tar','-pass','file:'+root+'/shared/backup.key']);

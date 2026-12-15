@@ -34,7 +34,7 @@ export class PromotionsService {
             data: { redeemedCount: { increment: 1 } },
           });
           if (reserved.count !== 1) throw new BadRequestException('Os cupons esgotaram.');
-          const coupon = await tx.coupon.create({ data: { promotionId, userId, code: 'PIRAMBA-' + randomBytes(6).toString('hex').toUpperCase() } });
+          const coupon = await tx.coupon.create({ data: { promotionId, userId, code: 'PRETOBAR-' + randomBytes(6).toString('hex').toUpperCase() } });
           await tx.notification.create({ data: { userId, type: 'COUPON', title: 'Cupom resgatado!', body: promotion.title, link: '/promocoes' } });
           return { message: 'Cupom resgatado com sucesso!', coupon };
         }, { maxWait: 10000, timeout: 15000, isolationLevel: Prisma.TransactionIsolationLevel.Serializable });

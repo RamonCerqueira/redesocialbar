@@ -130,7 +130,7 @@ function BannerPreview({ values, typeLabel }: { values: Values; typeLabel: strin
   const title = String(values.title || 'Título do banner');
   const description = values.description ? String(values.description) : undefined;
   const image = String(values.imageUrl || '');
-  const sponsor = String(values.sponsorName || 'Pirambeira');
+  const sponsor = String(values.sponsorName || 'Preto Bar');
   const btn = String(values.buttonText || 'Saiba mais');
   const ratio =
     values.type === 'SPONSORED_POST' ? '1/1' :

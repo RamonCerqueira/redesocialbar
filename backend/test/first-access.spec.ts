@@ -13,25 +13,25 @@ const prisma = (value: unknown) => value as PrismaService;
 const jwt = new JwtService({ secret: 'test-only-secret-not-used-in-production' });
 describe('Primeiro acesso institucional', () => {
   it('normaliza domínio sem aceitar domínios parecidos', () => {
-    expect(isInstitutionalEmail(' RAMON@PIRAMBEIRA.COM ')).toBe(true);
-    expect(isInstitutionalEmail('ramon@pirambeira.com.exemplo.com')).toBe(false);
+    expect(isInstitutionalEmail(' RAMON@PRETOBARTOBAR.COM ')).toBe(true);
+    expect(isInstitutionalEmail('ramon@pretobartobar.com.exemplo.com')).toBe(false);
   });
   it('recusa conta institucional no cadastro público antes de consultar o banco', async () => {
     const findUnique = vi.fn();
     const service = new AuthService(prisma({ user: { findUnique } }), jwt);
-    await expect(service.register({ email: 'NOVO@PIRAMBEIRA.COM', name: 'Teste', username: 'teste', password: 'SenhaDeTeste123' })).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(service.register({ email: 'NOVO@PRETOBARTOBAR.COM', name: 'Teste', username: 'teste', password: 'SenhaDeTeste123' })).rejects.toBeInstanceOf(ForbiddenException);
     expect(findUnique).not.toHaveBeenCalled();
   });
   it('recusa outro superadministrador no gerenciamento de contas', async () => {
-    const service = new TeamService(prisma({ user: { findUnique: vi.fn().mockResolvedValue({ email: 'outra@pirambeira.com', role: 'SUPERADMIN', status: 'ACTIVE', mustChangePassword: false }) } }));
+    const service = new TeamService(prisma({ user: { findUnique: vi.fn().mockResolvedValue({ email: 'outra@pretobartobar.com', role: 'SUPERADMIN', status: 'ACTIVE', mustChangePassword: false }) } }));
     await expect(service.authorize('other')).rejects.toBeInstanceOf(ForbiddenException);
   });
   it('recusa Ramon enquanto a senha inicial estiver pendente', async () => {
-    const service = new TeamService(prisma({ user: { findUnique: vi.fn().mockResolvedValue({ email: 'ramon@pirambeira.com', role: 'SUPERADMIN', status: 'ACTIVE', mustChangePassword: true }) } }));
+    const service = new TeamService(prisma({ user: { findUnique: vi.fn().mockResolvedValue({ email: 'ramon@pretobartobar.com', role: 'SUPERADMIN', status: 'ACTIVE', mustChangePassword: true }) } }));
     await expect(service.authorize('ramon')).rejects.toBeInstanceOf(ForbiddenException);
   });
   it('senha inicial só emite sessão curta marcada como pendente', async () => {
-    const record = { id: 'new', email: 'new@pirambeira.com', passwordHash: await bcrypt.hash('Acesso@123', 4), role: 'RESTAURANT_ADMIN', status: 'ACTIVE', tokenVersion: 7, mustChangePassword: true, profile: {} };
+    const record = { id: 'new', email: 'new@pretobartobar.com', passwordHash: await bcrypt.hash('Acesso@123', 4), role: 'RESTAURANT_ADMIN', status: 'ACTIVE', tokenVersion: 7, mustChangePassword: true, profile: {} };
     const service = new AuthService(prisma({ user: { findUnique: vi.fn().mockResolvedValue(record) } }), jwt);
     const result = await service.login({ email: record.email, password: 'Acesso@123' });
     const payload = jwt.verify(result.token);

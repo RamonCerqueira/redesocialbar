@@ -54,7 +54,7 @@ export default function EditProfilePage() {
 
   // Sugestões populares para boteco/bar e vida noturna
   const POPULAR_INTERESTS = [
-    'Chopp Brahma',
+    'Chopp Heineken',
     'Cerveja Artesanal',
     'IPA',
     'Caipirinha',
@@ -325,7 +325,7 @@ export default function EditProfilePage() {
                   id="bio-input"
                   maxLength={500}
                   rows={3}
-                  placeholder="O que você mais curte fazer no Piramba, sua vibe ou drinks favoritos…"
+                  placeholder="O que você mais curte fazer no Preto Bar, sua vibe ou drinks favoritos…"
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
                 />

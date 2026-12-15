@@ -41,7 +41,7 @@ export default function FirstAccessPage() {
   if (isLoading || !user || !user.mustChangePassword) return <p role="status" className="p-10 text-center text-stone-400">Verificando acesso…</p>;
   return <main className="min-h-dvh flex items-center justify-center px-5 py-12 bg-[#090b08]">
     <section className="w-full max-w-md rounded-[28px] border border-amber-300/15 bg-[#131610] p-7 sm:p-9">
-      <img src="/LogoPirambeiraSemFundo.png" alt="Pirambeira" className="w-16 h-16 object-contain mb-6"/>
+      <img src="/LogoPretoBarSemFundo.png" alt="Preto Bar" className="w-16 h-16 object-contain mb-6"/>
       <p className="text-[10px] tracking-[.2em] text-amber-300 mb-3 flex gap-2 items-center"><ShieldCheck size={15}/>PRIMEIRO ACESSO</p>
       <h1 className="text-3xl font-bold tracking-tight text-stone-100">Uma senha só sua.</h1>
       <p className="text-sm text-stone-400 mt-3 leading-relaxed">Para começar, substitua a senha inicial por uma senha pessoal. Você só precisa fazer isso uma vez.</p>

@@ -1,20 +1,20 @@
 {
-  "name": "Tô no Piramba",
-  "short_name": "Piramba",
-  "description": "Rede social e comunidade exclusiva dos frequentadores do Pirambeira Bar",
+  "name": "Tô no Preto Bar",
+  "short_name": "Preto Bar",
+  "description": "Rede social e comunidade exclusiva dos frequentadores do Preto Bar na Pituba, Salvador",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080706",
-  "theme_color": "#080706",
+  "background_color": "#070708",
+  "theme_color": "#070708",
 
   "icons": [
     {
-      "src": "/LogoPirambeiraSemFundo.png",
+      "src": "/LogoPretoBarSemFundo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/LogoPirambeira.png",
+      "src": "/LogoPretoBar.png",
       "sizes": "512x512",
       "type": "image/png"
     }

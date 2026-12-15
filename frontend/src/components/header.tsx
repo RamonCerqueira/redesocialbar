@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -73,18 +73,18 @@ export function Header() {
             <div className="relative shrink-0">
               <div className="absolute inset-0 bg-[#FFB800]/20 blur-md rounded-full group-hover:bg-[#FFB800]/35 transition-all" />
               <img
-                src="/LogoPirambeiraSemFundo.png"
-                alt="Pirambeira"
-                className="relative w-10 h-10 object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_2px_12px_rgba(255,184,0,0.35)]"
+                src="/LogoPretoBarSemFundo.png"
+                alt="Preto Bar"
+                className="relative w-10 h-10 object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_2px_12px_rgba(245,184,46,0.35)]"
               />
             </div>
 
             <div className="flex flex-col">
-              <span className="font-display font-black text-[21px] uppercase text-[#ff9c22] leading-tight tracking-tight">
-                Pirambeira
+              <span className="font-display font-black text-[21px] uppercase text-[#F5B82E] leading-tight tracking-tight">
+                Preto Bar
               </span>
               <span className="text-[8px] sm:text-[9px] font-semibold tracking-[.8px] text-[#AAA49C] uppercase">
-                BAR &amp; ENCONTROS &bull; SALVADOR
+                PITUBA &bull; DESDE 2010 &bull; SALVADOR
               </span>
             </div>
           </Link>

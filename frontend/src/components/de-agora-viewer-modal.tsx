@@ -218,7 +218,7 @@ export function DeAgoraViewerModal({
                 <img
                   src={
                     currentStory.author.avatarUrl ||
-                    '/LogoPirambeiraSemFundo.png'
+                    '/LogoPretoBarSemFundo.png'
                   }
                   alt={currentStory.author.name}
                   className={`w-9 h-9 rounded-full object-cover border-2 shadow-sm ${
@@ -248,7 +248,7 @@ export function DeAgoraViewerModal({
                   <span>•</span>
                   <span className="flex items-center gap-0.5 text-amber-300">
                     <MapPin className="w-2.5 h-2.5" />
-                    Piramba
+                    Preto Bar
                   </span>
                 </div>
               </div>

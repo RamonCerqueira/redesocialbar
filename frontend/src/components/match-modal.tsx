@@ -62,7 +62,7 @@ export function MatchModal({
         </div>
 
         <h3 className="font-display font-black text-2xl text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-rose-300 to-amber-300">
-          ✨ Deu Match no Piramba!
+          ✨ Deu Match no Preto Bar!
         </h3>
         
         <p className="font-display font-bold text-sm text-[#FBF8F5] mt-2">

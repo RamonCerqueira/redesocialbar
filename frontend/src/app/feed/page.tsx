@@ -28,7 +28,7 @@ export default function FeedPage() {
   const loadPosts = async () => {
     setLoadError('');
     try {
-      const data = await apiRequest<Post[]>('/posts/feed/pirambeira');
+      const data = await apiRequest<Post[]>('/posts/feed/pretobar');
       if (data && data.length > 0) {
         setPosts(data);
         setHasMore(data.length > visibleCount);

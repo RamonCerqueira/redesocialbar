@@ -32,7 +32,7 @@ export default function HomePage() {
   const closeViewer = useCallback(() => setViewer(false), []);
   const [greeting, setGreeting] = useState('Boas-vindas,');
   const [visiblePosts, setVisiblePosts] = useState(3);
-  const STORAGE_KEY = `tonopiramba:de-agora:pirambeira:${user?.id || 'guest'}`;
+  const STORAGE_KEY = `tonopretobar:de-agora:pretobar:${user?.id || 'guest'}`;
   const [viewedStories, setViewedStories] = useState<Set<string>>(new Set());
 
   // Carrossel
@@ -62,7 +62,7 @@ export default function HomePage() {
   }, [STORAGE_KEY]);
 
   const sortedStories = useMemo(() => unseenFirst(stories, viewedStories), [stories, viewedStories]);
-  const checkedIn = activeCheckIn?.restaurant?.slug === 'pirambeira';
+  const checkedIn = activeCheckIn?.restaurant?.slug === 'pretobar';
 
   // Slides do carrossel — 3 slides temáticos
   const slides = useMemo(() => [
@@ -76,8 +76,8 @@ export default function HomePage() {
       position: '65% center',
     },
     {
-      image: '/pirambeira_night_crowd.jpg',
-      eyebrow: '🍺 Hoje no Pirambeira',
+      image: '/pretobar_night_crowd.jpg',
+      eyebrow: '🍺 Hoje no Preto Bar',
       title: `${activeCount > 0 ? activeCount : 'Várias'} pessoas`,
       sub: 'estão por aqui agora.\nVenha fazer parte!',
       accent: '#41e995',
@@ -114,7 +114,7 @@ export default function HomePage() {
   }
 
   const loadPatrons = useCallback(async () => {
-    const data = await apiRequest<{ totalActivePatrons: number; patrons: Patron[] }>('/check-ins/who-is-here/pirambeira?filter=all');
+    const data = await apiRequest<{ totalActivePatrons: number; patrons: Patron[] }>('/check-ins/who-is-here/pretobar?filter=all');
     setPatrons(data.patrons); setActiveCount(data.totalActivePatrons);
   }, []);
 
@@ -122,9 +122,9 @@ export default function HomePage() {
     setLoading(true); setError('');
     const results = await Promise.allSettled([
       loadPatrons(),
-      loadAllMoments(cursor => apiRequest<Story[]>(`/stories/restaurant/pirambeira${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`)).then(setStories),
-      apiRequest<Post[]>('/posts/bar/pirambeira').then(setPosts),
-      apiRequest<{ coverUrl?: string }>('/restaurants/pirambeira').then(data => { if (data.coverUrl) setCover(data.coverUrl); }),
+      loadAllMoments(cursor => apiRequest<Story[]>(`/stories/restaurant/pretobar${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`)).then(setStories),
+      apiRequest<Post[]>('/posts/bar/pretobar').then(setPosts),
+      apiRequest<{ coverUrl?: string }>('/restaurants/pretobar').then(data => { if (data.coverUrl) setCover(data.coverUrl); }),
     ]);
     if (results.some(result => result.status === 'rejected')) setError('Não foi possível atualizar parte da página.');
     setLoading(false);
@@ -138,11 +138,11 @@ export default function HomePage() {
 
   async function toggleCheckIn() {
     if (!user) { window.location.href = '/login'; return; }
-    if (checkedIn && !window.confirm('Deseja encerrar seu check-in no Pirambeira?')) return;
+    if (checkedIn && !window.confirm('Deseja encerrar seu check-in no Preto Bar?')) return;
     setProcessing(true); setError('');
     try {
       if (checkedIn) { await apiRequest('/check-ins/checkout', { method: 'POST' }); setActiveCheckIn(null); }
-      else { const result = await apiRequest<CheckIn>('/check-ins', { method: 'POST', body: JSON.stringify({ restaurantSlug: 'pirambeira' }) }); setActiveCheckIn(result); }
+      else { const result = await apiRequest<CheckIn>('/check-ins', { method: 'POST', body: JSON.stringify({ restaurantSlug: 'pretobar' }) }); setActiveCheckIn(result); }
       await loadPatrons();
     } catch (error) { setError(error instanceof Error ? error.message : 'Não foi possível atualizar seu check-in.'); }
     finally { setProcessing(false); }
@@ -150,7 +150,7 @@ export default function HomePage() {
 
   const current = slides[slide];
 
-  return <div className="piramba-home">
+  return <div className="pretobar-home">
     {error && <div role="alert" className="home-error">{error}<button onClick={() => void load()}>Tentar novamente</button></div>}
 
     {/* ===== HERO CARROSSEL ===== */}
@@ -241,17 +241,17 @@ export default function HomePage() {
 
     <section aria-labelledby="deagora-title"><div className="home-section-heading"><h2 id="deagora-title"><span className="home-dash" />DE AGORA</h2></div>
       <div className="home-stories"><button className="home-story" onClick={() => user ? setCamera(true) : window.location.assign('/login')} aria-label="Publicar no DE AGORA"><span className="home-story-ring own"><Camera size={26} /><i><Plus size={15} /></i></span><span>Seu momento</span></button>
-        {sortedStories.map((story, index) => <button className="home-story" key={story.id} aria-label={`DE AGORA de ${story.author.name}${viewedStories.has(story.id) ? ', visto' : ''}`} onClick={() => { setViewerStories([...sortedStories]); setStoryIndex(index); setViewer(true); }}><span className={'home-story-ring' + (viewedStories.has(story.id) ? ' is-viewed' : '')}><img src={story.author.avatarUrl || '/LogoPirambeiraSemFundo.png'} alt="" /></span><span>{story.author.name}</span></button>)}
+        {sortedStories.map((story, index) => <button className="home-story" key={story.id} aria-label={`DE AGORA de ${story.author.name}${viewedStories.has(story.id) ? ', visto' : ''}`} onClick={() => { setViewerStories([...sortedStories]); setStoryIndex(index); setViewer(true); }}><span className={'home-story-ring' + (viewedStories.has(story.id) ? ' is-viewed' : '')}><img src={story.author.avatarUrl || '/LogoPretoBarSemFundo.png'} alt="" /></span><span>{story.author.name}</span></button>)}
         {!sortedStories.length && <p className="home-muted">{loading ? 'Carregando momentos…' : 'A noite começa com você. Compartilhe um momento.'}</p>}
       </div>
     </section>
 
     <section className="home-people">
       <div className="home-people-heading">
-        <h2><i />No Pirambeira agora</h2>
+        <h2><i />No Preto Bar agora</h2>
         <Link href="/aqui" className="home-people-see-all">Ver todos <ChevronRight size={14} /></Link>
       </div>
-      <div className="home-patrons">{patrons.slice(0, 10).map(person => <Link href={`/perfil/${person.username}`} key={person.checkInId} className="home-patron"><span><img src={person.avatarUrl || '/LogoPirambeiraSemFundo.png'} alt="" /><i /></span><span>{person.name.split(' ')[0]}</span></Link>)}
+      <div className="home-patrons">{patrons.slice(0, 10).map(person => <Link href={`/perfil/${person.username}`} key={person.checkInId} className="home-patron"><span><img src={person.avatarUrl || '/LogoPretoBarSemFundo.png'} alt="" /><i /></span><span>{person.name.split(' ')[0]}</span></Link>)}
         {!loading && !patrons.length && <p className="home-muted">{checkedIn ? 'Seu check-in está ativo. Sua visibilidade segue as preferências do seu perfil.' : 'Chegou? Faça check-in e encontre sua turma.'}</p>}
       </div>
     </section>

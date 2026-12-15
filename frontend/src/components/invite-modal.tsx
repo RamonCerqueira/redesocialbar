@@ -23,7 +23,7 @@ export function InviteModal({ isOpen, onClose }: InviteModalProps) {
   if (!isOpen) return null;
 
   const inviteText =
-    '🍻 Tô no Piramba agora! O chopp tá gelado, gente bonita e aquele clima baiano que só o Piramba tem. Bora colar aqui comigo?\n📍 Restaurante Pirambeira - Pituba\n🔗 https://tonopiramba.com.br';
+    '🍻 Tô no Preto Bar agora! Chopp gelado, drinks autorais e aquele clima da Pituba que só o Preto tem. Bora colar aqui comigo?\n📍 Preto Bar - Rua Guillard Muniz, 771 - Pituba\n🔗 https://pretobar.genioplay.com.br';
 
   const handleCopy = () => {
     navigator.clipboard.writeText(inviteText);
@@ -40,9 +40,9 @@ export function InviteModal({ isOpen, onClose }: InviteModalProps) {
     if (navigator.share) {
       navigator
         .share({
-          title: 'Tô no Piramba!',
-          text: 'Bora colar no Piramba hoje?',
-          url: 'https://tonopiramba.com.br',
+          title: 'Tô no Preto Bar!',
+          text: 'Bora colar no Preto Bar hoje?',
+          url: 'https://pretobar.genioplay.com.br',
         })
         .catch(() => {});
     } else {
@@ -67,7 +67,7 @@ export function InviteModal({ isOpen, onClose }: InviteModalProps) {
             </div>
             <div>
               <h2 className="font-display font-black text-lg text-white tracking-tight">
-                Convidar Pirambeiro
+                Convidar Galera
               </h2>
               <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">
                 Chame a galera pro bar

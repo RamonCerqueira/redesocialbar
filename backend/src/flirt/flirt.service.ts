@@ -120,14 +120,14 @@ export class FlirtService {
             {
               userId: dto.targetUserId,
               type: 'MATCH',
-              title: '✨ Deu Match no Piramba!',
+              title: '✨ Deu Match no Preto Bar!',
               body: `Você e ${sender?.profile?.name || 'alguém'} demonstraram interesse mútuo!`,
               link: '/paquera',
             },
             {
               userId: fromUserId,
               type: 'MATCH',
-              title: '✨ Deu Match no Piramba!',
+              title: '✨ Deu Match no Preto Bar!',
               body: `Você e ${targetUser.profile.name} demonstraram interesse mútuo!`,
               link: '/paquera',
             },
@@ -248,8 +248,8 @@ export class FlirtService {
         commentsCount: n._count.comments,
         author: {
           id: isAnonymous ? 'anon' : n.author.id,
-          name: isAnonymous ? 'Pirambeiro Secreto' : n.author.profile?.name || 'Alguém misterioso',
-          username: isAnonymous ? 'anonimo' : n.author.profile?.username || 'pirambeiro',
+          name: isAnonymous ? 'Admirador Secreto' : n.author.profile?.name || 'Alguém misterioso',
+          username: isAnonymous ? 'anonimo' : n.author.profile?.username || 'pretobar',
           avatarUrl: isAnonymous ? undefined : n.author.profile?.avatarUrl,
         },
       };

@@ -23,7 +23,7 @@ export default function PromocoesPage() {
   const loadPromos = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<Promotion[]>('/promotions/restaurant/pirambeira');
+      const data = await apiRequest<Promotion[]>('/promotions/restaurant/pretobar');
       setPromotions(data);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Não foi possível carregar as promoções.');
@@ -47,7 +47,7 @@ export default function PromocoesPage() {
           Promoções & Happy Hour
         </h1>
         <p className="text-xs text-[#A89F96] mt-1.5 max-w-lg leading-relaxed font-medium">
-          Descontos de chopp artesanal, petiscos da casa e cortesias exclusivas para quem está com check-in ativo no Restaurante Pirambeira.
+          Descontos de chopp gelado, petiscos clássicos e cortesias exclusivas para quem está com check-in ativo no Preto Bar.
         </p>
       </div>
 

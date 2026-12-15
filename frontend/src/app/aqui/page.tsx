@@ -19,7 +19,7 @@ export default function QuemEstaAquiPage() {
     setIsLoading(true); setLoadError('');
     try {
       const data = await apiRequest<{ totalActivePatrons: number; patrons: Patron[] }>(
-        `/check-ins/who-is-here/pirambeira?filter=${currentFilter}`,
+        `/check-ins/who-is-here/pretobar?filter=${currentFilter}`,
       );
       setPatrons(data.patrons);
       setTotalCount(data.totalActivePatrons);
@@ -49,7 +49,7 @@ export default function QuemEstaAquiPage() {
 
         <div className="flex items-center gap-2 text-xs font-black text-emerald-400 uppercase tracking-widest mb-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 indicator-pulse-emerald" />
-          <span>AO VIVO NO PIRAMBEIRA</span>
+          <span>AO VIVO NO PRETO BAR</span>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
@@ -64,7 +64,7 @@ export default function QuemEstaAquiPage() {
             </div>
             <p className="text-xs text-[#A89F96] mt-1.5 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-amber-400" />
-              <span>Restaurante Pirambeira • Pituba, Salvador - BA</span>
+              <span>Preto Bar • Pituba, Salvador - BA</span>
             </p>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function QuemEstaAquiPage() {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4">
           {patrons.map((patron) => (
-            <PatronCard key={patron.userId} patron={patron} restaurantSlug="pirambeira" />
+            <PatronCard key={patron.userId} patron={patron} restaurantSlug="pretobar" />
           ))}
         </div>
       )}

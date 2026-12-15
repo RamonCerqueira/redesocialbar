@@ -21,13 +21,13 @@ async function request(route, auth, method = 'GET', body) {
   return { status: response.status, data: await response.json().catch(() => null) };
 }
 (async () => {
-  const owner = await prisma.user.findUniqueOrThrow({ where: { email: 'ramon@pirambeira.com' } });
+  const owner = await prisma.user.findUniqueOrThrow({ where: { email: 'ramon@pretobartobar.com' } });
   assert.equal(owner.role, 'SUPERADMIN');
   assert.equal(owner.mustChangePassword, false, 'Execute a verificação antes da redefinição final de Ramon.');
   const ownerToken = token(owner);
   const other = await prisma.user.create({ data: { email: 'qa-other-' + suffix + '@example.test', passwordHash: 'not-a-login-password', role: 'SUPERADMIN' } });
   ids.push(other.id);
-  const payload = { name: 'QA Primeiro Acesso', email: 'qa-first-' + suffix + '@pirambeira.com', role: 'RESTAURANT_ADMIN', restaurantSlug: 'pirambeira' };
+  const payload = { name: 'QA Primeiro Acesso', email: 'qa-first-' + suffix + '@pretobartobar.com', role: 'RESTAURANT_ADMIN', restaurantSlug: 'pretobar' };
   check('cadastro público bloqueia domínio institucional em maiúsculas', (await request('/auth/register', null, 'POST', { email: payload.email.toUpperCase(), username: 'qa_' + suffix, name: 'Teste', password: 'Acesso@123' })).status === 403);
   check('cadastro da equipe exige sessão', (await request('/admin/team', null, 'POST', payload)).status === 401);
   check('outro superadmin não pode cadastrar equipe', (await request('/admin/team', token(other), 'POST', payload)).status === 403);
@@ -56,8 +56,8 @@ async function request(route, auth, method = 'GET', body) {
   check('token inicial é revogado depois da troca', (await request('/auth/me', initialToken)).status === 401);
   check('senha padrão deixa de funcionar', (await request('/auth/login', null, 'POST', { email: payload.email, password: 'Acesso@123' })).status === 401);
   check('novo login não força a troca novamente', (await request('/auth/login', null, 'POST', { email: payload.email, password: newPassword })).data.user.mustChangePassword === false);
-  check('gestor criado acessa seu restaurante após trocar a senha', (await request('/admin/restaurants', normalToken)).data.some(r => r.slug === 'pirambeira'));
-  check('gestor não cadastra contas institucionais', (await request('/admin/team', normalToken, 'POST', { ...payload, email: 'qa-denied-' + suffix + '@pirambeira.com' })).status === 403);
+  check('gestor criado acessa seu restaurante após trocar a senha', (await request('/admin/restaurants', normalToken)).data.some(r => r.slug === 'pretobar'));
+  check('gestor não cadastra contas institucionais', (await request('/admin/team', normalToken, 'POST', { ...payload, email: 'qa-denied-' + suffix + '@pretobartobar.com' })).status === 403);
   check('primeiro acesso não pode ser repetido', (await request('/auth/first-access-password', normalToken, 'PUT', { newPassword: newPassword + 'X' })).status === 400);
   check('Ramon pode redefinir senha de membro da equipe', (await request('/admin/team/' + created.data.id + '/reset-password', ownerToken, 'POST')).status === 201);
   check('redefinição revoga sessões abertas', (await request('/auth/me', normalToken)).status === 401);

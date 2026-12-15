@@ -62,7 +62,7 @@ export default function CadastroPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (usernameAvailable === false) {
-      setError('Este @ de Pirambeiro já está em uso por outro frequentador. Escolha outro nome!');
+      setError('Este @ já está em uso por outro frequentador. Escolha outro nome!');
       return;
     }
 
@@ -97,16 +97,16 @@ export default function CadastroPage() {
       <div className="text-center space-y-2">
         <div className="w-24 h-24 mx-auto flex items-center justify-center mb-1">
           <img
-            src="/LogoPirambeiraSemFundo.png"
-            alt="Pirambeira Bar"
+            src="/LogoPretoBarSemFundo.png"
+            alt="Preto Bar"
             className="w-full h-full object-contain drop-shadow-[0_4px_16px_rgba(245,166,35,0.3)]"
           />
         </div>
         <h1 className="font-display font-black text-2xl text-[#FBF8F5] tracking-tight">
-          Criar sua Conta no Piramba
+          Criar sua Conta no Preto Bar
         </h1>
         <p className="text-xs text-[#A89F96]">
-          Faça parte da comunidade viva do Restaurante Pirambeira • Salvador, BA.
+          Faça parte da comunidade viva do Preto Bar • Pituba, Salvador - BA.
         </p>
       </div>
 
@@ -138,7 +138,7 @@ export default function CadastroPage() {
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="block text-xs font-bold text-[#FBF8F5]">
-                Nome do Pirambeiro(a) (@)
+                Seu @ no Preto Bar
               </label>
               {username.trim().length >= 3 && (
                 <span

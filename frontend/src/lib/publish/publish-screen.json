@@ -21,15 +21,15 @@
       "checkin": {
         "active": true,
         "icon": "map-pin",
-        "title": "Você está no Pirambeira",
+        "title": "Você está no Preto Bar",
         "subtitle": "Check-in ativo",
         "statusIcon": "check-circle"
       }
     },
     "locationCard": {
       "type": "venue",
-      "id": "pirambeira",
-      "name": "Pirambeira",
+      "id": "pretobar",
+      "name": "Preto Bar",
       "city": "Salvador - BA",
       "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=400&q=80",
       "stats": {
@@ -78,7 +78,7 @@
     },
     "author": {
       "id": "current-user",
-      "username": "@voce.piramba",
+      "username": "@voce.pretobar",
       "avatar": "/images/avatar.jpg",
       "actions": {
         "tagFriends": {
@@ -90,7 +90,7 @@
     },
     "caption": {
       "label": "O que está rolando?",
-      "placeholder": "Conta pra galera o que está acontecendo no Pirambeira...",
+      "placeholder": "Conta pra galera o que está acontecendo no Preto Bar...",
       "maxLength": 280,
       "currentLength": 0
     },
@@ -128,8 +128,8 @@
     ],
     "metadata": {
       "location": {
-        "id": "pirambeira",
-        "name": "Pirambeira",
+        "id": "pretobar",
+        "name": "Preto Bar",
         "label": "Sua localização",
         "icon": "map-pin",
         "action": "changeLocation"
@@ -148,7 +148,7 @@
         {
           "id": "bar-feed",
           "label": "Feed do Bar",
-          "description": "Todo mundo no Piramba vê",
+          "description": "Todo mundo no Preto Bar vê",
           "icon": "home",
           "selected": true,
           "type": "multiple"

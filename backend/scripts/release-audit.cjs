@@ -8,7 +8,7 @@ for (const line of fs.readFileSync(path.join(__dirname, '../.env'), 'utf8').spli
 }
 const prisma = new PrismaClient();
 (async()=>{
-  const restaurant = await prisma.restaurant.findUnique({where:{slug:'pirambeira'}});
+  const restaurant = await prisma.restaurant.findUnique({where:{slug:'pretobar'}});
   const items = (Array.isArray(restaurant?.menuCategories)?restaurant.menuCategories:[]).flatMap(category=>category.items||[]);
   const tables = await prisma.$queryRaw`SELECT tablename, rowsecurity FROM pg_tables WHERE schemaname='public' AND tablename <> '_prisma_migrations'`;
   const pending = await prisma.$queryRaw`SELECT migration_name FROM _prisma_migrations WHERE finished_at IS NULL AND rolled_back_at IS NULL`;

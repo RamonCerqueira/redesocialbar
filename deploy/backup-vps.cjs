@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Root-only backup: public application database + uploaded media, encrypted at rest.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
-const root='/opt/pirambeira',dir=root+'/backups';fs.mkdirSync(dir,{recursive:true,mode:0o700});
+const root='/opt/pretobar',dir=root+'/backups';fs.mkdirSync(dir,{recursive:true,mode:0o700});
 const temp=fs.mkdtempSync(dir+'/.work-');
 function run(cmd,args,options={}){const r=spawnSync(cmd,args,{encoding:'utf8',...options});if(r.status!==0)throw new Error(cmd+' failed: '+(r.stderr||'').slice(0,500));return r.stdout||'';}
 function countFiles(folder){let n=0;for(const e of fs.readdirSync(folder,{withFileTypes:true})){if(e.isDirectory())n+=countFiles(path.join(folder,e.name));else if(e.isFile())n++;}return n;}

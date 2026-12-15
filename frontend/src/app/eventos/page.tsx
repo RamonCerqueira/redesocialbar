@@ -15,7 +15,7 @@ export default function EventosPage() {
   const loadEvents = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<BarEvent[]>('/events/restaurant/pirambeira');
+      const data = await apiRequest<BarEvent[]>('/events/restaurant/pretobar');
       setEvents(data);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Não foi possível carregar os eventos.');
@@ -41,7 +41,7 @@ export default function EventosPage() {
       <div className="pt-5 px-[18px] pb-3">
         <div className="flex items-center gap-1.5 text-[10px] font-black text-[#FFB800] uppercase tracking-widest mb-1">
           <Calendar className="w-3.5 h-3.5" />
-          <span>AGENDA DO PIRAMBEIRA</span>
+          <span>AGENDA DO PRETO BAR</span>
         </div>
         <h1 className="font-display font-black text-[27px] text-white tracking-tight leading-tight">
           Eventos & Samba

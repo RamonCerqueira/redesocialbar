@@ -4,7 +4,7 @@ import {apiRequest} from './api';
 export function useAdImpression(id:string|undefined,root:RefObject<HTMLElement|null>) {
  useEffect(()=>{
   const el=root.current;if(!id||!el)return;
-  const key='piramba-ad-view:'+id;
+  const key='pretobar-ad-view:'+id;
   try{if(sessionStorage.getItem(key))return;}catch{}
   let timer:ReturnType<typeof setTimeout>|undefined,visible=false,sent=false;
   const cancel=()=>{if(timer)clearTimeout(timer);timer=undefined;};

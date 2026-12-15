@@ -1,5 +1,5 @@
-export const INSTITUTIONAL_DOMAIN = '@pirambeira.com';
-export const SUPERADMIN_EMAIL = 'ramon@pirambeira.com';
+export const INSTITUTIONAL_DOMAIN = '@pretobartobar.com';
+export const SUPERADMIN_EMAIL = 'ramon@pretobartobar.com';
 export const INITIAL_PASSWORD = 'Acesso@123';
 
 export function normalizeEmail(email: string) {

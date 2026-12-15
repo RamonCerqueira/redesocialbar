@@ -16,7 +16,7 @@ export function BarNewsCarousel() {
   const touch = useRef<{x:number;y:number} | null>(null);
   const visible = useRef(false);
   useAdImpression(items[index % items.length]?.id,root);
-  useEffect(() => { let active = true; const load = () => { if(document.hidden) return; apiRequest<Advertisement[]>('/ads/restaurant/pirambeira').then(rows => { if(active) { const next = rows.filter(row => row.type === 'BANNER'); setItems(next); setIndex(i => Math.min(i,Math.max(0,next.length-1))); } }).catch(() => {}); }; load(); const timer = setInterval(load,30000); document.addEventListener('visibilitychange',load); return () => { active = false; clearInterval(timer); document.removeEventListener('visibilitychange',load); }; }, []);
+  useEffect(() => { let active = true; const load = () => { if(document.hidden) return; apiRequest<Advertisement[]>('/ads/restaurant/pretobar').then(rows => { if(active) { const next = rows.filter(row => row.type === 'BANNER'); setItems(next); setIndex(i => Math.min(i,Math.max(0,next.length-1))); } }).catch(() => {}); }; load(); const timer = setInterval(load,30000); document.addEventListener('visibilitychange',load); return () => { active = false; clearInterval(timer); document.removeEventListener('visibilitychange',load); }; }, []);
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReduced(motion.matches); sync(); motion.addEventListener('change', sync);

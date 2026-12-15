@@ -33,7 +33,7 @@ export function DeAgoraCameraModal({ isOpen, onClose, onStoryCreated }: DeAgoraC
       const mediaUrl = await uploadImage(photo);
       const story = await apiRequest<Story>('/stories', {
         method: 'POST',
-        body: JSON.stringify({ mediaUrl, mediaType: 'IMAGE', caption: caption.trim() || undefined, restaurantSlug: 'pirambeira' }),
+        body: JSON.stringify({ mediaUrl, mediaType: 'IMAGE', caption: caption.trim() || undefined, restaurantSlug: 'pretobar' }),
       });
       onStoryCreated(story);
       onClose();
@@ -44,14 +44,14 @@ export function DeAgoraCameraModal({ isOpen, onClose, onStoryCreated }: DeAgoraC
 
   if (!isOpen) return null;
   if (editing && source) return <PhotoEditor source={source} aspectRatio={9 / 16} onCancel={() => { setEditing(false); if (!photo) setSource(null); }} onConfirm={adjusted => { setPhoto(adjusted); setEditing(false); }} />;
-  if (!photo) return <CameraCapture title="De Agora • Piramba" onCapture={captured => { setSource(captured); setPhoto(captured); setEditing(false); }} onClose={onClose} />;
+  if (!photo) return <CameraCapture title="De Agora • Preto Bar" onCapture={captured => { setSource(captured); setPhoto(captured); setEditing(false); }} onClose={onClose} />;
   return <FullscreenDialog title="Prévia do De Agora" onClose={() => { if (!submitting) onClose(); }}>
     <div className="camera-screen">
       <img src={photo} alt="Foto para publicar no De Agora" className="camera-video camera-preview-image" />
       <div className="camera-shade" />
       <header className="camera-topbar">
         <button type="button" autoFocus disabled={submitting} className="camera-icon-button" aria-label="Fechar prévia" onClick={onClose}><X size={23} /></button>
-        <span className="camera-title">De Agora • Piramba</span>
+        <span className="camera-title">De Agora • Preto Bar</span>
         <button type="button" disabled={submitting} className="text-xs font-semibold text-amber-300" onClick={() => setPhoto(null)}>Tirar outra</button>
       </header>
       <div className="camera-preview-controls">

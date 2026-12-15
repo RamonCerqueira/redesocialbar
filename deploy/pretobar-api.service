@@ -1,15 +1,15 @@
 [Unit]
-Description=Pirambeira API
+Description=Preto Bar API
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=pirambeira
-Group=pirambeira
-WorkingDirectory=/opt/pirambeira/current/backend
-EnvironmentFile=/opt/pirambeira/shared/backend.env
-ExecStart=/opt/pirambeira/runtime/bin/node dist/main.js
+User=pretobar
+Group=pretobar
+WorkingDirectory=/opt/pretobar/current/backend
+EnvironmentFile=/opt/pretobar/shared/backend.env
+ExecStart=/opt/pretobar/runtime/bin/node dist/main.js
 Restart=on-failure
 RestartSec=5
 MemoryMax=512M
@@ -17,7 +17,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/pirambeira
+ReadWritePaths=/opt/pretobar
 UMask=0077
 
 [Install]

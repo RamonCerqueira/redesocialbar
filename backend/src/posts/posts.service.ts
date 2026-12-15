@@ -25,7 +25,7 @@ export class PostsService {
         table: dto.tableNumber,
         target: dto.targetPatron,
         isAnonymous: dto.isAnonymous,
-        context: dto.flirtContext || dto.tableNumber || 'No Piramba',
+        context: dto.flirtContext || dto.tableNumber || 'No Preto Bar',
       });
     }
 
@@ -56,7 +56,7 @@ export class PostsService {
       },
     });
 
-    // Se marcou um pirambeiro, disparar notificação automática
+    // Se marcou alguém no bar, disparar notificação automática
     if (dto.targetPatron) {
       const cleanTarget = dto.targetPatron.replace(/^@/, '').trim();
       if (cleanTarget) {
@@ -79,7 +79,7 @@ export class PostsService {
               where: { id: userId },
               include: { profile: true },
             });
-            const senderName = dto.isAnonymous ? 'Um pirambeiro secreto 🤫' : sender?.profile?.name || 'Alguém';
+            const senderName = dto.isAnonymous ? 'Um admirador secreto 🤫' : sender?.profile?.name || 'Alguém';
             const tableSuffix = dto.tableNumber ? ` da ${dto.tableNumber}` : '';
 
             await this.prisma.notification.create({
@@ -273,9 +273,9 @@ export class PostsService {
         isBarOfficial: true,
         author: {
           id: post.author.id,
-          name: post.author.profile?.name || 'Pirambeira Bar',
-          username: post.author.profile?.username || 'pirambeira.bar',
-          avatarUrl: post.author.profile?.avatarUrl || '/LogoPirambeiraSemFundo.png',
+          name: post.author.profile?.name || 'Preto Bar',
+          username: post.author.profile?.username || 'pretobar',
+          avatarUrl: post.author.profile?.avatarUrl || '/LogoPretoBarSemFundo.png',
           checkInCount: post.author.profile?.checkInCount ?? 0,
           isOfficial: true,
         },

@@ -17,7 +17,7 @@ export async function submitPost(postData: PostModel): Promise<any> {
   return await apiRequest('/posts', {
     method: 'POST',
     body: JSON.stringify({
-      restaurantSlug: postData.venueId || 'pirambeira',
+      restaurantSlug: postData.venueId || 'pretobar',
       type,
       content: postData.caption,
       flirtContext: postData.location.name,

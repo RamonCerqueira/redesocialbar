@@ -47,7 +47,7 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3001;
   await app.listen(port, process.env.HOST || '0.0.0.0');
-  console.log(`🚀 Tô no Piramba Backend executando em http://localhost:${port}/api`);
+  console.log(`🚀 Tô no Preto Bar Backend executando em http://localhost:${port}/api`);
 }
 
 bootstrap();

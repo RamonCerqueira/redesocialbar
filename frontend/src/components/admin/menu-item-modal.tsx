@@ -222,7 +222,7 @@ export function MenuItemModal({
           <input
             id="mi-name"
             autoFocus
-            placeholder="Ex.: Peixada Baiana do Pirambeira"
+            placeholder="Ex.: Pastéis do Preto (Porção Especial)"
             value={form.name}
             onChange={e => update('name', e.target.value)}
             maxLength={80}

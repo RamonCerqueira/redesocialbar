@@ -13,7 +13,7 @@ interface PatronCardProps {
   restaurantSlug?: string;
 }
 
-export function PatronCard({ patron, restaurantSlug = 'pirambeira' }: PatronCardProps) {
+export function PatronCard({ patron, restaurantSlug = 'pretobar' }: PatronCardProps) {
   const { user } = useAuth();
   const [isSendingInterest, setIsSendingInterest] = useState(false);
   const [interestSent, setInterestSent] = useState(false);

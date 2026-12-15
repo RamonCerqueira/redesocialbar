@@ -39,7 +39,7 @@ const configs:Partial<Record<Section,ResourceConfig>>={
     {key:'imageUrl',label:'Imagem do banner',type:'image',required:true,hint:'Prefira fotografia sem texto incorporado; mantenha o assunto principal no centro ou à direita. A chamada será exibida sobre um degradê.',imageSizes:{'BANNER':'1200 x 800 (3:2) · paisagem, adaptada ao celular','SPONSORED_POST':'1080 x 1080 (1:1) · quadrado','SIDEBAR':'800 x 600 (4:3) · paisagem'}},
     {key:'buttonText',label:'Texto do botão',required:true,default:'Saiba mais',max:18,hint:'CTA curto. Ex.: Saiba mais, Garantir, Ver cardápio.'},
     {key:'targetUrl',label:'Endereço do botão',type:'url',required:true,hint:'Link de destino quando o usuário tocar no botão.'},
-    {key:'sponsorName',label:'Nome do anunciante',required:true,default:'Pirambeira',max:24,hint:'Exibido acima do título em destaque.'},
+    {key:'sponsorName',label:'Nome do anunciante',required:true,default:'Preto Bar',max:24,hint:'Exibido acima do título em destaque.'},
     {key:'isActive',label:'Exibir no aplicativo',type:'checkbox',default:true},
     {key:'startsAt',label:'Início da exibição (Salvador)',type:'datetime-local',hint:'Opcional. Sem início, aparece assim que estiver ativo.'},
     {key:'endsAt',label:'Término da exibição (Salvador)',type:'datetime-local',hint:'Opcional. A oferta deixa de aparecer automaticamente neste horário.'},
@@ -72,9 +72,9 @@ export default function AdminPage(){
   if(isLoading)return <div className="admin-gate">Verificando acesso…</div>;
   if(!allowed)return <div className="admin-gate"><div><h1>Painel do restaurante</h1><p>Entre com uma conta autorizada para gerenciar o estabelecimento.</p><Link className="admin-button" href="/login">Entrar</Link> <Link className="admin-button secondary" href="/">Voltar ao aplicativo</Link></div></div>;
   return <div className="admin-workspace">
-    <AdminMobileNavigation items={user?.role==='SUPERADMIN'&&user.email.toLowerCase()==='ramon@pirambeira.com'?[...navigation,{id:'team',label:'Equipe e acessos',icon:ShieldCheck}]:navigation} section={section} onNavigate={id=>setSection(id as Section)} name={user?.profile?.name||'Administração'} onLogout={logout}/>
-    <aside className="admin-sidebar"><div className="admin-brand">Pirambeira<span style={{color:'#e4b363'}}>.</span><small>GESTÃO DO RESTAURANTE</small></div>
-      <nav className="admin-nav" aria-label="Menu administrativo">{navigation.map(item=><button key={item.id} aria-current={section===item.id?'page':undefined} onClick={()=>setSection(item.id)}><item.icon size={17}/>{item.label}</button>)}{user?.role==='SUPERADMIN'&&user.email.toLowerCase()==='ramon@pirambeira.com'&&<button aria-current={section==='team'?'page':undefined} onClick={()=>setSection('team')}><ShieldCheck size={17}/>Equipe e acessos</button>}</nav>
+    <AdminMobileNavigation items={user?.role==='SUPERADMIN'&&user.email.toLowerCase()==='ramon@pretobartobar.com'?[...navigation,{id:'team',label:'Equipe e acessos',icon:ShieldCheck}]:navigation} section={section} onNavigate={id=>setSection(id as Section)} name={user?.profile?.name||'Administração'} onLogout={logout}/>
+    <aside className="admin-sidebar"><div className="admin-brand">Preto Bar<span style={{color:'#F5B82E'}}>.</span><small>GESTÃO DO BAR</small></div>
+      <nav className="admin-nav" aria-label="Menu administrativo">{navigation.map(item=><button key={item.id} aria-current={section===item.id?'page':undefined} onClick={()=>setSection(item.id)}><item.icon size={17}/>{item.label}</button>)}{user?.role==='SUPERADMIN'&&user.email.toLowerCase()==='ramon@pretobartobar.com'&&<button aria-current={section==='team'?'page':undefined} onClick={()=>setSection('team')}><ShieldCheck size={17}/>Equipe e acessos</button>}</nav>
       <footer><p>{user?.profile?.name}</p><p>{user?.email}</p><div className="admin-actions"><Link href="/" target="_blank"><ExternalLink size={14} style={{display:'inline'}}/> Abrir aplicativo</Link><button className="admin-button secondary" onClick={logout}><LogOut size={14}/>Sair</button></div></footer>
     </aside>
     <main className="admin-main"><header className="admin-topbar"><div><small>ESTABELECIMENTO / ADMINISTRAÇÃO</small><h1>{section==='team'?'Equipe e acessos':navigation.find(n=>n.id===section)?.label}</h1></div>
@@ -126,7 +126,7 @@ function Coupons({slug}:{slug:string}){
     catch(error){setError(errorText(error));}finally{setBusy(false);}
   }
   return <>{error&&<p role="alert" className="admin-message error">{error}</p>}{notice&&<p role="status" className="admin-message">{notice}</p>}
-    <section className="admin-card" style={{marginBottom:22}}><h2>Validar cupom no atendimento</h2><p className="admin-muted">A confirmação registra o uso e impede que o código seja utilizado novamente.</p><form onSubmit={validate} className="admin-actions"><input aria-label="Código do cupom" placeholder="PIRAMBA-…" required value={code} onChange={e=>setCode(e.target.value.toUpperCase())} style={{maxWidth:360}}/><button className="admin-button" disabled={busy}>{busy?'Aguarde…':'Confirmar utilização'}</button></form></section>
+    <section className="admin-card" style={{marginBottom:22}}><h2>Validar cupom no atendimento</h2><p className="admin-muted">A confirmação registra o uso e impede que o código seja utilizado novamente.</p><form onSubmit={validate} className="admin-actions"><input aria-label="Código do cupom" placeholder="PRETOBAR-…" required value={code} onChange={e=>setCode(e.target.value.toUpperCase())} style={{maxWidth:360}}/><button className="admin-button" disabled={busy}>{busy?'Aguarde…':'Confirmar utilização'}</button></form></section>
     <section className="admin-card"><div className="admin-toolbar"><h2>Histórico de emissão</h2><button className="admin-button secondary" onClick={()=>void load()} disabled={busy}>Atualizar</button></div>
       <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Código</th><th>Promoção</th><th>Cliente</th><th>Status</th><th>Emissão</th><th>Utilização</th></tr></thead><tbody>{items.map(c=><tr key={c.id}><td data-label="Código"><code>{c.code}</code></td><td data-label="Promoção">{c.promotion.title}</td><td data-label="Cliente">{c.user.profile?.name||'Cliente'}</td><td data-label="Status">{c.status==='USED'?'Utilizado':new Date(c.promotion.validUntil)<new Date()?'Expirado':'Disponível'}</td><td data-label="Emissão">{new Date(c.claimedAt).toLocaleString('pt-BR')}</td><td data-label="Utilização">{c.usedAt?new Date(c.usedAt).toLocaleString('pt-BR'):'—'}</td></tr>)}</tbody></table></div>
       {!items.length&&!busy&&<div className="admin-empty">Nenhum cupom emitido. Crie uma promoção para disponibilizar o primeiro lote.</div>}{cursor&&<button disabled={busy} className="admin-button secondary" onClick={()=>void load(cursor)}>Carregar mais</button>}
@@ -193,7 +193,7 @@ const DEFAULT_MENU: MenuCategory[] = [
     highlight: true,
     items: [
       {
-        name: 'Peixada Baiana do Pirambeira',
+        name: 'Pastéis do Preto (Porção Especial)',
         description: 'Peixe fresco do dia cozido no leite de coco com dendê, camarão seco, pimenta de cheiro e farofa de dendê. Receita de família.',
         price: 'R$ 98,00',
         portion: 'Serve 2 pessoas',
@@ -219,7 +219,7 @@ const DEFAULT_MENU: MenuCategory[] = [
     description: 'Assinaturas do barman e clássicos.',
     items: [
       {
-        name: 'Caipirinha do Pirambeira',
+        name: 'Drink do Pretinho Autoral',
         description: 'Limão taiti, cachaça artesanal do recôncavo, açúcar cristal, gelo em pedra e toque de laranja baiana.',
         price: 'R$ 22,00',
         portion: '400 ml',

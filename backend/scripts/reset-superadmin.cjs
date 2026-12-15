@@ -7,7 +7,7 @@ for (const line of fs.readFileSync(path.join(__dirname, '../.env'), 'utf8').spli
   if (match) process.env[match[1]] = match[2];
 }
 const prisma = new PrismaClient();
-const email = 'ramon@pirambeira.com';
+const email = 'ramon@pretobartobar.com';
 (async () => {
   const accounts = await prisma.user.findMany({ where: { email: { equals: email, mode: 'insensitive' } }, select: { id: true, status: true } });
   if (accounts.length !== 1) throw new Error('É necessária exatamente uma conta existente do Ramon.');

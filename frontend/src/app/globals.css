@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  /* PIRAMBEIRA DESIGN SYSTEM — EXACT JSON SPEC */
-  --background: #080807;
-  --backgroundSecondary: #0D0C0B;
-  --card: #12110F;
-  --cardSecondary: #181512;
-  --border: #3A2908;
-  --border-card: #352A16;
+  /* PRETO BAR DESIGN SYSTEM — OBSIDIAN & NEON GOLD */
+  --background: #070708;
+  --backgroundSecondary: #0C0C0E;
+  --card: #111113;
+  --cardSecondary: #17171A;
+  --border: #3B2B0C;
+  --border-card: #2E2414;
 
-  --primary: #FFB800;
-  --primaryLight: #FFC928;
-  --primaryDark: #D99000;
+  --primary: #F5B82E;
+  --primaryLight: #FFD15C;
+  --primaryDark: #C98E10;
 
   --orange: #FF7900;
   --red: #E52532;

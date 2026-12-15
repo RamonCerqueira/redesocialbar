@@ -67,7 +67,7 @@ export default function RestaurantDetailPage({ params }: RestaurantPageProps) {
       });
       setActiveCheckIn(res);
       loadRestaurant();
-      alert('Check-in realizado com sucesso no Restaurante Pirambeira!');
+      alert('Check-in realizado com sucesso no Preto Bar!');
     } catch (err: any) {
       alert(err.message || 'Erro ao realizar check-in.');
     }
@@ -95,7 +95,7 @@ export default function RestaurantDetailPage({ params }: RestaurantPageProps) {
   }
 
   const fallbackCover = 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80';
-  const fallbackLogo = '/LogoPirambeiraSemFundo.png';
+  const fallbackLogo = '/LogoPretoBarSemFundo.png';
   const logoUrl = restaurant?.logoUrl || fallbackLogo;
   const taglineText = restaurant?.tagline || 'Bar & Encontros';
   const subLocality = [restaurant?.neighborhood, [restaurant?.city, restaurant?.state].filter(Boolean).join(' - ')].filter(Boolean).join(' • ') || 'Salvador - BA';
@@ -217,7 +217,7 @@ export default function RestaurantDetailPage({ params }: RestaurantPageProps) {
             <span>Cardápio</span>
           </button>
           <a
-            href={`https://instagram.com/${encodeURIComponent(String(restaurant.instagram || 'pirambeira.bar').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0])}`}
+            href={`https://instagram.com/${encodeURIComponent(String(restaurant.instagram || 'pretobar').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0])}`}
             target="_blank"
             rel="noreferrer"
             className="h-[38px] rounded-[19px] border border-[#302A20] bg-[#11100F] text-white hover:border-[#FFB800]/40 font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-all"

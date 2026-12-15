@@ -24,7 +24,7 @@ export default function EncontrosPage() {
   const loadMeetups = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<Meetup[]>('/meetups/restaurant/pirambeira');
+      const data = await apiRequest<Meetup[]>('/meetups/restaurant/pretobar');
       setMeetups(data);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Não foi possível carregar os encontros.');
@@ -54,7 +54,7 @@ export default function EncontrosPage() {
           title,
           description,
           scheduledFor: new Date(scheduledFor).toISOString(),
-          restaurantSlug: 'pirambeira',
+          restaurantSlug: 'pretobar',
         }),
       });
       setShowCreateModal(false);
@@ -83,7 +83,7 @@ export default function EncontrosPage() {
               Mesas Comunitárias
             </h1>
             <p className="text-xs text-[#A89F96] mt-1.5 max-w-lg leading-relaxed font-medium">
-              Combine uma mesa aberta no Pirambeira, puxe uma cadeira com outros frequentadores ou venha tomar uma depois do trampo.
+              Combine uma mesa aberta no Preto Bar, puxe uma cadeira na calçada com outros frequentadores ou venha tomar um chopp depois do trampo.
             </p>
           </div>
 
@@ -140,7 +140,7 @@ export default function EncontrosPage() {
               </h3>
             </div>
             <p className="text-xs text-[#A89F96] leading-relaxed">
-              Crie uma mesa aberta no Restaurante Pirambeira para outros frequentadores puxarem uma cadeira.
+              Crie uma mesa aberta no Preto Bar para outros frequentadores puxarem uma cadeira.
             </p>
 
             <form onSubmit={handleCreateMeetup} className="space-y-3.5 pt-1">

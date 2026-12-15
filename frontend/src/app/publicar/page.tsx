@@ -43,7 +43,7 @@ export default function PublicarPage() {
   const [patrons, setPatrons] = useState<Patron[]>([]);
   useEffect(() => {
     // Busca apenas quem o usuário segue e está no bar agora
-    apiRequest<{patrons: Patron[]}>('/check-ins/who-is-here/pirambeira?filter=friends')
+    apiRequest<{patrons: Patron[]}>('/check-ins/who-is-here/pretobar?filter=friends')
       .then(data => setPatrons(data.patrons))
       .catch(() => setPatrons([]));
   }, []);
@@ -115,15 +115,15 @@ export default function PublicarPage() {
     try {
       const postPayload: PostModel = {
         authorId: user.id || 'current-user',
-        venueId: 'pirambeira',
+        venueId: 'pretobar',
         type: mediaType,
         media: selectedPhoto ? [{ type: 'image', url: selectedPhoto }] : [],
         caption: caption.trim(),
         tags: selectedTags,
         taggedUsers,
         location: {
-          venueId: 'pirambeira',
-          name: 'Pirambeira',
+          venueId: 'pretobar',
+          name: 'Preto Bar',
         },
         visibility,
       };
@@ -174,7 +174,7 @@ export default function PublicarPage() {
               Publicar
             </h1>
             <p className="text-[10px] text-[#A9A5A0] mt-0.5">
-              Compartilhe seu momento no Piramba
+              Compartilhe seu momento no Preto Bar
             </p>
           </div>
         </div>
@@ -184,7 +184,7 @@ export default function PublicarPage() {
           <span className="w-2 h-2 rounded-full bg-[#00D084] indicator-pulse-emerald" />
           <div className="leading-tight">
             <span className="text-[11px] font-bold text-white block">
-              Pirambeira
+              Preto Bar
             </span>
             <span className="text-[9px] text-[#FFB800] font-extrabold block">
               {activeCheckIn ? 'Check-in ativo' : 'Sem check-in ativo'}
@@ -245,7 +245,7 @@ export default function PublicarPage() {
             className="w-9 h-9 rounded-2xl object-cover border border-amber-500/40"
           />
           <span className="text-xs font-bold text-[#FBF8F5]">
-            {user?.profile?.username ? `@${user.profile.username}` : '@voce.piramba'}
+            {user?.profile?.username ? `@${user.profile.username}` : '@voce.pretobar'}
           </span>
         </div>
 
@@ -271,7 +271,7 @@ export default function PublicarPage() {
           maxLength={280}
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
-          placeholder="O que está rolando? Conta pra galera o que está acontecendo no Pirambeira..."
+          placeholder="O que está rolando? Conta pra galera o que está acontecendo no Preto Bar..."
           className="w-full bg-transparent border-none text-xs text-white placeholder-[#716D68] focus:outline-none resize-none leading-relaxed font-medium"
         />
         <div className="text-right">

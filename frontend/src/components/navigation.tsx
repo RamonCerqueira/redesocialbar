@@ -12,13 +12,13 @@ const destinations = [
   { label: 'Mensagens', href: '/mensagens', icon: MessageCircle },
   { label: 'Privacidade e termos', href: '/central-de-privacidade', icon: UserRound },
   { label: 'Início', href: '/', icon: Home },
-  { label: 'Feed do Piramba', href: '/feed', icon: Flame },
+  { label: 'Feed do Preto Bar', href: '/feed', icon: Flame },
   { label: 'Quem está aqui agora?', href: '/aqui', icon: Compass },
   { label: 'Mural da Paquera', href: '/paquera', icon: Heart },
   { label: 'Mesas & Encontros', href: '/encontros', icon: Beer },
   { label: 'Eventos & Samba', href: '/eventos', icon: CalendarDays },
   { label: 'Promoções & Cupons', href: '/promocoes', icon: Ticket },
-  { label: 'Restaurante Pirambeira', href: '/restaurante/pirambeira', icon: Store },
+  { label: 'Preto Bar', href: '/restaurante/pretobar', icon: Store },
 ];
 const extras = destinations.filter(item => !['/', '/feed', '/paquera'].includes(item.href));
 export function Navigation() {
@@ -104,7 +104,7 @@ export function Navigation() {
       <dialog ref={sheet} id="mobile-more-menu" aria-labelledby="more-menu-title" onClose={() => { setOpen(false); moreButton.current?.focus(); }} onClick={event => { if (event.target === sheet.current) close(); }} className="fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none max-h-[88dvh] bg-transparent p-0 text-white border-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm">
         <div className="mx-auto max-w-lg bg-[#141512] border border-white/10 rounded-t-[28px] p-6 max-h-[88dvh] overflow-y-auto" style={{ paddingBottom: 'max(28px, env(safe-area-inset-bottom))' }}>
           <div className="w-9 h-1 bg-white/15 rounded-full mx-auto mb-5" aria-hidden="true" />
-          <header className="flex items-start justify-between mb-6"><div><p className="text-[10px] tracking-[.2em] text-amber-400 mb-1">TÔ NO PIRAMBA</p><h2 id="more-menu-title" className="text-xl font-semibold tracking-tight">A noite continua.</h2></div><button autoFocus aria-label="Fechar menu" onClick={close} className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 text-stone-400 hover:text-white"><X size={19} /></button></header>
+          <header className="flex items-start justify-between mb-6"><div><p className="text-[10px] tracking-[.2em] text-amber-400 mb-1">TÔ NO PRETO BAR</p><h2 id="more-menu-title" className="text-xl font-semibold tracking-tight">A noite continua.</h2></div><button autoFocus aria-label="Fechar menu" onClick={close} className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 text-stone-400 hover:text-white"><X size={19} /></button></header>
           <Link href={user ? '/perfil' : '/login'} onClick={close} className="flex items-center gap-3 p-4 mb-5 rounded-2xl border border-amber-300/15 bg-amber-300/5">
             <div className="w-10 h-10 rounded-full bg-amber-300/10 flex items-center justify-center">{user?.profile.avatarUrl ? <img src={user.profile.avatarUrl} alt="" className="w-full h-full object-cover rounded-full" /> : <UserRound size={20} className="text-amber-300" />}</div>
             <div className="flex-1"><p className="text-sm font-semibold">{user?.profile.name || 'Entre para fazer parte'}</p><p className="text-[11px] text-stone-400 mt-1">{user ? 'Ver meu perfil' : 'Sua mesa, seus encontros, sua noite.'}</p></div><ArrowUpRight size={17} className="text-amber-300" />
@@ -118,12 +118,12 @@ export function Navigation() {
       </dialog>
 
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-[#080706] border-r border-[#221B16] flex-col z-40 p-5">
-        <Link href="/" className="flex items-center gap-3 pb-6 border-b border-white/10"><img src="/LogoPirambeiraSemFundo.png" alt="Pirambeira" className="w-12 h-12 object-contain" /><div><span className="font-bold tracking-wide">PIRAMBA</span><p className="text-xs text-stone-500 mt-1">Bar & Encontros</p></div></Link>
+        <Link href="/" className="flex items-center gap-3 pb-6 border-b border-white/10"><img src="/LogoPretoBarSemFundo.png" alt="Preto Bar" className="w-12 h-12 object-contain" /><div><span className="font-bold tracking-wide">PRETO BAR</span><p className="text-xs text-stone-500 mt-1">Pituba · Desde 2010</p></div></Link>
         <nav aria-label="Menu lateral" className="flex-1 py-5 space-y-1 overflow-y-auto">{destinations.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} className={'flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-medium transition-colors ' + (pathname === item.href ? 'bg-amber-400/10 text-amber-400 border border-amber-400/25' : 'text-stone-400 border border-transparent hover:bg-white/5 hover:text-white')}><item.icon size={16} />{item.label}</Link>)}
           {admin && <Link href="/admin" className="flex items-center gap-3 px-3.5 py-3 mt-5 border-t border-white/10 text-xs text-amber-300"><LayoutDashboard size={16} />Administração</Link>}
           <RideLinks />
         </nav>
-        <Link href={user ? '/perfil' : '/login'} className="flex items-center gap-3 pt-5 border-t border-white/10"><UserRound size={20} className="text-amber-300" /><div><p className="text-xs font-semibold">{user?.profile.name || 'Entrar no Piramba'}</p><p className="text-[11px] text-stone-500 mt-1">{user ? 'Meu perfil' : 'Faça parte da comunidade'}</p></div></Link>
+        <Link href={user ? '/perfil' : '/login'} className="flex items-center gap-3 pt-5 border-t border-white/10"><UserRound size={20} className="text-amber-300" /><div><p className="text-xs font-semibold">{user?.profile.name || 'Entrar no Preto Bar'}</p><p className="text-[11px] text-stone-500 mt-1">{user ? 'Meu perfil' : 'Faça parte da comunidade'}</p></div></Link>
       </aside>
     </>);
 }

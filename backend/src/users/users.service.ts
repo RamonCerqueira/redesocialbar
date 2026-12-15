@@ -179,7 +179,7 @@ export class UsersService {
       data: {
         userId: targetUserId,
         type: 'FOLLOW',
-        title: 'Novo seguidor no Piramba!',
+        title: 'Novo seguidor no Preto Bar!',
         body: `${follower?.profile?.name || 'Alguém'} começou a seguir você.`,
         link: `/perfil/${follower?.profile?.username}`,
       },

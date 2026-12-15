@@ -157,7 +157,7 @@ export function PostCard({ post, onPostUpdate }: PostCardProps) {
     if (navigator.share) {
       navigator
         .share({
-          title: `Tô no Piramba - Momento de ${post.author.name}`,
+          title: `Tô no Preto Bar - Momento de ${post.author.name}`,
           text: post.content,
           url: window.location.href,
         })
@@ -176,7 +176,7 @@ export function PostCard({ post, onPostUpdate }: PostCardProps) {
       {/* Altura acompanha o nome e os selos sem encostar nas bordas. */}
       <div className="min-h-[76px] px-4 py-3 flex items-center justify-between gap-3">
         <Link
-          href={isOfficial ? '/restaurante/pirambeira' : `/perfil/${post.author.username}`}
+          href={isOfficial ? '/restaurante/pretobar' : `/perfil/${post.author.username}`}
           className="flex items-center gap-[9px] group min-w-0 flex-1"
         >
           <div className="relative shrink-0">
@@ -228,7 +228,7 @@ export function PostCard({ post, onPostUpdate }: PostCardProps) {
               <span>|</span>
               <span className="flex items-center gap-0.5 text-white/70">
                 <MapPin className="w-3 h-3 text-[#FFB800]" />
-                Pirambeira Bar
+                Preto Bar
               </span>
             </p>
           </div>
@@ -351,7 +351,7 @@ export function PostCard({ post, onPostUpdate }: PostCardProps) {
         <div className="post-feed-media">
           <img
             src={post.media[0]}
-            alt="Momento no Piramba"
+            alt="Momento no Preto Bar"
             className="w-full h-full object-contain"
             loading="lazy"
           />

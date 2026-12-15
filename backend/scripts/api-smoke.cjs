@@ -21,7 +21,7 @@ async function request(route, token, method = 'GET', body) {
   return { status: response.status, data: await response.json().catch(() => null) };
 }
 async function user(index, role = 'USER') {
-  const record = await prisma.user.create({ data: { email: prefix + index + '@example.test', role, passwordHash: 'not-a-login-password', profile: { create: { username: 'pirambeira_' + prefix.replaceAll('-', '') + index, name: 'Teste ' + index } } } });
+  const record = await prisma.user.create({ data: { email: prefix + index + '@example.test', role, passwordHash: 'not-a-login-password', profile: { create: { username: 'pretobar_' + prefix.replaceAll('-', '') + index, name: 'Teste ' + index } } } });
   users.push(record.id);
   return { ...record, token: jwt.sign({ sub: record.id }, { expiresIn: '10m' }) };
 }
@@ -51,7 +51,7 @@ async function user(index, role = 'USER') {
   const post = await request(adminPath + '/posts', owner.token, 'POST', { content: 'Oferta de teste', mediaUrls: [media.data.url], buttonText: 'Ver oferta', buttonUrl: 'https://example.com', isPinned: true });
   check('gestor cria publicação oficial com botão', post.status === 201 && post.data.isOfficial);
   check('outro gestor não edita publicação', (await request(adminPath + '/posts/' + post.data.id, outsider.token, 'PUT', { content: 'Não permitido' })).status === 403);
-  await request('/posts', a.token, 'POST', { restaurantSlug: r.slug, content: 'Nome com pirambeira não vira oficial' });
+  await request('/posts', a.token, 'POST', { restaurantSlug: r.slug, content: 'Nome com pretobar não vira oficial' });
   const official = await request('/posts/bar/' + r.slug);
   check('nome de usuário não falsifica selo oficial', official.data.length === 1 && official.data[0].id === post.data.id);
   check('botão chega ao aplicativo', official.data[0].buttonText === 'Ver oferta');

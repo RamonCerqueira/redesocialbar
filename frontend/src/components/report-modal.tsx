@@ -31,7 +31,7 @@ export function ReportModal({
       await apiRequest('/moderation/reports', {
         method: 'POST',
         body: JSON.stringify({
-          restaurantSlug: 'pirambeira',
+          restaurantSlug: 'pretobar',
           targetType,
           targetId,
           reason,
@@ -65,7 +65,7 @@ export function ReportModal({
             <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
             <h4 className="font-display font-bold text-[#FBF8F5] text-base">Denúncia Enviada</h4>
             <p className="text-xs text-[#A89F96] mt-1 leading-relaxed">
-              Obrigado por ajudar a manter o Restaurante Pirambeira um ambiente seguro e acolhedor.
+              Obrigado por ajudar a manter o Preto Bar um ambiente seguro e acolhedor.
             </p>
           </div>
         ) : (
@@ -76,7 +76,7 @@ export function ReportModal({
             </div>
 
             <p className="text-xs text-[#A89F96] leading-relaxed">
-              Sua denúncia é confidencial e será avaliada com prioridade pela gerência do Pirambeira.
+              Sua denúncia é confidencial e será avaliada com prioridade pela gerência do Preto Bar.
             </p>
 
             <div>

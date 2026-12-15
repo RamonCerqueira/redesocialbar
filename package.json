@@ -1,5 +1,5 @@
 {
-  "name": "to-no-piramba-monorepo",
+  "name": "to-no-preto-bar-monorepo",
   "version": "1.0.0",
   "private": true,
   "pnpm": {
@@ -9,7 +9,7 @@
       "deepmerge-ts": "8.0.0"
     }
   },
-  "description": "Plataforma de comunidade social exclusiva para frequentadores de bares e restaurantes - Tô no Piramba",
+  "description": "Plataforma de comunidade social exclusiva para frequentadores do Preto Bar - Tô no Preto Bar",
   "scripts": {
     "dev:backend": "pnpm --filter backend dev",
     "dev:frontend": "pnpm --filter frontend dev",
@@ -35,8 +35,8 @@
     "nestjs",
     "prisma",
     "salvador",
-    "pirambeira"
+    "pretobar"
   ],
-  "author": "Equipe Tô no Piramba",
+  "author": "Equipe Tô no Preto Bar",
   "license": "MIT"
 }

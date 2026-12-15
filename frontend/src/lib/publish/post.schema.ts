@@ -32,15 +32,15 @@ export interface PostModel {
 
 export const INITIAL_POST_MODEL: PostModel = {
   authorId: 'current-user',
-  venueId: 'pirambeira',
+  venueId: 'pretobar',
   type: 'photo',
   media: [],
   caption: '',
   tags: [],
   taggedUsers: [],
   location: {
-    venueId: 'pirambeira',
-    name: 'Pirambeira',
+    venueId: 'pretobar',
+    name: 'Preto Bar',
   },
   visibility: {
     barFeed: true,

@@ -40,16 +40,16 @@ export default function LoginPage() {
       <div className="text-center space-y-2">
         <div className="w-24 h-24 mx-auto flex items-center justify-center mb-1">
           <img
-            src="/LogoPirambeiraSemFundo.png"
-            alt="Pirambeira Bar"
+            src="/LogoPretoBarSemFundo.png"
+            alt="Preto Bar"
             className="w-full h-full object-contain drop-shadow-[0_4px_16px_rgba(245,166,35,0.3)]"
           />
         </div>
         <h1 className="font-display font-black text-2xl text-[#FBF8F5] tracking-tight">
-          Entrar no Tô no Piramba
+          Entrar no Tô no Preto Bar
         </h1>
         <p className="text-xs text-[#A89F96]">
-          Sua comunidade exclusiva no Restaurante Pirambeira • Pituba, Salvador.
+          Sua comunidade exclusiva no Preto Bar • Pituba, Salvador.
         </p>
       </div>
 

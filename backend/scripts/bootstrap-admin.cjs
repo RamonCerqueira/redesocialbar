@@ -10,17 +10,17 @@ for (const line of fs.readFileSync(path.join(__dirname, '../.env'), 'utf8').spli
 const prisma = new PrismaClient();
 (async () => {
   const email = process.argv[2]?.trim().toLowerCase();
-  if (email !== 'ramon@pirambeira.com') throw new Error('O bootstrap é exclusivo de Ramon. Cadastre a equipe pelo painel do superadministrador.');
+  if (email !== 'ramon@pretobartobar.com') throw new Error('O bootstrap é exclusivo de Ramon. Cadastre a equipe pelo painel do superadministrador.');
   const restaurant = await prisma.restaurant.upsert({
-    where: { slug: 'pirambeira' }, update: {},
-    create: { name: 'Restaurante Pirambeira', slug: 'pirambeira', address: 'Pituba, Salvador - BA', tagline: 'Eu estou aqui. Você está aqui.' },
+    where: { slug: 'pretobar' }, update: {},
+    create: { name: 'Preto Bar', slug: 'pretobar', address: 'Rua Guillard Muniz, 771 - Pituba, Salvador - BA, 41810-110', tagline: 'Eu estou aqui. Você está aqui.' },
   });
   let user = await prisma.user.findUnique({ where: { email } });
   if (!user) {
     const password = 'Acesso@123';
     user = await prisma.user.create({ data: {
       email, passwordHash: await bcrypt.hash(password, 12), role: 'SUPERADMIN', mustChangePassword: true,
-      profile: { create: { name: 'Administração Pirambeira', username: 'gestao_' + randomBytes(4).toString('hex'), city: 'Salvador, BA', invisibleMode: true, showInFlirtRadar: false } },
+      profile: { create: { name: 'Administração Preto Bar', username: 'gestao_' + randomBytes(4).toString('hex'), city: 'Salvador, BA', invisibleMode: true, showInFlirtRadar: false } },
     } });
     const credentialsPath = path.join(__dirname, '../../.admin-access.local');
     fs.writeFileSync(credentialsPath, 'Acesso inicial ao painel\nE-mail: ' + email + '\nSenha inicial: ' + password + '\nEntre em /login. A criação de uma nova senha será obrigatória antes de acessar o painel.\n', { mode: 0o600 });

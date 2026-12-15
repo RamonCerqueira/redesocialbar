@@ -21,7 +21,7 @@ interface FlirtNoteCardProps {
   restaurantSlug?: string;
 }
 
-export function FlirtNoteCard({ note, restaurantSlug = 'pirambeira' }: FlirtNoteCardProps) {
+export function FlirtNoteCard({ note, restaurantSlug = 'pretobar' }: FlirtNoteCardProps) {
   const { user } = useAuth();
   const [cheersCount, setCheersCount] = useState(note.likesCount || 0);
   const [hasCheered, setHasCheered] = useState(!!note.hasCheered);
@@ -172,7 +172,7 @@ export function FlirtNoteCard({ note, restaurantSlug = 'pirambeira' }: FlirtNote
               </div>
               <div>
                 <span className="text-xs font-semibold text-[#C5BCB2] block leading-none">
-                  Pirambeiro Secreto
+                  Admirador Secreto
                 </span>
                 <span className="text-[9px] text-[#7A726A] block mt-0.5">
                   Recado anônimo
@@ -194,7 +194,7 @@ export function FlirtNoteCard({ note, restaurantSlug = 'pirambeira' }: FlirtNote
               />
               <div>
                 <span className="text-xs font-bold text-[#F5EDE3] group-hover/author:text-[#FFB800] transition-colors block leading-none">
-                  {note.author?.name || 'Pirambeiro'}
+                  {note.author?.name || 'Visitante'}
                 </span>
                 <span className="text-[9px] text-[#7A726A] block mt-0.5">
                   Deixou na mesa

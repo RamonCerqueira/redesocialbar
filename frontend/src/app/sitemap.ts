@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: base + '/restaurante/pirambeira',
+      url: base + '/restaurante/pretobar',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.9,

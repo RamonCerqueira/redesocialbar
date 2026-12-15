@@ -26,7 +26,7 @@ export class TeamService {
   async list(userId: string, cursor?: string) {
     await this.authorize(userId);
     const items = await this.prisma.user.findMany({
-      where: { email: { endsWith: '@pirambeira.com', mode: 'insensitive' } },
+      where: { email: { endsWith: '@pretobartobar.com', mode: 'insensitive' } },
       select: teamSelect, orderBy: { id: 'asc' }, take: 51,
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
     });
@@ -36,7 +36,7 @@ export class TeamService {
   async create(actorId: string, dto: CreateTeamUserDto) {
     await this.authorize(actorId);
     const email = normalizeEmail(dto.email);
-    if (!isInstitutionalEmail(email)) throw new BadRequestException('Use um e-mail @pirambeira.com.');
+    if (!isInstitutionalEmail(email)) throw new BadRequestException('Use um e-mail @pretobartobar.com.');
     const restaurant = await this.prisma.restaurant.findUnique({ where: { slug: dto.restaurantSlug } });
     if (!restaurant || !restaurant.isActive) throw new NotFoundException('Restaurante ativo não encontrado.');
     const existing = await this.prisma.user.findFirst({ where: { email: { equals: email, mode: 'insensitive' } }, select: { id: true } });

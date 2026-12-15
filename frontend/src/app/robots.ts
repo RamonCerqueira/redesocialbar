@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
-      allow: ['/', '/restaurante/pirambeira'],
+      allow: ['/', '/restaurante/pretobar'],
       disallow: ['/admin', '/moderacao', '/api', '/perfil', '/paquera', '/aqui', '/primeiro-acesso'],
     },
     sitemap: base + '/sitemap.xml',

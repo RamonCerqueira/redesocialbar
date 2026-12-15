@@ -23,8 +23,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refreshUser = async () => {
     if (typeof window === 'undefined') return;
-    const token = localStorage.getItem('tonopiramba_token');
-    const cachedUser = localStorage.getItem('tonopiramba_user');
+    const token = localStorage.getItem('tonopretobar_token');
+    const cachedUser = localStorage.getItem('tonopretobar_user');
 
     if (!token) {
       setUser(null);
@@ -60,14 +60,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           mustChangePassword: data.mustChangePassword,
         };
         setUser(validatedUser);
-        localStorage.setItem('tonopiramba_user', JSON.stringify(validatedUser));
+        localStorage.setItem('tonopretobar_user', JSON.stringify(validatedUser));
         setActiveCheckIn(data.activeCheckIn);
       }
     } catch (err: any) {
       // Apenas desloga se o servidor responder explicitamente com 401 ou 403 (token inválido/expirado)
       if (err?.status === 401 || err?.status === 403) {
-        localStorage.removeItem('tonopiramba_token');
-        localStorage.removeItem('tonopiramba_user');
+        localStorage.removeItem('tonopretobar_token');
+        localStorage.removeItem('tonopretobar_user');
         setUser(null);
         setActiveCheckIn(null);
       } else {
@@ -90,8 +90,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = (token: string, userData: User) => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('tonopiramba_token', token);
-      localStorage.setItem('tonopiramba_user', JSON.stringify(userData));
+      localStorage.setItem('tonopretobar_token', token);
+      localStorage.setItem('tonopretobar_user', JSON.stringify(userData));
     }
     setUser(userData);
     setActiveCheckIn(null);
@@ -99,8 +99,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('tonopiramba_token');
-      localStorage.removeItem('tonopiramba_user');
+      localStorage.removeItem('tonopretobar_token');
+      localStorage.removeItem('tonopretobar_user');
     }
     setUser(null);
     setActiveCheckIn(null);

@@ -19,22 +19,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Tô no Piramba - Eu estou aqui. Você está aqui.',
+  title: 'Tô no Preto Bar - Eu estou aqui. Você está aqui.',
   description:
-    'Rede social exclusiva conectada à experiência física do Restaurante Pirambeira em Salvador, BA. Descubra quem está aqui agora, participe do mural da paquera, encontros e promoções.',
+    'Rede social exclusiva conectada à experiência física do Preto Bar na Pituba, Salvador - BA. Descubra quem está aqui agora, participe do mural da paquera, encontros, telão e promoções.',
   manifest: '/manifest.webmanifest',
   icons: {
-    icon: '/pirambeira-favicon.ico',
-    shortcut: '/pirambeira-favicon.ico',
-    apple: '/LogoPirambeiraSemFundo.png',
+    icon: '/pretobar-favicon.ico',
+    shortcut: '/pretobar-favicon.ico',
+    apple: '/LogoPretoBarSemFundo.png',
   },
-  keywords: ['bar', 'restaurante', 'pirambeira', 'salvador', 'pituba', 'rede social', 'paquera', 'chopp', 'ao vivo'],
-  authors: [{ name: 'Equipe Tô no Piramba' }],
+  keywords: ['bar', 'preto bar', 'salvador', 'pituba', 'guillard muniz', 'rede social', 'paquera', 'chopp', 'drinks', 'ao vivo'],
+  authors: [{ name: 'Equipe Tô no Preto Bar' }],
   openGraph: {
-    title: 'Tô no Piramba - O que está rolando agora?',
-    description: 'A rede social exclusiva do Restaurante Pirambeira na Pituba, Salvador.',
+    title: 'Tô no Preto Bar - O que está rolando agora?',
+    description: 'A rede social exclusiva do Preto Bar na Pituba, Salvador. Chopes, drinques, petiscos e resenha desde 2010.',
     url: process.env.NEXT_PUBLIC_APP_URL || undefined,
-    siteName: 'Tô no Piramba',
+    siteName: 'Tô no Preto Bar',
     locale: 'pt_BR',
     type: 'website',
   },

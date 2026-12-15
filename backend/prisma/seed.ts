@@ -4,7 +4,7 @@ import * as bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Iniciando Seed do Tô no Piramba...');
+  console.log('🌱 Iniciando Seed do Tô no Preto Bar...');
 
   // Limpar tabelas caso necessário
   await prisma.auditLog.deleteMany();
@@ -34,139 +34,150 @@ async function main() {
   await prisma.restaurant.deleteMany();
   await prisma.user.deleteMany();
 
-  const passwordHash = await bcrypt.hash('Piramba@2026', 10);
+  const passwordHash = await bcrypt.hash('PretoBar@2026', 10);
 
-  // 1. Restaurante Pirambeira
-  const pirambeira = await prisma.restaurant.create({
+  // 1. Preto Bar (Pituba, Salvador - BA)
+  const pretoBar = await prisma.restaurant.create({
     data: {
-      name: 'Restaurante Pirambeira',
-      slug: 'pirambeira',
-      tagline: 'O boteco contemporâneo da Pituba com alma baiana',
+      name: 'Preto Bar',
+      slug: 'pretobar',
+      tagline: 'Ponto de encontro da vida noturna soteropolitana desde 2010',
       description:
-        'Resgate dos botecos tradicionais com alta gastronomia do Chef Edu Moraes, drinks autorais por Jonathan Albuquerque e chopp Brahma com colarinho super cremoso. Música boa, transmissões esportivas e a comunidade mais calorosa de Salvador.',
-      address: 'Rua Guillard Muniz, 629',
+        'Chopes Amstel e Heineken trincando, drinques autorais do Pretinho, pastéis e petiscos clássicos de boteco em um espaço descolado na Pituba com mesas na calçada, telão para jogos, música boa e sala climatizada exclusiva para aniversários e eventos.',
+      address: 'Rua Guillard Muniz, 771',
       neighborhood: 'Pituba',
       city: 'Salvador',
       state: 'BA',
-      phone: '(71) 98844-3210',
-      instagram: '@pirambeira.bar',
-      logoUrl: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=400&q=80',
-      coverUrl: 'https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1600&q=80',
-      rating: 4.9,
-      approxLatitude: -13.0031,
-      approxLongitude: -38.4554,
+      phone: '(71) 99706-5636',
+      instagram: '@pretobar',
+      logoUrl: '/LogoPretoBarSemFundo.png',
+      coverUrl: '/hero-preto-bar.png',
+      rating: 4.8,
+      approxLatitude: -13.007,
+      approxLongitude: -38.46,
       openingHours: {
-        wednesday: '17:00 - 00:00',
-        thursday: '17:00 - 00:00',
-        friday: '17:00 - 01:00',
-        saturday: '14:00 - 01:00',
-        sunday: '14:00 - 22:00',
+        monday: 'Fechado',
+        tuesday: '18:00 - 00:00',
+        wednesday: '18:00 - 00:00',
+        thursday: '14:00 - 01:00',
+        friday: '18:00 - 02:00',
+        saturday: '18:00 - 02:00',
+        sunday: '17:00 - 23:00',
       },
       menuCategories: [
         {
-          name: 'Petiscos do Chef Edu Moraes',
+          name: 'Pastéis do Preto & Clássicos de Boteco',
           items: [
-            { name: 'Coxinha Cremosa de Frango com Catupiry Real', price: 'R$ 38,00', description: 'Porção com 6 unidades empanadas no panko' },
-            { name: 'Dadinhos de Tapioca com Geleia de Pimenta Biquinho', price: 'R$ 34,00', description: 'Crocantes por fora, macios por dentro' },
-            { name: 'Carne de Sol Acebolada com Macaxeira na Manteiga de Garrafa', price: 'R$ 68,00', description: 'Acompanha farofa de biju e vinagrete' },
-            { name: 'Pastéis de Camarão com Queijo Coalho (4 un)', price: 'R$ 44,00', description: 'Recheio abundante e massa sequinha' }
-          ]
+            { name: 'Pastéis do Preto (Porção Especial)', price: 'R$ 39,90', description: 'A especialidade da casa com massa sequinha e recheios generosos' },
+            { name: 'Croquetes de Fumeiro', price: 'R$ 42,00', description: 'Crocantes por fora, cremosos por dentro com sabor marcante de fumeiro baiano' },
+            { name: "L'amour (Queijo Brie Folhado)", price: 'R$ 56,00', description: 'Queijo brie envolto em massa folhada dourada com geleia de pimenta artesanal' },
+            { name: 'Boteco (Provolone Empanado)', price: 'R$ 44,00', description: 'Cubos de provolone empanados e dourados na hora, perfeitos para o chopp' },
+          ],
         },
         {
-          name: 'Drinks por Jonathan Albuquerque',
+          name: 'Petiscos para Compartilhar',
           items: [
-            { name: 'Caju Amigo Piramba', price: 'R$ 32,00', description: 'Cachaça artesanal envelhecida, compota de caju e limão siciliano' },
-            { name: 'Gin Tônica Pituba Tropical', price: 'R$ 36,00', description: 'Gin premium, maracujá, redução de manga e alecrim' },
-            { name: 'Chopp Brahma Caneca Congelada (350ml)', price: 'R$ 11,90', description: 'Colarinho cremoso servido a -2°C' },
-            { name: 'Caipirinha Tradicional de Limão Taiti', price: 'R$ 26,00', description: 'Feita com cachaça baiana de alambique' }
-          ]
-        }
-      ]
-    }
+            { name: 'Bueno (Filé Mignon ao Gorgonzola)', price: 'R$ 79,00', description: 'Cubos de filé mignon flambados no conhaque com molho gorgonzola e torradas' },
+            { name: 'Baiano (Carne do Sol com Fritas)', price: 'R$ 74,00', description: 'Carne do sol acebolada acompanhada de fritas crocantes, vinagrete e farofa' },
+            { name: 'Atlântico (Camarão ao Gorgonzola)', price: 'R$ 84,00', description: 'Camarões salteados no creme de gorgonzola servidos bem quentes' },
+            { name: 'Munik (Tiras de Frango Crocantes)', price: 'R$ 49,00', description: 'Tiras de frango empanadas com molho especial da casa' },
+          ],
+        },
+        {
+          name: 'Chopes & Drinks do Pretinho',
+          items: [
+            { name: 'Chopp Amstel (300ml / Pint 500ml)', price: 'R$ 9,90', description: 'Tirado na pressão com colarinho cremoso e temperatura trincando' },
+            { name: 'Chopp Heineken (300ml / Pint 500ml)', price: 'R$ 12,90', description: 'Puro malte ultra gelado direto da torneira do Preto' },
+            { name: 'Drink do Pretinho Autoral', price: 'R$ 34,00', description: 'Coquetel assinatura da casa com frutas frescas, cítricos e toque tropical' },
+            { name: 'Caipiroska da Casa', price: 'R$ 29,00', description: 'Preparada com frutas selecionadas (limão, morango, maracujá ou tangerina)' },
+          ],
+        },
+      ],
+    },
   });
 
-  console.log(`✅ Restaurante criado: ${pirambeira.name} (${pirambeira.slug})`);
+  console.log(`✅ Restaurante criado: ${pretoBar.name} (${pretoBar.slug})`);
 
   // 2. Criar Usuários Demonstrativos
   const usersData = [
     {
-      email: 'ramon@tonopiramba.com.br',
+      email: 'ramon@tonopretobar.com.br',
       name: 'Ramon Valente',
       username: 'ramonvalente',
       role: Role.RESTAURANT_ADMIN,
-      bio: 'Arquiteto de software e frequentador fiel do Pirambeira. Apaixonado por chopp gelado, MPB e boas conversas.',
+      bio: 'Frequentador fiel do Preto Bar na Pituba. Apaixonado por chopp gelado, telão de futebol e boas conversas na calçada.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-      interests: ['Tecnologia', 'Chopp Brahma', 'Samba', 'Pituba'],
+      interests: ['Tecnologia', 'Chopp Heineken', 'Resenha', 'Pituba'],
       isHere: true,
       checkInCount: 14,
     },
     {
-      email: 'carolina.mendes@tonopiramba.com.br',
+      email: 'carolina.mendes@tonopretobar.com.br',
       name: 'Carolina Mendes',
       username: 'carol_mendes',
       role: Role.USER,
-      bio: 'Jornalista cultural, fotógrafa amadora e fã da Sexta dos Organizados. Sempre na mesa externa!',
+      bio: 'Jornalista cultural, fotógrafa amadora e fã dos Drinks do Pretinho. Sempre nas mesas externas da Guillard Muniz!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80',
-      interests: ['Fotografia', 'Cultura Baiana', 'Drinks Autoriais', 'Música'],
+      interests: ['Fotografia', 'Cultura Baiana', 'Coquetéis', 'Música'],
       isHere: true,
       checkInCount: 8,
     },
     {
-      email: 'lucas.oliveira@tonopiramba.com.br',
+      email: 'lucas.oliveira@tonopretobar.com.br',
       name: 'Lucas Oliveira',
       username: 'lucas_ssa',
       role: Role.USER,
-      bio: 'Engenheiro civil, torcedor fanático do Bahia. Ponto certo no Pirambeira nos dias de jogo.',
+      bio: 'Engenheiro civil e torcedor fanático do Bahia. Ponto certo no Preto Bar nos dias de jogo no telão.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-      interests: ['Futebol', 'Petiscos', 'Cerveja', 'Amigos'],
+      interests: ['Futebol', 'Petiscos', 'Chopp Amstel', 'Amigos'],
       isHere: true,
       checkInCount: 19,
     },
     {
-      email: 'marina.castro@tonopiramba.com.br',
+      email: 'marina.castro@tonopretobar.com.br',
       name: 'Marina Castro',
       username: 'marinacastro',
       role: Role.USER,
-      bio: 'Designer de produto, viciada no dadinho de tapioca e no Caju Amigo. Aberta a conhecer pessoas bacanas!',
+      bio: 'Designer de produto, viciada no L’amour (brie folhado) e nos pastéis do Preto. Aberta a conhecer pessoas bacanas!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
-      interests: ['Design', 'Gastronomia', 'Arte', 'Viagens'],
+      interests: ['Design', 'Gastronomia', 'Arte', 'Drinks'],
       isHere: true,
       checkInCount: 11,
     },
     {
-      email: 'gabriel.costa@tonopiramba.com.br',
+      email: 'gabriel.costa@tonopretobar.com.br',
       name: 'Gabriel Costa',
       username: 'gabrielcosta',
       role: Role.USER,
-      bio: 'Músico e violonista. Se tiver roda de samba no Piramba, com certeza estou por perto.',
+      bio: 'Músico e produtor cultural. Se tem resenha animada na calçada do Preto Bar, com certeza estou por perto.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-      interests: ['Samba de Roda', 'Violão', 'Noite Baiana', 'Chopp'],
+      interests: ['Música', 'Noite Baiana', 'Chopp', 'Pituba'],
       isHere: true,
       checkInCount: 6,
     },
     {
-      email: 'beatriz.silva@tonopiramba.com.br',
+      email: 'beatriz.silva@tonopretobar.com.br',
       name: 'Beatriz Silva',
       username: 'biassilva',
       role: Role.USER,
-      bio: 'Publicitária, adoro o happy hour da sexta-feira para descontrair da correria da agência.',
+      bio: 'Publicitária, adoro o happy hour de quinta e sexta no Preto Bar para descontrair da correria da agência.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80',
-      interests: ['Happy Hour', 'Marketing', 'Risadas', 'Drinks'],
+      interests: ['Happy Hour', 'Marketing', 'Risadas', 'Caipiroska'],
       isHere: true,
       checkInCount: 5,
     },
     {
-      email: 'thiago.almeida@tonopiramba.com.br',
+      email: 'thiago.almeida@tonopretobar.com.br',
       name: 'Thiago Almeida',
       username: 'thiago_almeida',
       role: Role.USER,
-      bio: 'Advogado nas horas vagas e apreciador de boa carne de sol nos finais de semana.',
+      bio: 'Advogado nas horas vagas e fã incondicional do Bueno (filé ao gorgonzola) nos finais de semana.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80',
       interests: ['Gastronomia', 'Vinho', 'Direito', 'Praia'],
@@ -174,11 +185,11 @@ async function main() {
       checkInCount: 4,
     },
     {
-      email: 'juliana.rocha@tonopiramba.com.br',
+      email: 'juliana.rocha@tonopretobar.com.br',
       name: 'Juliana Rocha',
       username: 'jurocha_ssa',
       role: Role.USER,
-      bio: 'Nutricionista (que sabe que equilíbrio também é comer um pastelzinho crocante com a galera!).',
+      bio: 'Nutricionista que sabe que equilíbrio também é pedir um Pastel do Preto com a galera na sexta à noite!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
       interests: ['Bem-Estar', 'Petiscos', 'Ciclismo', 'Amizade'],
@@ -186,59 +197,59 @@ async function main() {
       checkInCount: 7,
     },
     {
-      email: 'rodrigo.santos@tonopiramba.com.br',
+      email: 'rodrigo.santos@tonopretobar.com.br',
       name: 'Rodrigo Santos',
       username: 'rodrigosantos',
       role: Role.USER,
-      bio: 'Chef amador e curioso por coquetelaria. Sempre experimentando um drink novo da carta do Pirambeira.',
+      bio: 'Entusiasta de coquetelaria. Sempre experimentando um novo Drink do Pretinho ou um clássico com Jack Daniel’s.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80',
-      interests: ['Coquetelaria', 'Culinária', 'Música Latina'],
+      interests: ['Coquetelaria', 'Culinária', 'Música'],
       isHere: false,
       checkInCount: 15,
     },
     {
-      email: 'amanda.ferreira@tonopiramba.com.br',
+      email: 'amanda.ferreira@tonopretobar.com.br',
       name: 'Amanda Ferreira',
       username: 'amandaferreira',
       role: Role.USER,
-      bio: 'Bióloga marinha e apaixonada pelo pôr do sol de Salvador. Amando o novo Tô no Piramba!',
+      bio: 'Bióloga marinha e apaixonada pela noite de Salvador. Amando o novo Tô no Preto Bar!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80',
-      interests: ['Mar', 'Natureza', 'Samba', 'Chopp'],
+      interests: ['Mar', 'Natureza', 'Drinks', 'Chopp'],
       isHere: true,
       checkInCount: 9,
     },
     {
-      email: 'eduardo.moraes@tonopiramba.com.br',
-      name: 'Chef Edu Moraes',
-      username: 'chef_edumoraes',
+      email: 'equipe.cozinha@tonopretobar.com.br',
+      name: 'Cozinha Preto Bar',
+      username: 'cozinha_pretobar',
       role: Role.RESTAURANT_ADMIN,
-      bio: 'Chef executivo e consultor gastronômico. A cozinha do Pirambeira é meu quintal e meu coração.',
+      bio: 'Responsável pelos Pastéis do Preto, Croquetes de Fumeiro, Bueno e todos os clássicos da Pituba desde 2010.',
       city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=400&q=80',
-      interests: ['Alta Gastronomia', 'Boteco', 'Culinária Baiana'],
+      avatarUrl: '/LogoPretoBarSemFundo.png',
+      interests: ['Gastronomia', 'Boteco', 'Culinária Baiana'],
       isHere: true,
       checkInCount: 42,
     },
     {
-      email: 'jonathan.albuquerque@tonopiramba.com.br',
-      name: 'Jonathan Albuquerque',
-      username: 'jonathan_mixology',
+      email: 'bar.pretinho@tonopretobar.com.br',
+      name: 'Bar do Pretinho',
+      username: 'bar_pretinho',
       role: Role.RESTAURANT_ADMIN,
-      bio: 'Mixologista responsável pela carta autoral de drinks do Pirambeira Bar.',
+      bio: 'Torneiras de Chopp Amstel e Heineken trincando + carta autoral de Drinks do Pretinho.',
       city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80',
-      interests: ['Mixologia', 'Coquetelaria Autoral', 'Destilados'],
+      avatarUrl: '/LogoPretoBarSemFundo.png',
+      interests: ['Coquetelaria', 'Chopp Gelado', 'Destilados'],
       isHere: true,
       checkInCount: 38,
     },
     {
-      email: 'larissa.nunes@tonopiramba.com.br',
+      email: 'larissa.nunes@tonopretobar.com.br',
       name: 'Larissa Nunes',
       username: 'larissa_nunes',
       role: Role.USER,
-      bio: 'Dermatologista, adoro sentar no balcão e papear depois de um plantão corrido.',
+      bio: 'Dermatologista, adoro sentar na calçada do Preto e papear depois de um plantão corrido.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=400&q=80',
       interests: ['Medicina', 'Vinho', 'Conversas'],
@@ -246,11 +257,11 @@ async function main() {
       checkInCount: 6,
     },
     {
-      email: 'felipe.dias@tonopiramba.com.br',
+      email: 'felipe.dias@tonopretobar.com.br',
       name: 'Felipe Dias',
       username: 'felipedias_ba',
       role: Role.USER,
-      bio: 'Empreendedor, entusiasta de startups e apreciador de um bom chopp bem tirado.',
+      bio: 'Empreendedor, entusiasta de startups e apreciador de um bom chopp bem tirado na Pituba.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=400&q=80',
       interests: ['Negócios', 'Inovação', 'Happy Hour'],
@@ -258,11 +269,11 @@ async function main() {
       checkInCount: 13,
     },
     {
-      email: 'camila.peixoto@tonopiramba.com.br',
+      email: 'camila.peixoto@tonopretobar.com.br',
       name: 'Camila Peixoto',
       username: 'camilapeixoto',
       role: Role.USER,
-      bio: 'Professora de dança, energia contagiante e fã número 1 da playlist do bar.',
+      bio: 'Professora de dança, energia contagiante e fã número 1 da playlist do Preto Bar.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1517365830460-955ce3ccd263?auto=format&fit=crop&w=400&q=80',
       interests: ['Dança', 'Música', 'Alegria', 'Amigos'],
@@ -270,11 +281,11 @@ async function main() {
       checkInCount: 10,
     },
     {
-      email: 'andre.barreto@tonopiramba.com.br',
+      email: 'andre.barreto@tonopretobar.com.br',
       name: 'André Barreto',
       username: 'andrebarreto',
       role: Role.USER,
-      bio: 'Fotógrafo profissional e produtor de eventos. Registrando os melhores momentos da Bahia.',
+      bio: 'Fotógrafo profissional e produtor de eventos. Registrando os melhores momentos da noite de Salvador.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
       interests: ['Fotografia', 'Eventos', 'Arte'],
@@ -282,23 +293,23 @@ async function main() {
       checkInCount: 8,
     },
     {
-      email: 'patricia.leite@tonopiramba.com.br',
+      email: 'patricia.leite@tonopretobar.com.br',
       name: 'Patrícia Leite',
       username: 'patyleite',
       role: Role.USER,
-      bio: 'Psicóloga e entusiasta da convivência em comunidade. O Pirambeira é meu refúgio.',
+      bio: 'Psicóloga e entusiasta da convivência em comunidade. O Preto Bar é meu refúgio na Pituba.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1534751516642-a171ed280d88?auto=format&fit=crop&w=400&q=80',
-      interests: ['Psicologia', 'Livros', 'Café', 'Drinks'],
+      interests: ['Psicologia', 'Livros', 'Drinks', 'Resenha'],
       isHere: true,
       checkInCount: 12,
     },
     {
-      email: 'victor.hugo@tonopiramba.com.br',
+      email: 'victor.hugo@tonopretobar.com.br',
       name: 'Victor Hugo',
       username: 'victorhugo_ssa',
       role: Role.USER,
-      bio: 'Dev frontend, fã de design minimalista e de chopp trincando de gelado.',
+      bio: 'Dev frontend, fã de design noturno e de chopp trincando de gelado.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
       interests: ['Programação', 'Tech', 'Boteco Moderno'],
@@ -306,29 +317,29 @@ async function main() {
       checkInCount: 7,
     },
     {
-      email: 'fernanda.lima@tonopiramba.com.br',
+      email: 'fernanda.lima@tonopretobar.com.br',
       name: 'Fernanda Lima',
       username: 'ferlimaba',
       role: Role.USER,
-      bio: 'Veterinária, mãe de dois cachorros e apaixonada pela energia boêmia de Salvador.',
+      bio: 'Veterinária e apaixonada pela energia boêmia da Guillard Muniz.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-      interests: ['Pets', 'Natureza', 'Petiscos', 'Família'],
+      interests: ['Pets', 'Natureza', 'Petiscos', 'Amigos'],
       isHere: true,
       checkInCount: 11,
     },
     {
-      email: 'marcelo.veiga@tonopiramba.com.br',
+      email: 'marcelo.veiga@tonopretobar.com.br',
       name: 'Marcelo Veiga',
       username: 'marceloveiga',
       role: Role.USER,
-      bio: 'Sommelier de cervejas especiais e colecionador de bolachas de chopp do mundo inteiro.',
+      bio: 'Apreciador de chopp bem tirado e frequentador da casa desde os primeiros anos na Pituba.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
-      interests: ['Cervejas Artesanais', 'Lúpulo', 'História'],
+      interests: ['Chopp', 'Lúpulo', 'Futebol'],
       isHere: true,
       checkInCount: 22,
-    }
+    },
   ];
 
   const createdUsers: any[] = [];
@@ -352,42 +363,40 @@ async function main() {
             showInFlirtRadar: true,
             allowFlirtFrom: 'EVERYONE',
             invisibleMode: false,
-          }
-        }
+          },
+        },
       },
       include: {
         profile: true,
-      }
+      },
     });
 
     createdUsers.push({ ...user, isHere: u.isHere });
 
-    // Se for admin, associar ao membro do restaurante
     if (u.role === Role.RESTAURANT_ADMIN) {
       await prisma.restaurantMember.create({
         data: {
-          restaurantId: pirambeira.id,
+          restaurantId: pretoBar.id,
           userId: user.id,
-          role: u.username === 'chef_edumoraes' ? RestaurantRole.OWNER : RestaurantRole.MANAGER,
-        }
+          role: u.username === 'cozinha_pretobar' ? RestaurantRole.OWNER : RestaurantRole.MANAGER,
+        },
       });
     }
 
-    // Se estiver presente, criar check-in ativo (expira em 4 horas)
     if (u.isHere) {
       const now = new Date();
-      const startedAt = new Date(now.getTime() - Math.floor(Math.random() * 90 + 15) * 60000); // 15 a 105 minutos atrás
+      const startedAt = new Date(now.getTime() - Math.floor(Math.random() * 90 + 15) * 60000);
       const expiresAt = new Date(startedAt.getTime() + 4 * 3600000);
 
       await prisma.checkIn.create({
         data: {
           userId: user.id,
-          restaurantId: pirambeira.id,
+          restaurantId: pretoBar.id,
           status: CheckInStatus.ACTIVE,
           startedAt,
           expiresAt,
           approxDistanceMeters: Math.floor(Math.random() * 25 + 5),
-        }
+        },
       });
     }
   }
@@ -409,7 +418,7 @@ async function main() {
         { followerId: ramon.id, followingId: lucas.id },
         { followerId: marina.id, followingId: ramon.id },
         { followerId: gabriel.id, followingId: carol.id },
-      ]
+      ],
     });
   }
 
@@ -417,49 +426,49 @@ async function main() {
   const post1 = await prisma.post.create({
     data: {
       type: PostType.FEED,
-      restaurantId: pirambeira.id,
+      restaurantId: pretoBar.id,
       authorId: ramon.id,
-      content: 'Chopp trincando e dadinho de tapioca na mesa! A sexta-feira no Pirambeira começou daquele jeito que a gente gosta. Quem mais tá por aqui?',
+      content: 'Chopp Amstel trincando e Pastéis do Preto na mesa! A sexta-feira na calçada da Guillard Muniz começou do jeito que Salvador merece. Quem mais tá por aqui?',
       likesCount: 18,
       commentsCount: 4,
       media: {
         create: [
           {
-            url: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=1200&q=80',
+            url: '/hero-preto-bar.png',
             type: 'IMAGE',
             sortOrder: 0,
-          }
-        ]
-      }
-    }
+          },
+        ],
+      },
+    },
   });
 
   const post2 = await prisma.post.create({
     data: {
       type: PostType.FEED,
-      restaurantId: pirambeira.id,
+      restaurantId: pretoBar.id,
       authorId: carol.id,
-      content: 'A carta de drinks do Jonathan Albuquerque nunca erra! Esse Caju Amigo com limão siciliano é poesia líquida. Parabéns @pirambeira.bar!',
+      content: 'Os Drinks do Pretinho nunca erram! Esse coquetel cítrico com o L’amour (queijo brie folhado com geleia de pimenta) é covardia de tão bom. Parabéns @pretobar!',
       likesCount: 24,
       commentsCount: 6,
       media: {
         create: [
           {
-            url: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80',
+            url: '/happy_hour_banner_clean.png',
             type: 'IMAGE',
             sortOrder: 0,
-          }
-        ]
-      }
-    }
+          },
+        ],
+      },
+    },
   });
 
   const post3 = await prisma.post.create({
     data: {
       type: PostType.FEED,
-      restaurantId: pirambeira.id,
+      restaurantId: pretoBar.id,
       authorId: lucas.id,
-      content: 'Mesa cheia, telão ligado pro jogo e porção de carne de sol com macaxeira. Melhor ponto da Pituba sem discussão!',
+      content: 'Mesa cheia na calçada, telão ligado pro jogo e porção de Bueno (filé mignon ao gorgonzola). Desde 2010 o melhor ponto da Pituba sem discussão!',
       likesCount: 15,
       commentsCount: 2,
       media: {
@@ -468,20 +477,20 @@ async function main() {
             url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80',
             type: 'IMAGE',
             sortOrder: 0,
-          }
-        ]
-      }
-    }
+          },
+        ],
+      },
+    },
   });
 
   // Comentários e Reações nos Posts
   await prisma.comment.createMany({
     data: [
-      { postId: post1.id, authorId: carol.id, content: 'Tô chegando na mesa de fora daqui a 10 minutinhos! Guarda um chopp pra mim!' },
-      { postId: post1.id, authorId: lucas.id, content: 'A carne de sol hoje tá espetacular, pede também!' },
-      { postId: post2.id, authorId: ramon.id, content: 'O melhor drink da casa de longe! Um brinde 🍻' },
-      { postId: post2.id, authorId: marina.id, content: 'Nossa, sou apaixonada por esse drink! Daqui a pouco peço o meu.' },
-    ]
+      { postId: post1.id, authorId: carol.id, content: 'Tô chegando nas mesas externas daqui a 10 minutinhos! Guarda um chopp pra mim!' },
+      { postId: post1.id, authorId: lucas.id, content: 'O Croquete de Fumeiro hoje tá espetacular, pede também!' },
+      { postId: post2.id, authorId: ramon.id, content: 'O melhor combo da casa de longe! Um brinde 🍻' },
+      { postId: post2.id, authorId: marina.id, content: 'Nossa, sou apaixonada por esse brie folhado! Daqui a pouco peço o meu.' },
+    ],
   });
 
   await prisma.reaction.createMany({
@@ -491,110 +500,105 @@ async function main() {
       { postId: post1.id, userId: marina.id, type: ReactionType.HEART },
       { postId: post2.id, userId: ramon.id, type: ReactionType.CHEERS },
       { postId: post2.id, userId: gabriel.id, type: ReactionType.HEART },
-    ]
+    ],
   });
 
   // 5. Mural da Paquera (Notas e Interesses)
-  const flirtPost1 = await prisma.post.create({
+  await prisma.post.create({
     data: {
       type: PostType.FLIRT,
-      flirtContext: 'Mesa 14 • Próximo ao bar',
-      restaurantId: pirambeira.id,
+      flirtContext: 'Mesa 14 • Calçada da Guillard',
+      restaurantId: pretoBar.id,
       authorId: ramon.id,
-      content: 'Vi alguém de jaqueta jeans e riso fácil na mesa de canto... Se estiver solteira e a fim de uma conversa boa, o Chopp do Piramba tá pago! 👀🍻',
+      content: 'Vi alguém de jaqueta jeans e riso fácil nas mesinhas da calçada... Se estiver solteira e a fim de uma conversa boa, o Chopp Heineken no Preto Bar tá pago! 👀🍻',
       likesCount: 12,
       commentsCount: 2,
-    }
+    },
   });
 
-  const flirtPost2 = await prisma.post.create({
+  await prisma.post.create({
     data: {
       type: PostType.FLIRT,
       flirtContext: 'Balcão de Drinks',
-      restaurantId: pirambeira.id,
+      restaurantId: pretoBar.id,
       authorId: marina.id,
-      content: 'Alguém no balcão tomando Gin Tônica com cara de quem precisa de uma companhia leve pra papear nessa sexta calorosa?',
+      content: 'Alguém no balcão tomando Drink do Pretinho com cara de quem precisa de uma companhia leve pra papear nessa sexta na Pituba?',
       likesCount: 19,
       commentsCount: 3,
-    }
+    },
   });
 
-  const flirtPost3 = await prisma.post.create({
+  await prisma.post.create({
     data: {
       type: PostType.FLIRT,
-      flirtContext: 'Mesa Externa',
-      restaurantId: pirambeira.id,
+      flirtContext: 'Área do Telão',
+      restaurantId: pretoBar.id,
       authorId: gabriel.id,
-      content: 'Troquei olhares com uma moça de vestido estampado que passou cantando o refrão do samba agora há pouco. Fiquei muito curioso! ✨',
+      content: 'Troquei olhares com uma moça de vestido preto perto do telão agora há pouco. Energia surreal! ✨',
       likesCount: 14,
       commentsCount: 1,
-    }
+    },
   });
 
-  // 6. Mecânica de Match (Ramon & Marina demonstraram interesse mútuo!)
+  // 6. Mecânica de Match
   await prisma.interest.createMany({
     data: [
-      { fromUserId: ramon.id, toUserId: marina.id, restaurantId: pirambeira.id, status: InterestStatus.MATCHED },
-      { fromUserId: marina.id, toUserId: ramon.id, restaurantId: pirambeira.id, status: InterestStatus.MATCHED },
-      { fromUserId: lucas.id, toUserId: carol.id, restaurantId: pirambeira.id, status: InterestStatus.PENDING },
-    ]
+      { fromUserId: ramon.id, toUserId: marina.id, restaurantId: pretoBar.id, status: InterestStatus.MATCHED },
+      { fromUserId: marina.id, toUserId: ramon.id, restaurantId: pretoBar.id, status: InterestStatus.MATCHED },
+      { fromUserId: lucas.id, toUserId: carol.id, restaurantId: pretoBar.id, status: InterestStatus.PENDING },
+    ],
   });
 
-  // Criar a conversa desbloqueada pelo Match
   const conversation = await prisma.conversation.create({
     data: {
-      restaurantId: pirambeira.id,
+      restaurantId: pretoBar.id,
       type: 'MATCH',
       participants: {
-        create: [
-          { userId: ramon.id },
-          { userId: marina.id },
-        ]
-      }
-    }
+        create: [{ userId: ramon.id }, { userId: marina.id }],
+      },
+    },
   });
 
   await prisma.match.create({
     data: {
       user1Id: ramon.id,
       user2Id: marina.id,
-      restaurantId: pirambeira.id,
+      restaurantId: pretoBar.id,
       conversationId: conversation.id,
-    }
+    },
   });
 
-  // Mensagens na conversa do Match
   await prisma.message.createMany({
     data: [
-      { conversationId: conversation.id, senderId: marina.id, content: 'Oi Ramon! Vi sua nota no Mural da Paquera, achei super fofa haha' },
-      { conversationId: conversation.id, senderId: ramon.id, content: 'Oi Marina! Que bom que você viu! Vi que você tá aqui agora, tá na mesa interna ou na varanda?' },
-      { conversationId: conversation.id, senderId: marina.id, content: 'Tô pertinho do balcão! Vamos tomar um chopp juntos?' },
-    ]
+      { conversationId: conversation.id, senderId: marina.id, content: 'Oi Ramon! Vi sua nota no Mural da Paquera do Preto Bar, achei super fofa haha' },
+      { conversationId: conversation.id, senderId: ramon.id, content: 'Oi Marina! Que bom que você viu! Vi que você tá aqui agora, tá na calçada ou na área interna?' },
+      { conversationId: conversation.id, senderId: marina.id, content: 'Tô pertinho do balcão! Vamos dividir um Pastel do Preto e um chopp?' },
+    ],
   });
 
-  // 7. Eventos Oficiais do Pirambeira
+  // 7. Eventos Oficiais do Preto Bar
   const event1 = await prisma.event.create({
     data: {
-      title: 'Sexta dos Organizados & Chopp Dobrado',
+      title: 'Happy Hour do Preto & Chopp Gelado',
       category: 'HAPPY HOUR',
-      description: 'A tradicional sexta baiana no Pirambeira com Chopp Brahma dobrado das 17h às 19h30 e playlist especial de MPB e brasilidades ao vivo.',
-      date: new Date(Date.now() + 86400000 * 2), // daqui a 2 dias
-      startTime: '17:30',
-      coverImageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80',
-      restaurantId: pirambeira.id,
-    }
+      description: 'O esquenta mais disputado da Pituba: Chopp Amstel e Heineken trincando, mesinhas na calçada, petiscos clássicos e trilha sonora de resenha até 02h.',
+      date: new Date(Date.now() + 86400000 * 2),
+      startTime: '18:00',
+      coverImageUrl: '/happy_hour_banner_clean.png',
+      restaurantId: pretoBar.id,
+    },
   });
 
   const event2 = await prisma.event.create({
     data: {
-      title: 'Samba do Piramba com Grupo Botequim',
-      category: 'MÚSICA AO VIVO',
-      description: 'Roda de samba tradicional acústica no pátio do Pirambeira. Clássicos de Noel Rosa, Cartola, Paulinho da Viola e samba da Bahia.',
-      date: new Date(Date.now() + 86400000 * 5), // daqui a 5 dias
-      startTime: '16:00',
-      coverImageUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80',
-      restaurantId: pirambeira.id,
-    }
+      title: 'Noite de Telão & Resenha na Guillard',
+      category: 'TELÃO & MÚSICA',
+      description: 'Transmissão dos grandes jogos no telão do Preto Bar com porções para compartilhar, Drinks do Pretinho e clima de baladinha na Pituba.',
+      date: new Date(Date.now() + 86400000 * 5),
+      startTime: '19:00',
+      coverImageUrl: '/hero-preto-bar.png',
+      restaurantId: pretoBar.id,
+    },
   });
 
   await prisma.eventParticipant.createMany({
@@ -604,58 +608,57 @@ async function main() {
       { eventId: event1.id, userId: lucas.id, status: EventRsvpStatus.GOING },
       { eventId: event2.id, userId: gabriel.id, status: EventRsvpStatus.GOING },
       { eventId: event2.id, userId: marina.id, status: EventRsvpStatus.INTERESTED },
-    ]
+    ],
   });
 
   // 8. Promoções e Cupons
   const promo1 = await prisma.promotion.create({
     data: {
-      title: 'Chopp Brahma 20% OFF',
-      discountText: '20% OFF no Chopp Caneca Congelada',
-      description: 'Exclusivo para frequentadores com check-in ativo no Tô no Piramba durante o Happy Hour das 17h às 19h.',
+      title: 'Happy Hour Chopp Amstel Especial',
+      discountText: 'Chopp Amstel com preço especial de Happy Hour',
+      description: 'Exclusivo para frequentadores com check-in ativo no Tô no Preto Bar no início da noite de terça a sexta.',
       validUntil: new Date(Date.now() + 86400000 * 30),
-      terms: 'Válido para consumo no local. Limite de 1 resgate por cliente por dia.',
+      terms: 'Válido para consumo no local na unidade Pituba. Limite de 1 resgate por cliente por dia.',
       totalCoupons: 100,
       redeemedCount: 14,
       badge: 'MAIS POPULAR',
-      restaurantId: pirambeira.id,
-    }
+      restaurantId: pretoBar.id,
+    },
   });
 
-  const promo2 = await prisma.promotion.create({
+  await prisma.promotion.create({
     data: {
-      title: 'Dadinho de Tapioca em Dobro',
-      discountText: 'Na compra de 1 porção, ganhe outra',
-      description: 'Apresente o cupom ao garçom no momento do pedido. Válido às quartas e quintas.',
+      title: 'Combo Pastéis do Preto + Chopp',
+      discountText: 'Desconto especial no clássico da casa',
+      description: 'Apresente o cupom ao garçom ao pedir a porção de Pastéis do Preto acompanhada de Chopp Heineken ou Amstel.',
       validUntil: new Date(Date.now() + 86400000 * 15),
-      terms: 'Não cumulativo com outras promoções.',
+      terms: 'Não cumulativo com outras promoções. Válido para consumo no bar.',
       totalCoupons: 50,
       redeemedCount: 8,
-      badge: 'PETISCO DO CHEF',
-      restaurantId: pirambeira.id,
-    }
+      badge: 'CLÁSSICO DO PRETO',
+      restaurantId: pretoBar.id,
+    },
   });
 
-  // Cupons gerados para o usuário de teste Ramon
   await prisma.coupon.create({
     data: {
-      code: 'PIRAMBA-CHOPP-8821',
+      code: 'PRETOBAR-CHOPP-8821',
       promotionId: promo1.id,
       userId: ramon.id,
       status: CouponStatus.CLAIMED,
-    }
+    },
   });
 
   // 9. Encontros Comunitários (Meetups da Galera)
   const meetup1 = await prisma.meetup.create({
     data: {
-      title: '🍻 Mesa Aberta dos Devs & Criativos',
-      description: 'Vou sentar na mesa externa a partir das 19h30 para relaxar, tomar um chopp e bater papo sobre tecnologia, arte e a vida. Quem quiser colar é super bem-vindo!',
-      scheduledFor: new Date(Date.now() + 3600000 * 3), // hoje daqui a 3 horas
+      title: '🍻 Mesa Aberta na Calçada da Pituba',
+      description: 'Vou chegar às 19h30 nas mesas externas do Preto Bar para tomar um chopp Heineken, pedir um Bueno e colocar a resenha em dia. Quem quiser colar é super bem-vindo!',
+      scheduledFor: new Date(Date.now() + 3600000 * 3),
       status: MeetupStatus.SCHEDULED,
       creatorId: ramon.id,
-      restaurantId: pirambeira.id,
-    }
+      restaurantId: pretoBar.id,
+    },
   });
 
   await prisma.meetupParticipant.createMany({
@@ -664,21 +667,21 @@ async function main() {
       { meetupId: meetup1.id, userId: carol.id },
       { meetupId: meetup1.id, userId: lucas.id },
       { meetupId: meetup1.id, userId: marina.id },
-    ]
+    ],
   });
 
-  // 10. Publicidade Interna Elegante
+  // 10. Publicidade / Destaque Interno (Sala de Eventos)
   await prisma.advertisement.create({
     data: {
-      title: 'Conheça a Cachaça Artesanal Rio de Engenho',
-      description: 'Diretamente do sul da Bahia para o seu drink no Pirambeira Bar. Peça ao garçom.',
-      imageUrl: 'https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=1200&q=80',
-      targetUrl: 'https://instagram.com/pirambeira.bar',
-      sponsorName: 'Destilaria Rio de Engenho',
-      restaurantId: pirambeira.id,
+      title: 'Comemore seu Aniversário na Sala Climatizada do Preto',
+      description: 'Espaço exclusivo para até 35 pessoas com TV, atendimento personalizado e comanda individual na Pituba. Reserve pelo @pretobar.',
+      imageUrl: '/hero-preto-bar.png',
+      targetUrl: 'https://www.instagram.com/pretobar/',
+      sponsorName: 'Preto Bar Eventos',
+      restaurantId: pretoBar.id,
       impressions: 420,
       clicks: 34,
-    }
+    },
   });
 
   // 11. Notificações para o Ramon
@@ -687,32 +690,32 @@ async function main() {
       {
         userId: ramon.id,
         type: 'MATCH',
-        title: '✨ Deu Match no Piramba!',
-        body: 'Você e Marina Castro demonstraram interesse mútuo. A conversa já está aberta!',
-        link: `/chat/${conversation.id}`,
+        title: '✨ Deu Match no Preto Bar!',
+        body: 'Você e Marina Castro demonstraram interesse mútuo. Aproveitem a noite!',
+        link: `/paquera`,
       },
       {
         userId: ramon.id,
         type: 'COMMENT',
         title: 'Novo comentário na sua foto',
-        body: 'Carolina Mendes comentou: "Tô chegando na mesa de fora daqui a 10 minutinhos!"',
+        body: 'Carolina Mendes comentou: "Tô chegando nas mesas externas daqui a 10 minutinhos!"',
         link: '/',
       },
       {
         userId: ramon.id,
         type: 'COUPON',
         title: 'Cupom de Chopp ativado',
-        body: 'Seu cupom PIRAMBA-CHOPP-8821 está pronto para resgate no bar.',
+        body: 'Seu cupom PRETOBAR-CHOPP-8821 está pronto para resgate no bar.',
         link: '/promocoes',
-      }
-    ]
+      },
+    ],
   });
 
   console.log('🎉 Seed concluído com sucesso!');
   console.log('--------------------------------------------------');
-  console.log(`Restaurante: ${pirambeira.name} (slug: ${pirambeira.slug})`);
-  console.log(`Credenciais de Teste Admin: ramon@tonopiramba.com.br / Piramba@2026`);
-  console.log(`Credenciais de Teste Usuário: carol_mendes@tonopiramba.com.br / Piramba@2026`);
+  console.log(`Restaurante: ${pretoBar.name} (slug: ${pretoBar.slug})`);
+  console.log(`Credenciais de Teste Admin: ramon@tonopretobar.com.br / PretoBar@2026`);
+  console.log(`Credenciais de Teste Usuário: carolina.mendes@tonopretobar.com.br / PretoBar@2026`);
   console.log('--------------------------------------------------');
 }
 

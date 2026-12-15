@@ -20,7 +20,7 @@ export function AdminMobileNavigation({ items, section, onNavigate, name, onLogo
   function navigate(id: string) { setOpen(false); onNavigate(id); window.scrollTo({ top: 0, behavior: 'instant' }); }
   const shortcuts = items.filter(item => ['dashboard', 'menu', 'coupons'].includes(item.id));
   return <>
-    <header className="admin-mobile-header"><Link href="/" aria-label="Abrir aplicativo"><img src="/LogoPirambeiraSemFundo.png" alt=""/><span>Pirambeira<small>PAINEL DE GESTÃO</small></span></Link><button type="button" aria-label="Abrir menu administrativo" aria-haspopup="dialog" onClick={() => setOpen(true)}><MoreHorizontal size={24}/></button></header>
+    <header className="admin-mobile-header"><Link href="/" aria-label="Abrir aplicativo"><img src="/LogoPretoBarSemFundo.png" alt=""/><span>Preto Bar<small>PAINEL DE GESTÃO</small></span></Link><button type="button" aria-label="Abrir menu administrativo" aria-haspopup="dialog" onClick={() => setOpen(true)}><MoreHorizontal size={24}/></button></header>
     <nav className="admin-mobile-dock" aria-label="Atalhos administrativos">
       {shortcuts.map(item => <button type="button" key={item.id} aria-current={section === item.id ? 'page' : undefined} onClick={() => navigate(item.id)}><item.icon size={21}/><span>{item.id === 'dashboard' ? 'Resumo' : item.id === 'menu' ? 'Cardápio' : 'Cupons'}</span></button>)}
       <button type="button" aria-label="Mais opções administrativas" aria-haspopup="dialog" aria-expanded={open} data-active={!shortcuts.some(item=>item.id===section)} onClick={() => setOpen(true)}><MoreHorizontal size={23}/><span>Mais</span></button>

@@ -15,8 +15,8 @@ interface CheckInBannerProps {
 
 export function CheckInBanner({
   activeCount,
-  restaurantName = 'Restaurante Pirambeira',
-  restaurantSlug = 'pirambeira',
+  restaurantName = 'Preto Bar',
+  restaurantSlug = 'pretobar',
   onCheckInChange,
 }: CheckInBannerProps) {
   const { user, activeCheckIn, setActiveCheckIn } = useAuth();
@@ -46,7 +46,7 @@ export function CheckInBanner({
   };
 
   const handleCheckOut = async () => {
-    if (!confirm('Deseja encerrar seu check-in no Pirambeira?')) return;
+    if (!confirm('Deseja encerrar seu check-in no Preto Bar?')) return;
 
     setIsProcessing(true);
     try {
@@ -78,7 +78,7 @@ export function CheckInBanner({
             </div>
 
             <h2 className="font-display font-black text-xl sm:text-2xl text-[#FBF8F5] tracking-tight">
-              E aí, {user?.profile?.name?.split(' ')[0] || 'Pirambeiro'}!
+              E aí, {user?.profile?.name?.split(' ')[0] || 'Visitante'}!
             </h2>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A89F96]">
@@ -125,7 +125,7 @@ export function CheckInBanner({
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">
-              AO VIVO NO PIRAMBEIRA
+              AO VIVO NO PRETO BAR
             </span>
           </div>
 
@@ -134,7 +134,7 @@ export function CheckInBanner({
           </h2>
 
           <p className="text-xs text-[#A89F96] max-w-md leading-relaxed">
-            Confirme que você está no Pirambeira para descobrir quem está aqui agora, mandar recados na paquera e curtir o rolê.
+            Confirme que você está no Preto Bar para descobrir quem está aqui agora, mandar recados na paquera e curtir o rolê.
           </p>
 
           <div className="flex items-center gap-2 pt-1">
@@ -151,7 +151,7 @@ export function CheckInBanner({
           className="py-3 px-6 rounded-2xl amber-gradient text-[#080706] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg glow-amber-sm hover:scale-[1.02] active:scale-95 transition-all shrink-0 cursor-pointer"
         >
           <Beer className="w-4 h-4 stroke-[2.5]" />
-          <span>{isProcessing ? 'ENTRANDO...' : 'ESTOU NO PIRAMBA!'}</span>
+          <span>{isProcessing ? 'ENTRANDO...' : 'ESTOU NO PRETO BAR!'}</span>
         </button>
       </div>
     </div>
