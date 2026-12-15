@@ -6,8 +6,8 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
-      allow: ['/', '/restaurante/pretobar'],
-      disallow: ['/admin', '/moderacao', '/api', '/perfil', '/paquera', '/aqui', '/primeiro-acesso'],
+      allow: ['/', '/restaurante/pretobar', '/restaurante/pretobar-patamares'],
+      disallow: ['/admin', '/moderacao', '/api', '/perfil', '/paquera', '/aqui', '/primeiro-acesso', '/demo-preto-771'],
     },
     sitemap: base + '/sitemap.xml',
   };
