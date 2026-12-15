@@ -6,10 +6,12 @@ import { LoadError } from '@/components/load-error';
 import { apiRequest } from '@/lib/api';
 import { CouponCard } from '@/components/coupon-card';
 import { useAuth } from '@/lib/auth-context';
+import { useUnit } from '@/lib/unit-context';
 import { Tag, Sparkles, Percent, Beer } from 'lucide-react';
 
 export default function PromocoesPage() {
   const { user } = useAuth();
+  const { activeSlug } = useUnit();
   const [tab, setTab] = useState<'offers' | 'mine'>('offers');
   const [coupons, setCoupons] = useState<Array<{id: string; code: string; status: string; claimedAt: string; usedAt?: string; promotion: Promotion}>>([]);
   const [couponError, setCouponError] = useState('');
@@ -23,7 +25,7 @@ export default function PromocoesPage() {
   const loadPromos = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<Promotion[]>('/promotions/restaurant/pretobar');
+      const data = await apiRequest<Promotion[]>(`/promotions/restaurant/${activeSlug}`);
       setPromotions(data);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Não foi possível carregar as promoções.');
@@ -34,7 +36,7 @@ export default function PromocoesPage() {
 
   useEffect(() => {
     loadPromos();
-  }, []);
+  }, [activeSlug]);
 
   return (
     <div className="space-y-6">

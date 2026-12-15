@@ -18,7 +18,8 @@ const destinations = [
   { label: 'Mesas & Encontros', href: '/encontros', icon: Beer },
   { label: 'Eventos & Samba', href: '/eventos', icon: CalendarDays },
   { label: 'Promoções & Cupons', href: '/promocoes', icon: Ticket },
-  { label: 'Preto Bar', href: '/restaurante/pretobar', icon: Store },
+  { label: 'Preto Bar Pituba', href: '/restaurante/pretobar', icon: Store },
+  { label: 'Preto Bar Patamares', href: '/restaurante/pretobar-patamares', icon: Store },
 ];
 const extras = destinations.filter(item => !['/', '/feed', '/paquera'].includes(item.href));
 export function Navigation() {

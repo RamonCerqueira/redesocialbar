@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { FlirtNote } from '@/lib/types';
 import { barDayKey } from '@/lib/bar-time';
 import { apiRequest } from '@/lib/api';
+import { useUnit } from '@/lib/unit-context';
 import { LoadError } from '@/components/load-error';
 import { FlirtNoteCard } from '@/components/flirt-note-card';
 import { RecadinhoModal } from '@/components/recadinho-modal';
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react';
 
 export default function RecadosGuardanapoPage() {
+  const { activeSlug } = useUnit();
   const [notes, setNotes] = useState<FlirtNote[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -28,7 +30,7 @@ export default function RecadosGuardanapoPage() {
   const loadNotes = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<FlirtNote[]>('/flirt/notes/pretobar');
+      const data = await apiRequest<FlirtNote[]>(`/flirt/notes/${activeSlug}`);
       if (data && data.length > 0) {
         setNotes(data);
       } else {
@@ -47,7 +49,7 @@ export default function RecadosGuardanapoPage() {
     const handleOpenRecadinho = () => setShowRecadinhoModal(true);
     window.addEventListener('open-recadinho-modal', handleOpenRecadinho);
     return () => window.removeEventListener('open-recadinho-modal', handleOpenRecadinho);
-  }, []);
+  }, [activeSlug]);
 
   const handleNoteCreated = (newNote: FlirtNote) => {
     setNotes((prev) => [newNote, ...prev]);
@@ -130,7 +132,7 @@ export default function RecadosGuardanapoPage() {
       ) : (
         <div className="space-y-3.5">
           {notes.map((note) => (
-            <FlirtNoteCard key={note.id} note={note} restaurantSlug="pretobar" />
+            <FlirtNoteCard key={note.id} note={note} restaurantSlug={activeSlug} />
           ))}
         </div>
       )}
@@ -140,7 +142,7 @@ export default function RecadosGuardanapoPage() {
         isOpen={showRecadinhoModal}
         onClose={() => setShowRecadinhoModal(false)}
         onSuccess={handleNoteCreated}
-        restaurantSlug="pretobar"
+        restaurantSlug={activeSlug}
       />
     </div>
   );

@@ -4,10 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { BarEvent } from '@/lib/types';
 import { LoadError } from '@/components/load-error';
 import { apiRequest } from '@/lib/api';
+import { useUnit } from '@/lib/unit-context';
 import { EventCard } from '@/components/event-card';
 import { Calendar, Music, Sparkles } from 'lucide-react';
 
 export default function EventosPage() {
+  const { activeSlug } = useUnit();
   const [events, setEvents] = useState<BarEvent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -15,7 +17,7 @@ export default function EventosPage() {
   const loadEvents = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<BarEvent[]>('/events/restaurant/pretobar');
+      const data = await apiRequest<BarEvent[]>(`/events/restaurant/${activeSlug}`);
       setEvents(data);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Não foi possível carregar os eventos.');
@@ -26,7 +28,7 @@ export default function EventosPage() {
 
   useEffect(() => {
     loadEvents();
-  }, []);
+  }, [activeSlug]);
 
   const [activeFilter, setActiveFilter] = useState('TODOS');
   const filters = ['TODOS', 'SAMBA', 'AO VIVO', 'HAPPY HOUR', 'FUTEBOL'];

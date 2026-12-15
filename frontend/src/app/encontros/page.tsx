@@ -5,11 +5,13 @@ import { Meetup } from '@/lib/types';
 import { LoadError } from '@/components/load-error';
 import { apiRequest } from '@/lib/api';
 import { useAuth } from '@/lib/auth-context';
+import { useUnit } from '@/lib/unit-context';
 import { MeetupCard } from '@/components/meetup-card';
 import { Beer, PlusCircle, X, Users, Calendar, Sparkles } from 'lucide-react';
 
 export default function EncontrosPage() {
   const { user } = useAuth();
+  const { activeSlug } = useUnit();
   const [meetups, setMeetups] = useState<Meetup[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -24,7 +26,7 @@ export default function EncontrosPage() {
   const loadMeetups = async () => {
     setIsLoading(true); setLoadError('');
     try {
-      const data = await apiRequest<Meetup[]>('/meetups/restaurant/pretobar');
+      const data = await apiRequest<Meetup[]>(`/meetups/restaurant/${activeSlug}`);
       setMeetups(data);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Não foi possível carregar os encontros.');
@@ -35,7 +37,7 @@ export default function EncontrosPage() {
 
   useEffect(() => {
     loadMeetups();
-  }, []);
+  }, [activeSlug]);
 
   const handleCreateMeetup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +56,7 @@ export default function EncontrosPage() {
           title,
           description,
           scheduledFor: new Date(scheduledFor).toISOString(),
-          restaurantSlug: 'pretobar',
+          restaurantSlug: activeSlug,
         }),
       });
       setShowCreateModal(false);

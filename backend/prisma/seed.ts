@@ -4,9 +4,8 @@ import * as bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Iniciando Seed do Tô no Preto Bar...');
+  console.log('🌱 Iniciando Seed Multi-Unidade do Tô no Preto Bar (Pituba + Patamares)...');
 
-  // Limpar tabelas caso necessário
   await prisma.auditLog.deleteMany();
   await prisma.advertisement.deleteMany();
   await prisma.block.deleteMany();
@@ -36,14 +35,19 @@ async function main() {
 
   const passwordHash = await bcrypt.hash('PretoBar@2026', 10);
 
-  // 1. Preto Bar (Pituba, Salvador - BA)
-  const pretoBar = await prisma.restaurant.create({
+  // 1. Unidade Pituba (Matriz desde 2010)
+  const pituba = await prisma.restaurant.create({
     data: {
-      name: 'Preto Bar',
+      name: 'Preto Bar Pituba',
       slug: 'pretobar',
+      brandSlug: 'pretobar',
+      unitLabel: 'Pituba',
+      servesLunch: false,
+      geofenceEnabled: true,
+      geofenceRadiusMeters: 100,
       tagline: 'Ponto de encontro da vida noturna soteropolitana desde 2010',
       description:
-        'Chopes Amstel e Heineken trincando, drinques autorais do Pretinho, pastéis e petiscos clássicos de boteco em um espaço descolado na Pituba com mesas na calçada, telão para jogos, música boa e sala climatizada exclusiva para aniversários e eventos.',
+        'A matriz clássica da Rua Guillard Muniz: chopes Amstel e Heineken trincando, Drinks do Pretinho, pastéis e petiscos clássicos de boteco, mesinhas na calçada, telão para jogos e sala climatizada exclusiva de 30 m² para aniversários (até 35 pessoas).',
       address: 'Rua Guillard Muniz, 771',
       neighborhood: 'Pituba',
       city: 'Salvador',
@@ -52,64 +56,136 @@ async function main() {
       instagram: '@pretobar',
       logoUrl: '/LogoPretoBarSemFundo.png',
       coverUrl: '/hero-preto-bar.png',
-      rating: 4.8,
-      approxLatitude: -13.007,
-      approxLongitude: -38.46,
+      rating: 4.5,
+      approxLatitude: -12.9915,
+      approxLongitude: -38.4607,
       openingHours: {
-        monday: 'Fechado',
-        tuesday: '18:00 - 00:00',
-        wednesday: '18:00 - 00:00',
-        thursday: '14:00 - 01:00',
-        friday: '18:00 - 02:00',
-        saturday: '18:00 - 02:00',
-        sunday: '17:00 - 23:00',
+        'Segunda-feira': 'Fechado',
+        'Terça-feira': '18:00 às 00:00',
+        'Quarta-feira': '18:00 às 00:00',
+        'Quinta-feira': '14:00 às 01:00',
+        'Sexta-feira': '18:00 às 02:00',
+        'Sábado': '18:00 às 02:00',
+        'Domingo': '17:00 às 23:00',
       },
       menuCategories: [
         {
           name: 'Pastéis do Preto & Clássicos de Boteco',
+          highlight: true,
           items: [
-            { name: 'Pastéis do Preto (Porção Especial)', price: 'R$ 39,90', description: 'A especialidade da casa com massa sequinha e recheios generosos' },
-            { name: 'Croquetes de Fumeiro', price: 'R$ 42,00', description: 'Crocantes por fora, cremosos por dentro com sabor marcante de fumeiro baiano' },
-            { name: "L'amour (Queijo Brie Folhado)", price: 'R$ 56,00', description: 'Queijo brie envolto em massa folhada dourada com geleia de pimenta artesanal' },
-            { name: 'Boteco (Provolone Empanado)', price: 'R$ 44,00', description: 'Cubos de provolone empanados e dourados na hora, perfeitos para o chopp' },
+            { name: 'Pastel de Coração com Catupiry', price: 'R$ 33,70', description: 'Queridinho da casa: massa sequinha e recheio farto de coração, queijo e catupiry', tags: ['Mais pedido', 'Especialidade'] },
+            { name: 'Croquetes de Fumeiro', price: 'R$ 38,70', description: 'Crocantes por fora, cremosos por dentro com fumeiro artesanal e queijo derretido', tags: ['Clássico'] },
+            { name: "L'amour (Queijo Brie Folhado)", price: 'R$ 47,20', description: 'Queijo brie envolto em massa folhada dourada com geleia de pimenta artesanal', tags: ['Para compartilhar'] },
+            { name: 'Sanduíche Da Casa', price: 'R$ 57,70', description: 'Cubos de filé mignon, queijo muçarela derretido e maionese de bacon artesanal', tags: ['Boteco raiz'] },
           ],
         },
         {
-          name: 'Petiscos para Compartilhar',
+          name: 'Pratos & Porções para Compartilhar',
           items: [
-            { name: 'Bueno (Filé Mignon ao Gorgonzola)', price: 'R$ 79,00', description: 'Cubos de filé mignon flambados no conhaque com molho gorgonzola e torradas' },
+            { name: 'Prato Da Roça', price: 'R$ 60,70', description: 'Picadinho de filé mignon flambado no conhaque, molho escuro, ovo de gema mole, banana-da-terra, arroz e farofa crocante', tags: ['Clássico do Preto'] },
+            { name: 'Bueno (Filé Mignon ao Gorgonzola)', price: 'R$ 87,90', description: 'Cubos de filé mignon flambados no conhaque ao molho cremoso de gorgonzola com torradas', tags: ['Para a mesa'] },
             { name: 'Baiano (Carne do Sol com Fritas)', price: 'R$ 74,00', description: 'Carne do sol acebolada acompanhada de fritas crocantes, vinagrete e farofa' },
             { name: 'Atlântico (Camarão ao Gorgonzola)', price: 'R$ 84,00', description: 'Camarões salteados no creme de gorgonzola servidos bem quentes' },
-            { name: 'Munik (Tiras de Frango Crocantes)', price: 'R$ 49,00', description: 'Tiras de frango empanadas com molho especial da casa' },
           ],
         },
         {
           name: 'Chopes & Drinks do Pretinho',
+          highlight: true,
           items: [
-            { name: 'Chopp Amstel (300ml / Pint 500ml)', price: 'R$ 9,90', description: 'Tirado na pressão com colarinho cremoso e temperatura trincando' },
-            { name: 'Chopp Heineken (300ml / Pint 500ml)', price: 'R$ 12,90', description: 'Puro malte ultra gelado direto da torneira do Preto' },
-            { name: 'Drink do Pretinho Autoral', price: 'R$ 34,00', description: 'Coquetel assinatura da casa com frutas frescas, cítricos e toque tropical' },
-            { name: 'Caipiroska da Casa', price: 'R$ 29,00', description: 'Preparada com frutas selecionadas (limão, morango, maracujá ou tangerina)' },
+            { name: 'Chopp Amstel (300ml)', price: 'R$ 6,90', description: 'Na pressão com colarinho cremoso — Happy Hour promocional a R$ 4,90 em dias selecionados!', tags: ['Happy Hour R$ 4,90'] },
+            { name: 'Chopp Amstel (Pint 500ml)', price: 'R$ 11,90', description: 'Pint trincando direto da torneira do Preto' },
+            { name: 'Chopp Heineken (300ml / Pint 500ml)', price: 'R$ 9,90', description: 'Puro malte ultra gelado (Pint 500ml por R$ 14,90)', tags: ['Puro malte'] },
+            { name: 'Gin Crush (Drinks do Pretinho)', price: 'R$ 30,90', description: 'Gin Beefeater, tangerina, limão siciliano e espuma cremosa de gengibre', tags: ['Autoral'] },
+            { name: 'Gin Mule / Gin Pitaya', price: 'R$ 32,90', description: 'Coquetelaria autoral da linha Drinks do Pretinho com frutas frescas e especiarias' },
           ],
         },
       ],
     },
   });
 
-  console.log(`✅ Restaurante criado: ${pretoBar.name} (${pretoBar.slug})`);
+  // 2. Unidade Patamares (Inaugurada em Julho/2026 · Chef Jamil Máximo · Almoço Sex–Dom)
+  const patamares = await prisma.restaurant.create({
+    data: {
+      name: 'Preto Bar Patamares',
+      slug: 'pretobar-patamares',
+      brandSlug: 'pretobar',
+      unitLabel: 'Patamares',
+      servesLunch: true,
+      geofenceEnabled: true,
+      geofenceRadiusMeters: 100,
+      tagline: '16 anos de Preto Bar em ambiente 100% climatizado com Almoço do Pretinho',
+      description:
+        'A nova unidade do Grupo Preto na Rua Bicuíba: ambiente totalmente climatizado, comanda individual, cozinha assinada pelo Chef Jamil Máximo, Almoço do Pretinho de sexta a domingo a partir das 12h e toda a resenha clássica do Preto Bar.',
+      address: 'Rua Bicuíba, 55',
+      neighborhood: 'Patamares',
+      city: 'Salvador',
+      state: 'BA',
+      phone: '(71) 99706-5636',
+      instagram: '@pretobar',
+      logoUrl: '/LogoPretoBarSemFundo.png',
+      coverUrl: '/hero-preto-bar.png',
+      rating: 4.7,
+      approxLatitude: -12.9583,
+      approxLongitude: -38.4045,
+      openingHours: {
+        'Segunda-feira': 'Fechado',
+        'Terça-feira': '17:00 às 00:00',
+        'Quarta-feira': '17:00 às 00:00',
+        'Quinta-feira': '17:00 às 00:00',
+        'Sexta-feira': '12:00 às 01:00',
+        'Sábado': '12:00 às 01:00',
+        'Domingo': '12:00 às 00:00',
+      },
+      menuCategories: [
+        {
+          name: 'Almoço do Pretinho (Sex, Sáb e Dom · 12h)',
+          highlight: true,
+          description: 'Menu especial de almoço assinado pelo Chef Jamil Máximo na unidade Patamares.',
+          items: [
+            { name: 'Feijoada do Pretinho', price: 'R$ 69,90', description: 'Feijoada completa com carnes selecionadas, arroz, couve, farofa e laranja', tags: ['Sex a Dom'] },
+            { name: 'Moqueca Baiana (Peixe ou Camarão)', price: 'R$ 89,90', description: 'Receita tradicional baiana servida fumegante com arroz, pirão e farofa de dendê', tags: ['Chef Jamil'] },
+            { name: 'Filé Mignon à Brazuca', price: 'R$ 64,90', description: 'Filé mignon (200g) grelhado no ponto com vinagrete, farofa, arroz e batata frita' },
+            { name: 'Prato Da Roça', price: 'R$ 60,70', description: 'Picadinho de filé mignon flambado no conhaque, molho escuro, ovo de gema mole, banana-da-terra, arroz e farofa', tags: ['Clássico'] },
+            { name: 'Filé à Parmegiana', price: 'R$ 68,90', description: 'Empanado crocante coberto com molho artesanal de tomate e queijo gratinado' },
+          ],
+        },
+        {
+          name: 'Criações do Chef Jamil Máximo & Petiscos',
+          items: [
+            { name: 'Nino Moela', price: 'R$ 36,90', description: 'Moela de galinha marinada no tempero exclusivo do Chef Jamil, servida com pão', tags: ['Novo'] },
+            { name: 'Tábua Furiosa', price: 'R$ 94,90', description: 'Fumeiro em cubos acebolado, frango empanado, dadinhos de tapioca e fritas com aioli branco e geleia de pimenta', tags: ['Para a galera'] },
+            { name: 'Coxinha Sem Massa na Panko', price: 'R$ 37,90', description: 'Recheada com frango bem temperado e catupiry cremoso, empanada na farinha panko' },
+            { name: 'Croquetes de Fumeiro', price: 'R$ 38,70', description: 'Fumeiro artesanal com queijo derretido, vinagrete e limão' },
+            { name: 'Pastel de Coração com Catupiry', price: 'R$ 33,70', description: 'O clássico da casa também na unidade Patamares' },
+          ],
+        },
+        {
+          name: 'Chopes & Drinks do Pretinho',
+          items: [
+            { name: 'Chopp Amstel (300ml / Pint 500ml)', price: 'R$ 6,90', description: 'Pint 500ml por R$ 11,90 · Terça com Happy Hour promocional a R$ 4,90', tags: ['Happy Hour'] },
+            { name: 'Chopp Heineken (300ml / Pint 500ml)', price: 'R$ 9,90', description: 'Pint 500ml por R$ 14,90 — servido trincando na comanda individual' },
+            { name: 'Gin Crush (Beefeater)', price: 'R$ 30,90', description: 'Tangerina, limão siciliano e espuma de gengibre' },
+            { name: 'Gin Red White', price: 'R$ 33,90', description: 'Gin Beefeater com frutas vermelhas e toque cítrico refrescante' },
+          ],
+        },
+      ],
+    },
+  });
 
-  // 2. Criar Usuários Demonstrativos
+  console.log(`✅ Unidades criadas: ${pituba.name} (${pituba.slug}) e ${patamares.name} (${patamares.slug})`);
+
+  // 3. Usuários Demonstrativos (divididos entre Pituba e Patamares)
   const usersData = [
     {
       email: 'ramon@tonopretobar.com.br',
       name: 'Ramon Valente',
       username: 'ramonvalente',
       role: Role.RESTAURANT_ADMIN,
-      bio: 'Frequentador fiel do Preto Bar na Pituba. Apaixonado por chopp gelado, telão de futebol e boas conversas na calçada.',
+      bio: 'Frequentador fiel do Preto Bar na Pituba. Chopp Heineken trincando, telão e boas conversas na calçada.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
       interests: ['Tecnologia', 'Chopp Heineken', 'Resenha', 'Pituba'],
-      isHere: true,
+      unit: 'pituba',
       checkInCount: 14,
     },
     {
@@ -117,11 +193,11 @@ async function main() {
       name: 'Carolina Mendes',
       username: 'carol_mendes',
       role: Role.USER,
-      bio: 'Jornalista cultural, fotógrafa amadora e fã dos Drinks do Pretinho. Sempre nas mesas externas da Guillard Muniz!',
+      bio: 'Jornalista cultural e fã do Gin Crush nos Drinks do Pretinho. Sempre na calçada da Guillard Muniz!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80',
-      interests: ['Fotografia', 'Cultura Baiana', 'Coquetéis', 'Música'],
-      isHere: true,
+      interests: ['Fotografia', 'Cultura Baiana', 'Gin Crush', 'Música'],
+      unit: 'pituba',
       checkInCount: 8,
     },
     {
@@ -129,11 +205,11 @@ async function main() {
       name: 'Lucas Oliveira',
       username: 'lucas_ssa',
       role: Role.USER,
-      bio: 'Engenheiro civil e torcedor fanático do Bahia. Ponto certo no Preto Bar nos dias de jogo no telão.',
+      bio: 'Engenheiro civil e torcedor do Bahia. Ponto certo no telão do Preto Bar Pituba em dia de jogo.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-      interests: ['Futebol', 'Petiscos', 'Chopp Amstel', 'Amigos'],
-      isHere: true,
+      interests: ['Futebol', 'Telão', 'Chopp Amstel', 'Amigos'],
+      unit: 'pituba',
       checkInCount: 19,
     },
     {
@@ -141,11 +217,11 @@ async function main() {
       name: 'Marina Castro',
       username: 'marinacastro',
       role: Role.USER,
-      bio: 'Designer de produto, viciada no L’amour (brie folhado) e nos pastéis do Preto. Aberta a conhecer pessoas bacanas!',
+      bio: 'Designer de produto, viciada no L’amour (brie folhado) e no Pastel de Coração com Catupiry!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
       interests: ['Design', 'Gastronomia', 'Arte', 'Drinks'],
-      isHere: true,
+      unit: 'pituba',
       checkInCount: 11,
     },
     {
@@ -153,11 +229,11 @@ async function main() {
       name: 'Gabriel Costa',
       username: 'gabrielcosta',
       role: Role.USER,
-      bio: 'Músico e produtor cultural. Se tem resenha animada na calçada do Preto Bar, com certeza estou por perto.',
+      bio: 'Músico e produtor cultural. Se tem resenha animada na Guillard Muniz, tô por perto.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
       interests: ['Música', 'Noite Baiana', 'Chopp', 'Pituba'],
-      isHere: true,
+      unit: 'pituba',
       checkInCount: 6,
     },
     {
@@ -165,107 +241,47 @@ async function main() {
       name: 'Beatriz Silva',
       username: 'biassilva',
       role: Role.USER,
-      bio: 'Publicitária, adoro o happy hour de quinta e sexta no Preto Bar para descontrair da correria da agência.',
+      bio: 'Publicitária, amo o Happy Hour de Chopp Amstel a R$ 4,90 e a nova unidade de Patamares!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80',
-      interests: ['Happy Hour', 'Marketing', 'Risadas', 'Caipiroska'],
-      isHere: true,
-      checkInCount: 5,
+      interests: ['Happy Hour', 'Patamares', 'Gin Mule', 'Risadas'],
+      unit: 'patamares',
+      checkInCount: 7,
     },
     {
       email: 'thiago.almeida@tonopretobar.com.br',
       name: 'Thiago Almeida',
       username: 'thiago_almeida',
       role: Role.USER,
-      bio: 'Advogado nas horas vagas e fã incondicional do Bueno (filé ao gorgonzola) nos finais de semana.',
+      bio: 'Advogado e fã do Almoço do Pretinho em Patamares: Feijoada sexta e Moqueca no domingo.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80',
-      interests: ['Gastronomia', 'Vinho', 'Direito', 'Praia'],
-      isHere: true,
-      checkInCount: 4,
+      interests: ['Gastronomia', 'Almoço do Pretinho', 'Patamares', 'Chopp'],
+      unit: 'patamares',
+      checkInCount: 9,
     },
     {
       email: 'juliana.rocha@tonopretobar.com.br',
       name: 'Juliana Rocha',
       username: 'jurocha_ssa',
       role: Role.USER,
-      bio: 'Nutricionista que sabe que equilíbrio também é pedir um Pastel do Preto com a galera na sexta à noite!',
+      bio: 'Nutricionista que ama a Tábua Furiosa e a comanda individual da unidade Patamares!',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-      interests: ['Bem-Estar', 'Petiscos', 'Ciclismo', 'Amizade'],
-      isHere: true,
-      checkInCount: 7,
-    },
-    {
-      email: 'rodrigo.santos@tonopretobar.com.br',
-      name: 'Rodrigo Santos',
-      username: 'rodrigosantos',
-      role: Role.USER,
-      bio: 'Entusiasta de coquetelaria. Sempre experimentando um novo Drink do Pretinho ou um clássico com Jack Daniel’s.',
-      city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=400&q=80',
-      interests: ['Coquetelaria', 'Culinária', 'Música'],
-      isHere: false,
-      checkInCount: 15,
-    },
-    {
-      email: 'amanda.ferreira@tonopretobar.com.br',
-      name: 'Amanda Ferreira',
-      username: 'amandaferreira',
-      role: Role.USER,
-      bio: 'Bióloga marinha e apaixonada pela noite de Salvador. Amando o novo Tô no Preto Bar!',
-      city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80',
-      interests: ['Mar', 'Natureza', 'Drinks', 'Chopp'],
-      isHere: true,
-      checkInCount: 9,
-    },
-    {
-      email: 'equipe.cozinha@tonopretobar.com.br',
-      name: 'Cozinha Preto Bar',
-      username: 'cozinha_pretobar',
-      role: Role.RESTAURANT_ADMIN,
-      bio: 'Responsável pelos Pastéis do Preto, Croquetes de Fumeiro, Bueno e todos os clássicos da Pituba desde 2010.',
-      city: 'Salvador, BA',
-      avatarUrl: '/LogoPretoBarSemFundo.png',
-      interests: ['Gastronomia', 'Boteco', 'Culinária Baiana'],
-      isHere: true,
-      checkInCount: 42,
-    },
-    {
-      email: 'bar.pretinho@tonopretobar.com.br',
-      name: 'Bar do Pretinho',
-      username: 'bar_pretinho',
-      role: Role.RESTAURANT_ADMIN,
-      bio: 'Torneiras de Chopp Amstel e Heineken trincando + carta autoral de Drinks do Pretinho.',
-      city: 'Salvador, BA',
-      avatarUrl: '/LogoPretoBarSemFundo.png',
-      interests: ['Coquetelaria', 'Chopp Gelado', 'Destilados'],
-      isHere: true,
-      checkInCount: 38,
-    },
-    {
-      email: 'larissa.nunes@tonopretobar.com.br',
-      name: 'Larissa Nunes',
-      username: 'larissa_nunes',
-      role: Role.USER,
-      bio: 'Dermatologista, adoro sentar na calçada do Preto e papear depois de um plantão corrido.',
-      city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=400&q=80',
-      interests: ['Medicina', 'Vinho', 'Conversas'],
-      isHere: true,
-      checkInCount: 6,
+      interests: ['Bem-Estar', 'Petiscos', 'Patamares', 'Amizade'],
+      unit: 'patamares',
+      checkInCount: 5,
     },
     {
       email: 'felipe.dias@tonopretobar.com.br',
       name: 'Felipe Dias',
       username: 'felipedias_ba',
       role: Role.USER,
-      bio: 'Empreendedor, entusiasta de startups e apreciador de um bom chopp bem tirado na Pituba.',
+      bio: 'Empreendedor, fã da Nino Moela do Chef Jamil e de chopp trincando no ar-condicionado de Patamares.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=400&q=80',
-      interests: ['Negócios', 'Inovação', 'Happy Hour'],
-      isHere: true,
+      interests: ['Negócios', 'Chef Jamil', 'Chopp', 'Patamares'],
+      unit: 'patamares',
       checkInCount: 13,
     },
     {
@@ -273,77 +289,40 @@ async function main() {
       name: 'Camila Peixoto',
       username: 'camilapeixoto',
       role: Role.USER,
-      bio: 'Professora de dança, energia contagiante e fã número 1 da playlist do Preto Bar.',
+      bio: 'Professora de dança, energia lá em cima e fã número 1 da playlist do Preto Bar.',
       city: 'Salvador, BA',
       avatarUrl: 'https://images.unsplash.com/photo-1517365830460-955ce3ccd263?auto=format&fit=crop&w=400&q=80',
       interests: ['Dança', 'Música', 'Alegria', 'Amigos'],
-      isHere: true,
+      unit: 'patamares',
       checkInCount: 10,
     },
     {
-      email: 'andre.barreto@tonopretobar.com.br',
-      name: 'André Barreto',
-      username: 'andrebarreto',
-      role: Role.USER,
-      bio: 'Fotógrafo profissional e produtor de eventos. Registrando os melhores momentos da noite de Salvador.',
+      email: 'equipe.preto@tonopretobar.com.br',
+      name: 'Preto Bar Oficial',
+      username: 'pretobar',
+      role: Role.RESTAURANT_ADMIN,
+      bio: 'Perfil oficial do Preto Bar — Pituba (desde 2010) & Patamares. Chopes, drinques, petiscos e resenha em Salvador.',
       city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80',
-      interests: ['Fotografia', 'Eventos', 'Arte'],
-      isHere: false,
-      checkInCount: 8,
+      avatarUrl: '/LogoPretoBarSemFundo.png',
+      interests: ['Chopp Gelado', 'Drinks do Pretinho', 'Boteco', 'Salvador'],
+      unit: 'pituba',
+      checkInCount: 42,
     },
     {
-      email: 'patricia.leite@tonopretobar.com.br',
-      name: 'Patrícia Leite',
-      username: 'patyleite',
+      email: 'larissa.nunes@tonopretobar.com.br',
+      name: 'Larissa Nunes',
+      username: 'larissa_nunes',
       role: Role.USER,
-      bio: 'Psicóloga e entusiasta da convivência em comunidade. O Preto Bar é meu refúgio na Pituba.',
+      bio: 'Médica, adoro sentar na calçada do Preto na Pituba depois de um plantão corrido.',
       city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1534751516642-a171ed280d88?auto=format&fit=crop&w=400&q=80',
-      interests: ['Psicologia', 'Livros', 'Drinks', 'Resenha'],
-      isHere: true,
-      checkInCount: 12,
-    },
-    {
-      email: 'victor.hugo@tonopretobar.com.br',
-      name: 'Victor Hugo',
-      username: 'victorhugo_ssa',
-      role: Role.USER,
-      bio: 'Dev frontend, fã de design noturno e de chopp trincando de gelado.',
-      city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80',
-      interests: ['Programação', 'Tech', 'Boteco Moderno'],
-      isHere: true,
-      checkInCount: 7,
-    },
-    {
-      email: 'fernanda.lima@tonopretobar.com.br',
-      name: 'Fernanda Lima',
-      username: 'ferlimaba',
-      role: Role.USER,
-      bio: 'Veterinária e apaixonada pela energia boêmia da Guillard Muniz.',
-      city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-      interests: ['Pets', 'Natureza', 'Petiscos', 'Amigos'],
-      isHere: true,
-      checkInCount: 11,
-    },
-    {
-      email: 'marcelo.veiga@tonopretobar.com.br',
-      name: 'Marcelo Veiga',
-      username: 'marceloveiga',
-      role: Role.USER,
-      bio: 'Apreciador de chopp bem tirado e frequentador da casa desde os primeiros anos na Pituba.',
-      city: 'Salvador, BA',
-      avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80',
-      interests: ['Chopp', 'Lúpulo', 'Futebol'],
-      isHere: true,
-      checkInCount: 22,
+      avatarUrl: 'https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=400&q=80',
+      interests: ['Medicina', 'Drinks', 'Conversas'],
+      unit: 'pituba',
+      checkInCount: 6,
     },
   ];
 
   const createdUsers: any[] = [];
-
   for (const u of usersData) {
     const user = await prisma.user.create({
       data: {
@@ -366,357 +345,302 @@ async function main() {
           },
         },
       },
-      include: {
-        profile: true,
-      },
+      include: { profile: true },
     });
-
-    createdUsers.push({ ...user, isHere: u.isHere });
+    createdUsers.push({ ...user, unit: u.unit });
 
     if (u.role === Role.RESTAURANT_ADMIN) {
-      await prisma.restaurantMember.create({
-        data: {
-          restaurantId: pretoBar.id,
-          userId: user.id,
-          role: u.username === 'cozinha_pretobar' ? RestaurantRole.OWNER : RestaurantRole.MANAGER,
-        },
-      });
+      for (const rest of [pituba, patamares]) {
+        await prisma.restaurantMember.create({
+          data: {
+            restaurantId: rest.id,
+            userId: user.id,
+            role: u.username === 'pretobar' ? RestaurantRole.OWNER : RestaurantRole.MANAGER,
+          },
+        });
+      }
     }
 
-    if (u.isHere) {
-      const now = new Date();
-      const startedAt = new Date(now.getTime() - Math.floor(Math.random() * 90 + 15) * 60000);
-      const expiresAt = new Date(startedAt.getTime() + 4 * 3600000);
-
-      await prisma.checkIn.create({
-        data: {
-          userId: user.id,
-          restaurantId: pretoBar.id,
-          status: CheckInStatus.ACTIVE,
-          startedAt,
-          expiresAt,
-          approxDistanceMeters: Math.floor(Math.random() * 25 + 5),
-        },
-      });
-    }
-  }
-
-  console.log(`✅ ${createdUsers.length} usuários criados e check-ins atribuídos.`);
-
-  // 3. Criar Relações de Follow
-  const ramon = createdUsers.find(u => u.profile.username === 'ramonvalente');
-  const carol = createdUsers.find(u => u.profile.username === 'carol_mendes');
-  const lucas = createdUsers.find(u => u.profile.username === 'lucas_ssa');
-  const marina = createdUsers.find(u => u.profile.username === 'marinacastro');
-  const gabriel = createdUsers.find(u => u.profile.username === 'gabrielcosta');
-
-  if (ramon && carol && lucas && marina && gabriel) {
-    await prisma.follow.createMany({
-      data: [
-        { followerId: ramon.id, followingId: carol.id },
-        { followerId: carol.id, followingId: ramon.id },
-        { followerId: ramon.id, followingId: lucas.id },
-        { followerId: marina.id, followingId: ramon.id },
-        { followerId: gabriel.id, followingId: carol.id },
-      ],
+    const now = new Date();
+    const startedAt = new Date(now.getTime() - Math.floor(Math.random() * 80 + 10) * 60000);
+    const expiresAt = new Date(startedAt.getTime() + 4 * 3600000);
+    await prisma.checkIn.create({
+      data: {
+        userId: user.id,
+        restaurantId: u.unit === 'patamares' ? patamares.id : pituba.id,
+        status: CheckInStatus.ACTIVE,
+        startedAt,
+        expiresAt,
+        approxDistanceMeters: Math.floor(Math.random() * 35 + 8),
+        accuracyMeters: 14,
+        verifiedByGeofence: true,
+      },
     });
   }
 
-  // 4. Publicações no Feed
-  const post1 = await prisma.post.create({
-    data: {
-      type: PostType.FEED,
-      restaurantId: pretoBar.id,
-      authorId: ramon.id,
-      content: 'Chopp Amstel trincando e Pastéis do Preto na mesa! A sexta-feira na calçada da Guillard Muniz começou do jeito que Salvador merece. Quem mais tá por aqui?',
-      likesCount: 18,
-      commentsCount: 4,
-      media: {
-        create: [
-          {
-            url: '/hero-preto-bar.png',
-            type: 'IMAGE',
-            sortOrder: 0,
-          },
-        ],
-      },
-    },
+  const ramon = createdUsers.find((u) => u.profile.username === 'ramonvalente');
+  const carol = createdUsers.find((u) => u.profile.username === 'carol_mendes');
+  const lucas = createdUsers.find((u) => u.profile.username === 'lucas_ssa');
+  const marina = createdUsers.find((u) => u.profile.username === 'marinacastro');
+  const bia = createdUsers.find((u) => u.profile.username === 'biassilva');
+  const thiago = createdUsers.find((u) => u.profile.username === 'thiago_almeida');
+  const oficial = createdUsers.find((u) => u.profile.username === 'pretobar');
+
+  // Follows
+  await prisma.follow.createMany({
+    data: [
+      { followerId: ramon.id, followingId: carol.id },
+      { followerId: carol.id, followingId: ramon.id },
+      { followerId: ramon.id, followingId: lucas.id },
+      { followerId: marina.id, followingId: ramon.id },
+      { followerId: bia.id, followingId: thiago.id },
+    ],
   });
 
-  const post2 = await prisma.post.create({
+  // Posts PITUBA
+  const p1 = await prisma.post.create({
     data: {
       type: PostType.FEED,
-      restaurantId: pretoBar.id,
-      authorId: carol.id,
-      content: 'Os Drinks do Pretinho nunca erram! Esse coquetel cítrico com o L’amour (queijo brie folhado com geleia de pimenta) é covardia de tão bom. Parabéns @pretobar!',
-      likesCount: 24,
-      commentsCount: 6,
-      media: {
-        create: [
-          {
-            url: '/happy_hour_banner_clean.png',
-            type: 'IMAGE',
-            sortOrder: 0,
-          },
-        ],
-      },
-    },
-  });
-
-  const post3 = await prisma.post.create({
-    data: {
-      type: PostType.FEED,
-      restaurantId: pretoBar.id,
-      authorId: lucas.id,
-      content: 'Mesa cheia na calçada, telão ligado pro jogo e porção de Bueno (filé mignon ao gorgonzola). Desde 2010 o melhor ponto da Pituba sem discussão!',
-      likesCount: 15,
+      isOfficial: true,
+      isPinned: true,
+      restaurantId: pituba.id,
+      authorId: oficial.id,
+      content: '🍻 Happy Hour na calçada da Guillard Muniz! Chopp Amstel 300ml a R$ 4,90, Pastel de Coração com Catupiry saindo quente e telão ligado. Quem tá no Preto hoje?',
+      likesCount: 31,
       commentsCount: 2,
-      media: {
-        create: [
-          {
-            url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80',
-            type: 'IMAGE',
-            sortOrder: 0,
-          },
-        ],
-      },
+      media: { create: [{ url: '/happy_hour_banner_clean.png', type: 'IMAGE', sortOrder: 0 }] },
     },
   });
 
-  // Comentários e Reações nos Posts
+  await prisma.post.create({
+    data: {
+      type: PostType.FEED,
+      restaurantId: pituba.id,
+      authorId: carol.id,
+      content: 'Gin Crush com espuma de gengibre + L’amour (brie folhado com geleia de pimenta). A sexta na Pituba nunca decepciona! ✨🍸',
+      likesCount: 24,
+      commentsCount: 1,
+      media: { create: [{ url: '/hero-preto-bar.png', type: 'IMAGE', sortOrder: 0 }] },
+    },
+  });
+
+  // Posts PATAMARES
+  await prisma.post.create({
+    data: {
+      type: PostType.FEED,
+      isOfficial: true,
+      isPinned: true,
+      restaurantId: patamares.id,
+      authorId: oficial.id,
+      content: '🔥 Almoço do Pretinho em Patamares! Sexta, sábado e domingo a partir das 12h com Feijoada, Moqueca, Da Roça e criações do Chef Jamil Máximo em ambiente 100% climatizado e comanda individual.',
+      likesCount: 28,
+      commentsCount: 1,
+      media: { create: [{ url: '/hero-preto-bar.png', type: 'IMAGE', sortOrder: 0 }] },
+    },
+  });
+
+  await prisma.post.create({
+    data: {
+      type: PostType.FEED,
+      restaurantId: patamares.id,
+      authorId: bia.id,
+      content: 'Tábua Furiosa + Chopp Heineken trincando na Rua Bicuíba! A unidade de Patamares ficou surreal de linda 🍻🔥',
+      likesCount: 19,
+      commentsCount: 0,
+      media: { create: [{ url: '/happy_hour_banner_clean.png', type: 'IMAGE', sortOrder: 0 }] },
+    },
+  });
+
   await prisma.comment.createMany({
     data: [
-      { postId: post1.id, authorId: carol.id, content: 'Tô chegando nas mesas externas daqui a 10 minutinhos! Guarda um chopp pra mim!' },
-      { postId: post1.id, authorId: lucas.id, content: 'O Croquete de Fumeiro hoje tá espetacular, pede também!' },
-      { postId: post2.id, authorId: ramon.id, content: 'O melhor combo da casa de longe! Um brinde 🍻' },
-      { postId: post2.id, authorId: marina.id, content: 'Nossa, sou apaixonada por esse brie folhado! Daqui a pouco peço o meu.' },
+      { postId: p1.id, authorId: carol.id, content: 'Já garanti minha mesa na calçada! Guarda um chopp!' },
+      { postId: p1.id, authorId: lucas.id, content: 'Telão ligado e Croquete de Fumeiro na mesa!' },
     ],
   });
 
-  await prisma.reaction.createMany({
+  // Paquera Pituba & Patamares
+  await prisma.post.createMany({
     data: [
-      { postId: post1.id, userId: carol.id, type: ReactionType.CHEERS },
-      { postId: post1.id, userId: lucas.id, type: ReactionType.FIRE },
-      { postId: post1.id, userId: marina.id, type: ReactionType.HEART },
-      { postId: post2.id, userId: ramon.id, type: ReactionType.CHEERS },
-      { postId: post2.id, userId: gabriel.id, type: ReactionType.HEART },
-    ],
-  });
-
-  // 5. Mural da Paquera (Notas e Interesses)
-  await prisma.post.create({
-    data: {
-      type: PostType.FLIRT,
-      flirtContext: 'Mesa 14 • Calçada da Guillard',
-      restaurantId: pretoBar.id,
-      authorId: ramon.id,
-      content: 'Vi alguém de jaqueta jeans e riso fácil nas mesinhas da calçada... Se estiver solteira e a fim de uma conversa boa, o Chopp Heineken no Preto Bar tá pago! 👀🍻',
-      likesCount: 12,
-      commentsCount: 2,
-    },
-  });
-
-  await prisma.post.create({
-    data: {
-      type: PostType.FLIRT,
-      flirtContext: 'Balcão de Drinks',
-      restaurantId: pretoBar.id,
-      authorId: marina.id,
-      content: 'Alguém no balcão tomando Drink do Pretinho com cara de quem precisa de uma companhia leve pra papear nessa sexta na Pituba?',
-      likesCount: 19,
-      commentsCount: 3,
-    },
-  });
-
-  await prisma.post.create({
-    data: {
-      type: PostType.FLIRT,
-      flirtContext: 'Área do Telão',
-      restaurantId: pretoBar.id,
-      authorId: gabriel.id,
-      content: 'Troquei olhares com uma moça de vestido preto perto do telão agora há pouco. Energia surreal! ✨',
-      likesCount: 14,
-      commentsCount: 1,
-    },
-  });
-
-  // 6. Mecânica de Match
-  await prisma.interest.createMany({
-    data: [
-      { fromUserId: ramon.id, toUserId: marina.id, restaurantId: pretoBar.id, status: InterestStatus.MATCHED },
-      { fromUserId: marina.id, toUserId: ramon.id, restaurantId: pretoBar.id, status: InterestStatus.MATCHED },
-      { fromUserId: lucas.id, toUserId: carol.id, restaurantId: pretoBar.id, status: InterestStatus.PENDING },
-    ],
-  });
-
-  const conversation = await prisma.conversation.create({
-    data: {
-      restaurantId: pretoBar.id,
-      type: 'MATCH',
-      participants: {
-        create: [{ userId: ramon.id }, { userId: marina.id }],
+      {
+        type: PostType.FLIRT,
+        flirtContext: 'Calçada • Mesa 14 (Pituba)',
+        restaurantId: pituba.id,
+        authorId: ramon.id,
+        content: 'Vi alguém de sorriso fácil nas mesas externas da Guillard... Se estiver a fim de resenha boa, o próximo Gin Crush tá pago! 👀🍸',
+        likesCount: 12,
       },
-    },
-  });
-
-  await prisma.match.create({
-    data: {
-      user1Id: ramon.id,
-      user2Id: marina.id,
-      restaurantId: pretoBar.id,
-      conversationId: conversation.id,
-    },
-  });
-
-  await prisma.message.createMany({
-    data: [
-      { conversationId: conversation.id, senderId: marina.id, content: 'Oi Ramon! Vi sua nota no Mural da Paquera do Preto Bar, achei super fofa haha' },
-      { conversationId: conversation.id, senderId: ramon.id, content: 'Oi Marina! Que bom que você viu! Vi que você tá aqui agora, tá na calçada ou na área interna?' },
-      { conversationId: conversation.id, senderId: marina.id, content: 'Tô pertinho do balcão! Vamos dividir um Pastel do Preto e um chopp?' },
+      {
+        type: PostType.FLIRT,
+        flirtContext: 'Perto do Telão (Pituba)',
+        restaurantId: pituba.id,
+        authorId: marina.id,
+        content: 'Alguém no balcão tomando Chopp Heineken querendo dividir uma porção de Pastel de Coração com Catupiry?',
+        likesCount: 16,
+      },
+      {
+        type: PostType.FLIRT,
+        flirtContext: 'Salão Climatizado (Patamares)',
+        restaurantId: patamares.id,
+        authorId: bia.id,
+        content: 'Troquei olhares com a mesa ao lado pedindo Tábua Furiosa aqui em Patamares... Manda um oi! ✨🍻',
+        likesCount: 11,
+      },
     ],
   });
 
-  // 7. Eventos Oficiais do Preto Bar
-  const event1 = await prisma.event.create({
+  // Eventos Pituba & Patamares
+  const evPituba1 = await prisma.event.create({
     data: {
-      title: 'Happy Hour do Preto & Chopp Gelado',
+      title: 'Terça do Chopp a R$ 4,90 · Happy Hour do Preto',
       category: 'HAPPY HOUR',
-      description: 'O esquenta mais disputado da Pituba: Chopp Amstel e Heineken trincando, mesinhas na calçada, petiscos clássicos e trilha sonora de resenha até 02h.',
-      date: new Date(Date.now() + 86400000 * 2),
+      description: 'Chopp Amstel 300ml por R$ 4,90 a partir das 18h na calçada da Pituba, petiscos clássicos e a melhor resenha da semana.',
+      date: new Date(Date.now() + 86400000 * 1),
       startTime: '18:00',
       coverImageUrl: '/happy_hour_banner_clean.png',
-      restaurantId: pretoBar.id,
+      restaurantId: pituba.id,
     },
   });
-
-  const event2 = await prisma.event.create({
+  await prisma.event.create({
     data: {
-      title: 'Noite de Telão & Resenha na Guillard',
-      category: 'TELÃO & MÚSICA',
-      description: 'Transmissão dos grandes jogos no telão do Preto Bar com porções para compartilhar, Drinks do Pretinho e clima de baladinha na Pituba.',
-      date: new Date(Date.now() + 86400000 * 5),
-      startTime: '19:00',
+      title: 'Noite de Telão · Brasileirão ao Vivo na Pituba',
+      category: 'TELÃO & JOGOS',
+      description: 'Transmissão do jogão no telão do Preto Bar com chopp trincando, Croquetes de Fumeiro e mesa cheia na Rua Guillard Muniz.',
+      date: new Date(Date.now() + 86400000 * 3),
+      startTime: '19:30',
       coverImageUrl: '/hero-preto-bar.png',
-      restaurantId: pretoBar.id,
+      restaurantId: pituba.id,
+    },
+  });
+  await prisma.event.create({
+    data: {
+      title: 'Almoço do Pretinho · Feijoada & Moqueca (Chef Jamil)',
+      category: 'ALMOÇO',
+      description: 'De sexta a domingo a partir das 12h na unidade Patamares: ambiente climatizado, comanda individual e pratos baianos clássicos.',
+      date: new Date(Date.now() + 86400000 * 2),
+      startTime: '12:00',
+      coverImageUrl: '/hero-preto-bar.png',
+      restaurantId: patamares.id,
     },
   });
 
   await prisma.eventParticipant.createMany({
     data: [
-      { eventId: event1.id, userId: ramon.id, status: EventRsvpStatus.GOING },
-      { eventId: event1.id, userId: carol.id, status: EventRsvpStatus.GOING },
-      { eventId: event1.id, userId: lucas.id, status: EventRsvpStatus.GOING },
-      { eventId: event2.id, userId: gabriel.id, status: EventRsvpStatus.GOING },
-      { eventId: event2.id, userId: marina.id, status: EventRsvpStatus.INTERESTED },
+      { eventId: evPituba1.id, userId: ramon.id, status: EventRsvpStatus.GOING },
+      { eventId: evPituba1.id, userId: carol.id, status: EventRsvpStatus.GOING },
+      { eventId: evPituba1.id, userId: lucas.id, status: EventRsvpStatus.GOING },
     ],
   });
 
-  // 8. Promoções e Cupons
-  const promo1 = await prisma.promotion.create({
+  // Promoções Pituba & Patamares
+  const promoPituba = await prisma.promotion.create({
     data: {
-      title: 'Happy Hour Chopp Amstel Especial',
-      discountText: 'Chopp Amstel com preço especial de Happy Hour',
-      description: 'Exclusivo para frequentadores com check-in ativo no Tô no Preto Bar no início da noite de terça a sexta.',
+      title: 'Chopp Amstel R$ 4,90 no Happy Hour',
+      discountText: 'Chopp 300ml a R$ 4,90 para quem está no bar',
+      description: 'Faça check-in verificado no Preto Bar Pituba e resgate seu cupom exclusivo de Happy Hour.',
       validUntil: new Date(Date.now() + 86400000 * 30),
-      terms: 'Válido para consumo no local na unidade Pituba. Limite de 1 resgate por cliente por dia.',
+      terms: 'Válido para consumo presencial na unidade Pituba. 1 resgate por dia.',
       totalCoupons: 100,
       redeemedCount: 14,
-      badge: 'MAIS POPULAR',
-      restaurantId: pretoBar.id,
+      badge: 'HAPPY HOUR',
+      restaurantId: pituba.id,
     },
   });
-
   await prisma.promotion.create({
     data: {
-      title: 'Combo Pastéis do Preto + Chopp',
-      discountText: 'Desconto especial no clássico da casa',
-      description: 'Apresente o cupom ao garçom ao pedir a porção de Pastéis do Preto acompanhada de Chopp Heineken ou Amstel.',
-      validUntil: new Date(Date.now() + 86400000 * 15),
-      terms: 'Não cumulativo com outras promoções. Válido para consumo no bar.',
-      totalCoupons: 50,
-      redeemedCount: 8,
+      title: 'Combo Pastel de Coração + Chopp Heineken',
+      discountText: 'Desconto especial no clássico do Preto',
+      description: 'Apresente o cupom ao garçom na Pituba ao pedir a porção de Pastel de Coração com Catupiry.',
+      validUntil: new Date(Date.now() + 86400000 * 20),
+      terms: 'Válido para consumo no local.',
+      totalCoupons: 60,
+      redeemedCount: 9,
       badge: 'CLÁSSICO DO PRETO',
-      restaurantId: pretoBar.id,
+      restaurantId: pituba.id,
+    },
+  });
+  await prisma.promotion.create({
+    data: {
+      title: '1º Chopp Grátis no Almoço do Pretinho',
+      discountText: 'Na pedida de qualquer prato de almoço em Patamares',
+      description: 'Exclusivo para check-in ativo na unidade Patamares de sexta a domingo das 12h às 16h.',
+      validUntil: new Date(Date.now() + 86400000 * 30),
+      terms: 'Válido na unidade Patamares (Rua Bicuíba, 55) na comanda individual.',
+      totalCoupons: 80,
+      redeemedCount: 6,
+      badge: 'PATAMARES',
+      restaurantId: patamares.id,
     },
   });
 
   await prisma.coupon.create({
     data: {
-      code: 'PRETOBAR-CHOPP-8821',
-      promotionId: promo1.id,
+      code: 'PRETOBAR-CHOPP-490',
+      promotionId: promoPituba.id,
       userId: ramon.id,
       status: CouponStatus.CLAIMED,
     },
   });
 
-  // 9. Encontros Comunitários (Meetups da Galera)
-  const meetup1 = await prisma.meetup.create({
-    data: {
-      title: '🍻 Mesa Aberta na Calçada da Pituba',
-      description: 'Vou chegar às 19h30 nas mesas externas do Preto Bar para tomar um chopp Heineken, pedir um Bueno e colocar a resenha em dia. Quem quiser colar é super bem-vindo!',
-      scheduledFor: new Date(Date.now() + 3600000 * 3),
-      status: MeetupStatus.SCHEDULED,
-      creatorId: ramon.id,
-      restaurantId: pretoBar.id,
-    },
-  });
-
-  await prisma.meetupParticipant.createMany({
-    data: [
-      { meetupId: meetup1.id, userId: ramon.id },
-      { meetupId: meetup1.id, userId: carol.id },
-      { meetupId: meetup1.id, userId: lucas.id },
-      { meetupId: meetup1.id, userId: marina.id },
-    ],
-  });
-
-  // 10. Publicidade / Destaque Interno (Sala de Eventos)
-  await prisma.advertisement.create({
-    data: {
-      title: 'Comemore seu Aniversário na Sala Climatizada do Preto',
-      description: 'Espaço exclusivo para até 35 pessoas com TV, atendimento personalizado e comanda individual na Pituba. Reserve pelo @pretobar.',
-      imageUrl: '/hero-preto-bar.png',
-      targetUrl: 'https://www.instagram.com/pretobar/',
-      sponsorName: 'Preto Bar Eventos',
-      restaurantId: pretoBar.id,
-      impressions: 420,
-      clicks: 34,
-    },
-  });
-
-  // 11. Notificações para o Ramon
-  await prisma.notification.createMany({
+  // Encontros (Meetups)
+  await prisma.meetup.createMany({
     data: [
       {
-        userId: ramon.id,
-        type: 'MATCH',
-        title: '✨ Deu Match no Preto Bar!',
-        body: 'Você e Marina Castro demonstraram interesse mútuo. Aproveitem a noite!',
-        link: `/paquera`,
+        title: '🍻 Resenha na Calçada da Guillard',
+        description: 'Mesa aberta nas externas do Preto Bar Pituba a partir das 19h30. Chopp gelado e Pastel de Coração!',
+        scheduledFor: new Date(Date.now() + 3600000 * 3),
+        status: MeetupStatus.SCHEDULED,
+        creatorId: ramon.id,
+        restaurantId: pituba.id,
       },
       {
-        userId: ramon.id,
-        type: 'COMMENT',
-        title: 'Novo comentário na sua foto',
-        body: 'Carolina Mendes comentou: "Tô chegando nas mesas externas daqui a 10 minutinhos!"',
-        link: '/',
-      },
-      {
-        userId: ramon.id,
-        type: 'COUPON',
-        title: 'Cupom de Chopp ativado',
-        body: 'Seu cupom PRETOBAR-CHOPP-8821 está pronto para resgate no bar.',
-        link: '/promocoes',
+        title: '🍲 Almoço da Turma em Patamares',
+        description: 'Feijoada + Gin Crush no ar-condicionado da Rua Bicuíba. Comanda individual pra ninguém passar aperto!',
+        scheduledFor: new Date(Date.now() + 86400000 * 2),
+        status: MeetupStatus.SCHEDULED,
+        creatorId: bia.id,
+        restaurantId: patamares.id,
       },
     ],
   });
 
-  console.log('🎉 Seed concluído com sucesso!');
-  console.log('--------------------------------------------------');
-  console.log(`Restaurante: ${pretoBar.name} (slug: ${pretoBar.slug})`);
-  console.log(`Credenciais de Teste Admin: ramon@tonopretobar.com.br / PretoBar@2026`);
-  console.log(`Credenciais de Teste Usuário: carolina.mendes@tonopretobar.com.br / PretoBar@2026`);
-  console.log('--------------------------------------------------');
+  // Banners / Destaques
+  await prisma.advertisement.createMany({
+    data: [
+      {
+        title: 'Aniversário na Sala Climatizada (35 pessoas)',
+        description: 'Espaço privativo de 30 m² na Pituba com TV e atendimento personalizado. Reserve pelo WhatsApp (71) 99706-5636.',
+        imageUrl: '/hero-preto-bar.png',
+        targetUrl: 'https://wa.me/5571997065636?text=Ol%C3%A1!%20Quero%20reservar%20a%20sala%20climatizada%20para%20anivers%C3%A1rio%20no%20Preto%20Bar%20Pituba.',
+        buttonText: 'Reservar no WhatsApp',
+        sponsorName: 'Preto Bar Eventos',
+        type: 'BANNER',
+        restaurantId: pituba.id,
+      },
+      {
+        title: 'Conheça também a Unidade Patamares',
+        description: 'Rua Bicuíba, 55 · 100% climatizada, comanda individual e Almoço do Pretinho de sexta a domingo com Chef Jamil Máximo.',
+        imageUrl: '/happy_hour_banner_clean.png',
+        targetUrl: '/restaurante/pretobar-patamares',
+        buttonText: 'Ver Patamares',
+        sponsorName: 'Grupo Preto',
+        type: 'BANNER',
+        restaurantId: pituba.id,
+      },
+      {
+        title: 'Almoço do Pretinho · Sex a Dom a partir das 12h',
+        description: 'Feijoada, Moquecas, Filé à Brazuca e Da Roça assinados pelo Chef Jamil Máximo na Rua Bicuíba.',
+        imageUrl: '/hero-preto-bar.png',
+        targetUrl: '/restaurante/pretobar-patamares',
+        buttonText: 'Ver cardápio',
+        sponsorName: 'Preto Patamares',
+        type: 'BANNER',
+        restaurantId: patamares.id,
+      },
+    ],
+  });
+
+  console.log('🎉 Seed Multi-Unidade concluído com sucesso!');
+  console.log(`Unidades: ${pituba.slug} (Pituba) | ${patamares.slug} (Patamares)`);
 }
 
 main()

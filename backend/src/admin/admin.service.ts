@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { PrismaService } from '../prisma/prisma.service';
 import { AccessService, Actor } from '../auth/access.service';
 import { AdminPostDto, AdvertisementDto, EventDto, PromotionDto, RestaurantSettingsDto } from './admin.dto';
+import { CalibrateLocationDto, GeofenceSettingsDto } from '../check-ins/dto/create-checkin.dto';
 
 @Injectable()
 export class AdminService {
@@ -32,6 +33,25 @@ export class AdminService {
       )
     ))) throw new BadRequestException('Revise as categorias, produtos, fotos e tags do cardápio.');
     return this.prisma.restaurant.update({ where: { id: r.id }, data: dto });
+  }
+  async saveGeofence(actor: Actor, slug: string, dto: GeofenceSettingsDto) {
+    const r = await this.access.restaurant(actor, slug);
+    return this.prisma.restaurant.update({
+      where: { id: r.id },
+      data: {
+        ...(dto.geofenceEnabled !== undefined ? { geofenceEnabled: dto.geofenceEnabled } : {}),
+        ...(dto.geofenceRadiusMeters !== undefined ? { geofenceRadiusMeters: dto.geofenceRadiusMeters } : {}),
+      },
+      select: { slug: true, name: true, geofenceEnabled: true, geofenceRadiusMeters: true, approxLatitude: true, approxLongitude: true, locationCalibratedAt: true },
+    });
+  }
+  async calibrateLocation(actor: Actor, slug: string, dto: CalibrateLocationDto) {
+    const r = await this.access.restaurant(actor, slug);
+    return this.prisma.restaurant.update({
+      where: { id: r.id },
+      data: { approxLatitude: dto.latitude, approxLongitude: dto.longitude, locationCalibratedAt: new Date() },
+      select: { slug: true, name: true, approxLatitude: true, approxLongitude: true, geofenceEnabled: true, geofenceRadiusMeters: true, locationCalibratedAt: true },
+    });
   }
   async dashboard(actor: Actor, slug: string) {
     const r = await this.access.restaurant(actor, slug);

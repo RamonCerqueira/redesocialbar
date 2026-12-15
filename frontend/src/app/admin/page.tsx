@@ -9,6 +9,7 @@ import { GalleryPanel } from '@/components/admin/gallery-panel';
 import './admin.css';
 import './mobile.css';
 import { TeamPanel } from '@/components/admin/team-panel';
+import { GeofencePanel } from '@/components/admin/geofence-panel';
 import { AdminMobileNavigation } from '@/components/admin/mobile-navigation';
 import { User } from '@/lib/types';
 import { CategoryModal, MenuCategoryInput } from '@/components/admin/category-modal';
@@ -143,6 +144,7 @@ function SettingsPanel({slug,onNavigate}:{slug:string;onNavigate:(section:Sectio
   async function save(event:React.FormEvent){event.preventDefault();setBusy(true);setError('');setNotice('');try{await apiRequest('/admin/'+slug+'/settings',{method:'PUT',body:JSON.stringify({...values,openingHours:hours})});setNotice('Dados do restaurante atualizados.');}catch(error){setError(errorText(error));}finally{setBusy(false);}}
   if(!loaded)return <p role={error?'alert':undefined}>{error||'Carregando ajustes…'}{error&&<button onClick={()=>void load()}>Tentar novamente</button>}</p>;
   return <>{error&&<p role="alert" className="admin-message error">{error}</p>}{notice&&<p role="status" className="admin-message">{notice}</p>}
+    <GeofencePanel slug={slug} />
     <section className="admin-card admin-form" style={{marginBottom:20}}><h2>Página do restaurante</h2><p className="admin-muted">Gerencie o conteúdo exibido em /restaurante/{slug}. Os dados abaixo, a capa, o logotipo e a galeria são publicados no aplicativo ao salvar.</p><div className="admin-actions"><button type="button" className="admin-button secondary" onClick={()=>onNavigate('menu')}><UtensilsCrossed size={16}/>Categorias e produtos</button><button type="button" className="admin-button secondary" onClick={()=>onNavigate('events')}><CalendarDays size={16}/>Eventos</button><button type="button" className="admin-button secondary" onClick={()=>onNavigate('promotions')}><Ticket size={16}/>Promoções</button><Link className="admin-button secondary" target="_blank" href={'/restaurante/'+encodeURIComponent(slug)}><ExternalLink size={16}/>Ver página publicada</Link></div></section>
     <form onSubmit={save}><div className="admin-grid">
       <section className="admin-card admin-form"><h2>Dados do estabelecimento</h2>{settingFields.map(([key,label])=><label className="admin-field" key={key}>{label}{key==='description'?<textarea value={values[key]} maxLength={5000} onChange={e=>setValues({...values,[key]:e.target.value})}/>:<input required={key==='name'||key==='address'} maxLength={key==='state'?2:key==='name'?140:300} value={values[key]} onChange={e=>setValues({...values,[key]:e.target.value})}/>}</label>)}</section>

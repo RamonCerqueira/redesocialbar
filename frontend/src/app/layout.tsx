@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Montserrat, Inter } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth-context';
+import { UnitProvider } from '@/lib/unit-context';
 import { AppShell } from '@/components/app-shell';
 
 const montserrat = Montserrat({
@@ -56,7 +57,9 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${montserrat.variable} ${inter.variable}`}>
       <body className="bg-[#080807] text-[#FFFFFF] min-h-screen selection:bg-[#FFB800]/30 selection:text-[#FFB800]">
         <AuthProvider>
-          <AppShell>{children}</AppShell>
+          <UnitProvider>
+            <AppShell>{children}</AppShell>
+          </UnitProvider>
         </AuthProvider>
       </body>
     </html>

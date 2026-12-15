@@ -7,6 +7,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { Role } from '@prisma/client';
 import { Actor } from '../auth/access.service';
 import { AdminPostDto, AdvertisementDto, EventDto, PromotionDto, RestaurantSettingsDto, RestaurantGalleryDto } from './admin.dto';
+import { CalibrateLocationDto, GeofenceSettingsDto } from '../check-ins/dto/create-checkin.dto';
 
 @Controller('admin')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -18,6 +19,8 @@ export class AdminController {
   @Get(':slug/settings') settings(@Param('slug') slug: string, @CurrentUser() actor: Actor) { return this.service.settings(actor, slug); }
   @Put(':slug/gallery') saveGallery(@Param('slug') slug: string, @CurrentUser() actor: Actor, @Body() dto: RestaurantGalleryDto) { return this.service.saveGallery(actor, slug, dto.photos); }
   @Put(':slug/settings') saveSettings(@Param('slug') slug: string, @CurrentUser() actor: Actor, @Body() dto: RestaurantSettingsDto) { return this.service.saveSettings(actor, slug, dto); }
+  @Put(':slug/geofence') saveGeofence(@Param('slug') slug: string, @CurrentUser() actor: Actor, @Body() dto: GeofenceSettingsDto) { return this.service.saveGeofence(actor, slug, dto); }
+  @Put(':slug/calibrate-location') calibrateLocation(@Param('slug') slug: string, @CurrentUser() actor: Actor, @Body() dto: CalibrateLocationDto) { return this.service.calibrateLocation(actor, slug, dto); }
   @Get(':slug/coupons') coupons(@Param('slug') slug: string, @CurrentUser() actor: Actor, @Query('cursor') cursor?: string) { return this.service.coupons(actor, slug, cursor); }
   @Get(':slug/posts') posts(@Param('slug') slug: string, @CurrentUser() actor: Actor) { return this.service.posts(actor, slug); }
   @Post(':slug/posts') createPost(@Param('slug') slug: string, @CurrentUser() actor: Actor, @Body() dto: AdminPostDto) { return this.service.savePost(actor, slug, dto); }

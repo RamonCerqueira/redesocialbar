@@ -7,6 +7,7 @@ import { MobileMenu } from '@/components/mobile-menu';
 import { apiRequest, ApiError } from '@/lib/api';
 import { LoadError } from '@/components/load-error';
 import { useAuth } from '@/lib/auth-context';
+import { useUnit } from '@/lib/unit-context';
 import {
   Phone,
   Instagram,
@@ -24,6 +25,7 @@ interface RestaurantPageProps {
 export default function RestaurantDetailPage({ params }: RestaurantPageProps) {
   const { slug } = React.use(params);
   const { user, activeCheckIn, setActiveCheckIn } = useAuth();
+  const { performGeoCheckIn } = useUnit();
   const [canManage, setCanManage] = useState(false);
   useEffect(() => {
     let active = true;
@@ -58,19 +60,17 @@ export default function RestaurantDetailPage({ params }: RestaurantPageProps) {
   }, [slug]);
 
   const handleCheckIn = async () => {
-    try {
-      const res = await apiRequest<any>('/check-ins', {
-        method: 'POST',
-        body: JSON.stringify({
-          restaurantSlug: slug,
-        }),
-      });
-      setActiveCheckIn(res);
-      loadRestaurant();
-      alert('Check-in realizado com sucesso no Preto Bar!');
-    } catch (err: any) {
-      alert(err.message || 'Erro ao realizar check-in.');
+    if (!user) {
+      window.location.href = '/login';
+      return;
     }
+    const res = await performGeoCheckIn();
+    if (!res.ok) {
+      alert(res.error || 'Chegue ao Preto Bar para confirmar sua presença.');
+      return;
+    }
+    loadRestaurant();
+    alert(`Check-in confirmado por GPS no ${res.checkIn?.restaurant?.name || 'Preto Bar'}!`);
   };
 
   if (isLoading) {

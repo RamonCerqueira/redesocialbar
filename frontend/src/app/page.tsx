@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
+import { useUnit } from '@/lib/unit-context';
 import { apiRequest } from '@/lib/api';
 import { loadAllMoments, unseenFirst } from '@/lib/de-agora';
 import { Post, Story, Patron, CheckIn } from '@/lib/types';
@@ -14,9 +15,13 @@ import { Flame, ArrowRight, CalendarDays, Ticket, Plus, ChevronRight, Loader2, M
 import './home.css';
 import { BarNewsCarousel } from '@/components/bar-news-carousel';
 import { SponsoredCard } from '@/components/sponsored-card';
+import { UnitSwitcher } from '@/components/unit-switcher';
+import { BarAtmosphereBar } from '@/components/bar-atmosphere-bar';
+import { LoyaltyCard } from '@/components/loyalty-card';
 
 export default function HomePage() {
   const { user, activeCheckIn, setActiveCheckIn } = useAuth();
+  const { activeSlug, activeUnit, performGeoCheckIn } = useUnit();
   const [patrons, setPatrons] = useState<Patron[]>([]);
   const [activeCount, setActiveCount] = useState(0);
   const [stories, setStories] = useState<Story[]>([]);
@@ -32,7 +37,7 @@ export default function HomePage() {
   const closeViewer = useCallback(() => setViewer(false), []);
   const [greeting, setGreeting] = useState('Boas-vindas,');
   const [visiblePosts, setVisiblePosts] = useState(3);
-  const STORAGE_KEY = `tonopretobar:de-agora:pretobar:${user?.id || 'guest'}`;
+  const STORAGE_KEY = `tonopretobar:de-agora:${activeSlug}:${user?.id || 'guest'}`;
   const [viewedStories, setViewedStories] = useState<Set<string>>(new Set());
 
   // Carrossel
@@ -62,22 +67,24 @@ export default function HomePage() {
   }, [STORAGE_KEY]);
 
   const sortedStories = useMemo(() => unseenFirst(stories, viewedStories), [stories, viewedStories]);
-  const checkedIn = activeCheckIn?.restaurant?.slug === 'pretobar';
+  const checkedIn = activeCheckIn?.restaurant?.slug === activeSlug;
 
   // Slides do carrossel — 3 slides temáticos
   const slides = useMemo(() => [
     {
       image: cover,
-      eyebrow: greeting,
+      eyebrow: `${greeting} ${activeUnit.unitLabel.toUpperCase()}`,
       title: user?.profile?.name?.split(' ')[0] || 'Meu Preto',
-      sub: 'Sua mesa, seus encontros.\nBora curtir essa noite?',
+      sub: activeUnit.servesLunch
+        ? 'Almoço do Pretinho, chopp gelado\ne comanda individual em Patamares.'
+        : 'Sua mesa na calçada, telão ligado.\nBora curtir essa noite?',
       accent: '#ffc04f',
       cta: null,
       position: '65% center',
     },
     {
       image: '/pretobar_night_crowd.jpg',
-      eyebrow: '🍺 Hoje no Preto Bar',
+      eyebrow: `🍺 Hoje no ${activeUnit.name}`,
       title: `${activeCount > 0 ? activeCount : 'Várias'} pessoas`,
       sub: 'estão por aqui agora.\nVenha fazer parte!',
       accent: '#41e995',
@@ -93,7 +100,7 @@ export default function HomePage() {
       cta: { label: 'Ir para Paquera →', href: '/paquera' },
       position: 'center 40%',
     },
-  ], [cover, greeting, user, activeCount]);
+  ], [cover, greeting, user, activeCount, activeUnit]);
 
   // Auto-play
   useEffect(() => {
@@ -114,21 +121,21 @@ export default function HomePage() {
   }
 
   const loadPatrons = useCallback(async () => {
-    const data = await apiRequest<{ totalActivePatrons: number; patrons: Patron[] }>('/check-ins/who-is-here/pretobar?filter=all');
+    const data = await apiRequest<{ totalActivePatrons: number; patrons: Patron[] }>(`/check-ins/who-is-here/${activeSlug}?filter=all`);
     setPatrons(data.patrons); setActiveCount(data.totalActivePatrons);
-  }, []);
+  }, [activeSlug]);
 
   const load = useCallback(async () => {
     setLoading(true); setError('');
     const results = await Promise.allSettled([
       loadPatrons(),
-      loadAllMoments(cursor => apiRequest<Story[]>(`/stories/restaurant/pretobar${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`)).then(setStories),
-      apiRequest<Post[]>('/posts/bar/pretobar').then(setPosts),
-      apiRequest<{ coverUrl?: string }>('/restaurants/pretobar').then(data => { if (data.coverUrl) setCover(data.coverUrl); }),
+      loadAllMoments(cursor => apiRequest<Story[]>(`/stories/restaurant/${activeSlug}${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`)).then(setStories),
+      apiRequest<Post[]>(`/posts/bar/${activeSlug}`).then(setPosts),
+      apiRequest<{ coverUrl?: string }>(`/restaurants/${activeSlug}`).then(data => { if (data.coverUrl) setCover(data.coverUrl); }),
     ]);
     if (results.some(result => result.status === 'rejected')) setError('Não foi possível atualizar parte da página.');
     setLoading(false);
-  }, [loadPatrons]);
+  }, [loadPatrons, activeSlug]);
 
   useEffect(() => {
     void load();
@@ -138,11 +145,19 @@ export default function HomePage() {
 
   async function toggleCheckIn() {
     if (!user) { window.location.href = '/login'; return; }
-    if (checkedIn && !window.confirm('Deseja encerrar seu check-in no Preto Bar?')) return;
+    if (checkedIn && !window.confirm(`Deseja encerrar seu check-in no ${activeUnit.name}?`)) return;
     setProcessing(true); setError('');
     try {
-      if (checkedIn) { await apiRequest('/check-ins/checkout', { method: 'POST' }); setActiveCheckIn(null); }
-      else { const result = await apiRequest<CheckIn>('/check-ins', { method: 'POST', body: JSON.stringify({ restaurantSlug: 'pretobar' }) }); setActiveCheckIn(result); }
+      if (checkedIn) {
+        await apiRequest('/check-ins/checkout', { method: 'POST' });
+        setActiveCheckIn(null);
+      } else {
+        const res = await performGeoCheckIn();
+        if (!res.ok) {
+          setError(res.error || 'Chegue ao Preto Bar para confirmar sua presença.');
+          return;
+        }
+      }
       await loadPatrons();
     } catch (error) { setError(error instanceof Error ? error.message : 'Não foi possível atualizar seu check-in.'); }
     finally { setProcessing(false); }
@@ -239,6 +254,15 @@ export default function HomePage() {
       </div>
     </section>
 
+    <div className="flex items-center justify-between gap-2 pt-1">
+      <UnitSwitcher />
+      <Link href={`/restaurante/${activeSlug}`} className="text-[11px] font-semibold text-amber-300/90 hover:text-amber-200">
+        Cardápio &amp; Info →
+      </Link>
+    </div>
+
+    <BarAtmosphereBar />
+
     <section aria-labelledby="deagora-title"><div className="home-section-heading"><h2 id="deagora-title"><span className="home-dash" />DE AGORA</h2></div>
       <div className="home-stories"><button className="home-story" onClick={() => user ? setCamera(true) : window.location.assign('/login')} aria-label="Publicar no DE AGORA"><span className="home-story-ring own"><Camera size={26} /><i><Plus size={15} /></i></span><span>Seu momento</span></button>
         {sortedStories.map((story, index) => <button className="home-story" key={story.id} aria-label={`DE AGORA de ${story.author.name}${viewedStories.has(story.id) ? ', visto' : ''}`} onClick={() => { setViewerStories([...sortedStories]); setStoryIndex(index); setViewer(true); }}><span className={'home-story-ring' + (viewedStories.has(story.id) ? ' is-viewed' : '')}><img src={story.author.avatarUrl || '/LogoPretoBarSemFundo.png'} alt="" /></span><span>{story.author.name}</span></button>)}
@@ -248,13 +272,15 @@ export default function HomePage() {
 
     <section className="home-people">
       <div className="home-people-heading">
-        <h2><i />No Preto Bar agora</h2>
+        <h2><i />No {activeUnit.name} agora</h2>
         <Link href="/aqui" className="home-people-see-all">Ver todos <ChevronRight size={14} /></Link>
       </div>
       <div className="home-patrons">{patrons.slice(0, 10).map(person => <Link href={`/perfil/${person.username}`} key={person.checkInId} className="home-patron"><span><img src={person.avatarUrl || '/LogoPretoBarSemFundo.png'} alt="" /><i /></span><span>{person.name.split(' ')[0]}</span></Link>)}
         {!loading && !patrons.length && <p className="home-muted">{checkedIn ? 'Seu check-in está ativo. Sua visibilidade segue as preferências do seu perfil.' : 'Chegou? Faça check-in e encontre sua turma.'}</p>}
       </div>
     </section>
+
+    <LoyaltyCard />
 
     <BarNewsCarousel />
 

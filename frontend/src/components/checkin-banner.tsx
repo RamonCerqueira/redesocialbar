@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
+import { useUnit } from '@/lib/unit-context';
 import { apiRequest } from '@/lib/api';
 import { MapPin, Users, LogOut, CheckCircle2, ArrowRight, Sparkles, Beer } from 'lucide-react';
 
@@ -20,7 +21,9 @@ export function CheckInBanner({
   onCheckInChange,
 }: CheckInBannerProps) {
   const { user, activeCheckIn, setActiveCheckIn } = useAuth();
+  const { activeUnit, performGeoCheckIn } = useUnit();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [geoFeedback, setGeoFeedback] = useState('');
 
   const handleCheckIn = async () => {
     if (!user) {
@@ -29,17 +32,14 @@ export function CheckInBanner({
     }
 
     setIsProcessing(true);
+    setGeoFeedback('');
     try {
-      const data = await apiRequest<any>('/check-ins', {
-        method: 'POST',
-        body: JSON.stringify({
-          restaurantSlug,
-        }),
-      });
-      setActiveCheckIn(data);
+      const res = await performGeoCheckIn();
+      if (!res.ok) {
+        setGeoFeedback(res.error || 'Chegue ao Preto Bar para confirmar sua presença.');
+        return;
+      }
       if (onCheckInChange) onCheckInChange();
-    } catch (err: any) {
-      alert(err.message || 'Erro ao realizar check-in.');
     } finally {
       setIsProcessing(false);
     }
@@ -151,9 +151,14 @@ export function CheckInBanner({
           className="py-3 px-6 rounded-2xl amber-gradient text-[#080706] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg glow-amber-sm hover:scale-[1.02] active:scale-95 transition-all shrink-0 cursor-pointer"
         >
           <Beer className="w-4 h-4 stroke-[2.5]" />
-          <span>{isProcessing ? 'ENTRANDO...' : 'ESTOU NO PRETO BAR!'}</span>
+          <span>{isProcessing ? 'CONFIRMANDO GPS...' : `ESTOU NO ${activeUnit.unitLabel.toUpperCase()}!`}</span>
         </button>
       </div>
+      {geoFeedback && (
+        <p role="alert" className="relative z-10 mt-3 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs font-medium text-amber-200">
+          {geoFeedback}
+        </p>
+      )}
     </div>
   );
 }

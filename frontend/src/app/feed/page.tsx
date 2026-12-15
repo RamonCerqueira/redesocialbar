@@ -6,6 +6,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Post } from '@/lib/types';
 import { apiRequest } from '@/lib/api';
+import { useUnit } from '@/lib/unit-context';
 import { LoadError } from '@/components/load-error';
 import { PostCard } from '@/components/post-card';
 import {
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 
 export default function FeedPage() {
+  const { activeSlug } = useUnit();
   const [posts, setPosts] = useState<Post[]>([]);
   const [visibleCount, setVisibleCount] = useState(3);
   const [isLoading, setIsLoading] = useState(true);
@@ -28,7 +30,7 @@ export default function FeedPage() {
   const loadPosts = async () => {
     setLoadError('');
     try {
-      const data = await apiRequest<Post[]>('/posts/feed/pretobar');
+      const data = await apiRequest<Post[]>(`/posts/feed/${activeSlug}`);
       if (data && data.length > 0) {
         setPosts(data);
         setHasMore(data.length > visibleCount);
@@ -46,7 +48,7 @@ export default function FeedPage() {
 
   useEffect(() => {
     loadPosts();
-  }, []);
+  }, [activeSlug]);
 
   const handleRefresh = () => {
     setIsRefreshing(true);

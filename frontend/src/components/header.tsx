@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
+import { useUnit } from '@/lib/unit-context';
 import { apiRequest } from '@/lib/api';
 import { AppNotification } from '@/lib/types';
 import {
@@ -19,6 +20,7 @@ import {
 
 export function Header() {
   const { user, activeCheckIn } = useAuth();
+  const { activeUnit } = useUnit();
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -84,7 +86,7 @@ export function Header() {
                 Preto Bar
               </span>
               <span className="text-[8px] sm:text-[9px] font-semibold tracking-[.8px] text-[#AAA49C] uppercase">
-                PITUBA &bull; DESDE 2010 &bull; SALVADOR
+                {activeUnit.unitLabel.toUpperCase()} &bull; DESDE 2010 &bull; SALVADOR
               </span>
             </div>
           </Link>

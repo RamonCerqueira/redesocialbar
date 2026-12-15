@@ -27,6 +27,24 @@ export class CheckInsController {
     return this.checkInsService.getActiveCheckIn(userId);
   }
 
+  @Get('loyalty')
+  @UseGuards(JwtAuthGuard)
+  async getLoyalty(@CurrentUser('id') userId: string) {
+    return this.checkInsService.getLoyalty(userId);
+  }
+
+  @Get('nearby')
+  async getNearby(
+    @Query('lat') lat?: string,
+    @Query('lng') lng?: string,
+    @Query('accuracy') accuracy?: string,
+  ) {
+    const latitude = lat != null ? Number(lat) : undefined;
+    const longitude = lng != null ? Number(lng) : undefined;
+    const accuracyMeters = accuracy != null ? Number(accuracy) : undefined;
+    return this.checkInsService.getNearbyUnits(latitude, longitude, accuracyMeters);
+  }
+
   @Get('who-is-here/:slug')
   @UseGuards(OptionalJwtAuthGuard)
   async getWhoIsHere(

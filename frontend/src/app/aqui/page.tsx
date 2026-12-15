@@ -4,10 +4,13 @@ import React, { useState, useEffect } from 'react';
 import { Patron } from '@/lib/types';
 import { LoadError } from '@/components/load-error';
 import { apiRequest } from '@/lib/api';
+import { useUnit } from '@/lib/unit-context';
+import { UnitSwitcher } from '@/components/unit-switcher';
 import { PatronCard } from '@/components/patron-card';
 import { Users, Filter, Sparkles, UserPlus, Heart, MapPin, Beer } from 'lucide-react';
 
 export default function QuemEstaAquiPage() {
+  const { activeSlug, activeUnit } = useUnit();
   const [patrons, setPatrons] = useState<Patron[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [filter, setFilter] = useState<'all' | 'new' | 'friends' | 'flirt'>('all');
@@ -19,7 +22,7 @@ export default function QuemEstaAquiPage() {
     setIsLoading(true); setLoadError('');
     try {
       const data = await apiRequest<{ totalActivePatrons: number; patrons: Patron[] }>(
-        `/check-ins/who-is-here/pretobar?filter=${currentFilter}`,
+        `/check-ins/who-is-here/${activeSlug}?filter=${currentFilter}`,
       );
       setPatrons(data.patrons);
       setTotalCount(data.totalActivePatrons);
@@ -32,7 +35,7 @@ export default function QuemEstaAquiPage() {
 
   useEffect(() => {
     fetchPatrons(filter);
-  }, [filter]);
+  }, [filter, activeSlug]);
 
   const filterButtons = [
     { key: 'all', label: 'Todos no Bar', icon: Users },
@@ -64,7 +67,8 @@ export default function QuemEstaAquiPage() {
             </div>
             <p className="text-xs text-[#A89F96] mt-1.5 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-amber-400" />
-              <span>Preto Bar • Pituba, Salvador - BA</span>
+              <div className="mb-3"><UnitSwitcher compact /></div>
+          <span>{activeUnit.name} • {activeUnit.neighborhood}, Salvador - BA</span>
             </p>
           </div>
         </div>
@@ -112,7 +116,7 @@ export default function QuemEstaAquiPage() {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4">
           {patrons.map((patron) => (
-            <PatronCard key={patron.userId} patron={patron} restaurantSlug="pretobar" />
+            <PatronCard key={patron.userId} patron={patron} restaurantSlug={activeSlug} />
           ))}
         </div>
       )}

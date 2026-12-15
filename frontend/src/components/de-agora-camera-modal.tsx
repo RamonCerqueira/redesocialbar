@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Loader2, Send, X } from 'lucide-react';
 import { apiRequest, uploadImage } from '@/lib/api';
+import { useUnit } from '@/lib/unit-context';
 import { Story } from '@/lib/types';
 import { CameraCapture } from './camera-capture';
 import { PhotoEditor } from './photo-editor';
@@ -15,6 +16,7 @@ interface DeAgoraCameraModalProps {
 }
 
 export function DeAgoraCameraModal({ isOpen, onClose, onStoryCreated }: DeAgoraCameraModalProps) {
+  const { activeSlug } = useUnit();
   const [photo, setPhoto] = useState<string | null>(null);
   const [source, setSource] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
@@ -33,7 +35,7 @@ export function DeAgoraCameraModal({ isOpen, onClose, onStoryCreated }: DeAgoraC
       const mediaUrl = await uploadImage(photo);
       const story = await apiRequest<Story>('/stories', {
         method: 'POST',
-        body: JSON.stringify({ mediaUrl, mediaType: 'IMAGE', caption: caption.trim() || undefined, restaurantSlug: 'pretobar' }),
+        body: JSON.stringify({ mediaUrl, mediaType: 'IMAGE', caption: caption.trim() || undefined, restaurantSlug: activeSlug }),
       });
       onStoryCreated(story);
       onClose();

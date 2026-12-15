@@ -183,6 +183,12 @@ model Restaurant {
   rating          Float    @default(4.9)
   approxLatitude  Float?
   approxLongitude Float?
+  brandSlug       String   @default("pretobar")
+  unitLabel       String?
+  servesLunch     Boolean  @default(false)
+  geofenceEnabled Boolean  @default(true)
+  geofenceRadiusMeters Int @default(100)
+  locationCalibratedAt DateTime?
   openingHours    Json?
   menuCategories  Json?
   galleryPhotos   String[] @default([])
@@ -234,6 +240,8 @@ model CheckIn {
   expiresAt    DateTime
   endedAt      DateTime?
   approxDistanceMeters Float?
+  accuracyMeters       Float?
+  verifiedByGeofence   Boolean @default(false)
 
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt

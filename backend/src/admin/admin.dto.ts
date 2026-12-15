@@ -1,4 +1,4 @@
-import { IsArray, IsBoolean, IsDateString, IsEnum, IsInt, IsNotEmpty, IsObject, IsOptional, IsString, IsUrl, Max, MaxLength, Min, ValidateIf, ArrayMaxSize } from 'class-validator';
+import { IsArray, IsBoolean, IsDateString, IsEnum, IsInt, IsNotEmpty, IsNumber, IsObject, IsOptional, IsString, IsUrl, Max, MaxLength, Min, ValidateIf, ArrayMaxSize } from 'class-validator';
 import { AdType } from '@prisma/client';
 
 const urlOptions = { require_tld: false, protocols: ['http', 'https'], require_protocol: true };
@@ -55,6 +55,12 @@ export class RestaurantSettingsDto {
   @IsOptional() @IsString() @MaxLength(120) instagram?: string;
   @IsOptional() @ValidateIf((_, v) => v !== '') @IsUrl(urlOptions) logoUrl?: string;
   @IsOptional() @ValidateIf((_, v) => v !== '') @IsUrl(urlOptions) coverUrl?: string;
+  @IsOptional() @IsString() @MaxLength(60) unitLabel?: string;
+  @IsOptional() @IsBoolean() servesLunch?: boolean;
+  @IsOptional() @IsNumber() @Min(-90) @Max(90) approxLatitude?: number;
+  @IsOptional() @IsNumber() @Min(-180) @Max(180) approxLongitude?: number;
+  @IsOptional() @IsBoolean() geofenceEnabled?: boolean;
+  @IsOptional() @IsInt() @Min(30) @Max(500) geofenceRadiusMeters?: number;
   @IsOptional() @IsObject() openingHours?: Record<string, string>;
   @IsOptional() @IsArray()
   menuCategories?: Array<{
