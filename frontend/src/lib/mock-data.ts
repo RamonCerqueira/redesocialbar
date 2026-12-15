@@ -194,7 +194,7 @@ export const MOCK_BAR_POSTS: Post[] = [
     media: ['/pretobar_night_crowd.jpg'],
     author: {
       id: 'bar-official-001',
-      name: 'Pírambeira Bar',
+      name: 'Preto Bar',
       username: 'pretobar',
       avatarUrl: '/LogoPretoBarSemFundo.png',
       checkInCount: 150,

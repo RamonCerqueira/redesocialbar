@@ -189,7 +189,7 @@ export function RecadinhoModal({
             />
           </div>
 
-          {/* 3. Marcar Pírambeiro (Opcional) */}
+          {/* 3. Marcar Pessoa (Opcional) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-[#E5DDD5] flex items-center gap-1.5">

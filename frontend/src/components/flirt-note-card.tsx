@@ -114,7 +114,7 @@ export function FlirtNoteCard({ note, restaurantSlug = 'pretobar' }: FlirtNoteCa
           }}
         />
 
-        {/* Linha Superior: Marcadores do Guardanapo (Mesa e Pírambeiro Opcionais) */}
+        {/* Linha Superior: Marcadores do Guardanapo (Mesa e Pessoa Opcionais) */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-1.5">
             {/* Tag do Guardanapo */}
@@ -130,7 +130,7 @@ export function FlirtNoteCard({ note, restaurantSlug = 'pretobar' }: FlirtNoteCa
               </span>
             )}
 
-            {/* Marcador de Pírambeiro Marcado (se houver) */}
+            {/* Marcador de Pessoa Marcada (se houver) */}
             {note.targetPatron && (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.8 rounded-full bg-[#2B1B12]/90 border border-[#FFB800]/30 text-[10px] font-bold text-[#FFB800] backdrop-blur-md">
                 <span>💌 Para:</span>

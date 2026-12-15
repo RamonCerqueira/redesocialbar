@@ -66,7 +66,7 @@ export default function RecadosGuardanapoPage() {
             </h1>
           </div>
           <p className="text-xs text-[#A9A5A0] mt-1 font-medium leading-relaxed">
-            Como aqueles bilhetinhos que o garçom entrega na mesa do Pírambeira 🍻
+            Como aqueles bilhetinhos que o garçom entrega na mesa do Preto Bar 🍻
           </p>
         </div>
 

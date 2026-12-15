@@ -1,4 +1,4 @@
-// Declarações globais TypeScript para o frontend (ToNoPiramba)
+// Declarações globais TypeScript para o frontend (ToNoPretoBar)
 // Adiciona suporte a imports de arquivos .css, imagens, fontes e outros assets
 // que o Next.js resolve em build/runtime mas o TS strict não conhece.
 

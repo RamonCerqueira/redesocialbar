@@ -96,7 +96,7 @@ export default function FeedPage() {
           </div>
           <p className="text-[11px] text-[#A6A29D] mt-1 flex items-center gap-1.5 font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-[#00D084] indicator-pulse-emerald inline-block" />
-            <span>Momentos ao vivo no Pírambeira</span>
+            <span>Momentos ao vivo no Preto Bar</span>
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export default function FeedPage() {
               Nenhum momento publicado ainda
             </h3>
             <p className="text-xs text-[#A6A29D] max-w-sm mx-auto leading-relaxed">
-              Tirou foto do brinde ou da galera na mesa? Seja o primeiro a registrar a noite no Pírambeira!
+              Tirou foto do brinde ou da galera na mesa? Seja o primeiro a registrar a noite no Preto Bar!
             </p>
           </div>
 

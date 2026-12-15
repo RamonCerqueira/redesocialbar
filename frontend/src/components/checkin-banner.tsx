@@ -78,7 +78,7 @@ export function CheckInBanner({
             </div>
 
             <h2 className="font-display font-black text-xl sm:text-2xl text-[#FBF8F5] tracking-tight">
-              E aí, {user?.profile?.name?.split(' ')[0] || 'Visitante'}!
+              E aí, {user?.profile?.name?.split(' ')[0] || 'Meu Preto'}!
             </h2>
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A89F96]">

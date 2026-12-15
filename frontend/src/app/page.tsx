@@ -21,7 +21,7 @@ export default function HomePage() {
   const [activeCount, setActiveCount] = useState(0);
   const [stories, setStories] = useState<Story[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
-  const [cover, setCover] = useState('/hero-brinde-v2.png');
+  const [cover, setCover] = useState('/hero-preto-bar.png');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [processing, setProcessing] = useState(false);
@@ -69,7 +69,7 @@ export default function HomePage() {
     {
       image: cover,
       eyebrow: greeting,
-      title: user?.profile?.name?.split(' ')[0] || 'Pírambeiro',
+      title: user?.profile?.name?.split(' ')[0] || 'Meu Preto',
       sub: 'Sua mesa, seus encontros.\nBora curtir essa noite?',
       accent: '#ffc04f',
       cta: null,
