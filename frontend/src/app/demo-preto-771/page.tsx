@@ -105,12 +105,14 @@ export default function DemoAccessPage() {
     setError('');
     try {
       const password = account.id === 'superadmin' ? superadminPass : DEFAULT_DEMO_PASSWORDS[account.id];
-      const data = await apiRequest<{ accessToken: string; user: AppUser }>('/auth/login', {
+      const data = await apiRequest<{ token?: string; accessToken?: string; user: AppUser }>('/auth/login', {
         method: 'POST',
         body: JSON.stringify({ email: account.email, password }),
       });
+      const authToken = data.token || data.accessToken;
+      if (!authToken) throw new Error('Token de acesso não retornado pela API.');
       setActiveSlug(account.unitSlug);
-      login(data.accessToken, data.user);
+      login(authToken, data.user);
       if (data.user.mustChangePassword) {
         router.push('/primeiro-acesso');
       } else {
